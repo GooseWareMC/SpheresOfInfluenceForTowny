@@ -138,12 +138,12 @@ class InfluenceCalculatorTest {
 		void defaultConfigGivesExpectedSelfInfluence() {
 			// Capital town, alone in its nation: 10 residents, 20 claims.
 			// Base = 10*1 + 20*0.05 + 10*0.01 + 20*0.0005 = 11.11
-			// x1.5 capital, x2 source is target = 33.33 -> 33
+			// x1.4 capital, x2 source is target = 31.108 -> 31
 			World w = new World();
 			UUID n = w.nation();
 			UUID t = w.town(n, WORLD, 0, 0, 10, 20, true, false);
 			Result r = w.calculate(InfluenceConfig.DEFAULTS.toParams());
-			assertEquals(33, influence(r, t, n));
+			assertEquals(31, influence(r, t, n));
 		}
 
 		@Test
