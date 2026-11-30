@@ -98,15 +98,13 @@ Influence of Town A on different targets:
 ## 🔄 Recalculation Cycle
 * Nation Influences are recalculated every `cycle.interval_minutes` (default 7).
 
-## 📦 Prerequisites
-* Requires Towny 0.103.3.0+.
-
-## ⬇️ Download
-* Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
-
 ## 🛠️ Admin Commands
 - `/soia reload` - reload config & language files.
 - `/soia recalculate` - recalculate influences now.
+
+## 📦 Prerequisites & Download
+* Requires Towny 0.103.3.0+.
+* Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
 
 ## 🤝 Contributing
 * Found a bug or have an idea? Please [open an issue](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/issues/new/choose).
