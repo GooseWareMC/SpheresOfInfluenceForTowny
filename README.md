@@ -1,38 +1,45 @@
 # Spheres Of Influence For Towny
 
 ## 🌍 Overview
-A Towny add-on which adds geopolitical 'Spheres of Influence'.
+* Towny Nations already compete for geopolitical influence. This plugin turns that contest into a measurable game mechanic.
+* The competition can be friendly, such as a classic 'border region' between two friendly empires.
+* Or it can be hostile, with a dispute over territorial influence leading to full-scale war.
+* By default, influence works in the style of ancient and medieval times IRL, when national borders were far more vague and flexible than in modern times. The configuration can also be adjusted to a stricter, modern style.
+
+## 📦 Download
+* Requires Towny 0.103.4.0+.
+* Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
 
 ## 🏰 Effects
 Every town in a nation outputs influence, which is then soaked up by all nearby towns.
 A nation's 'Sphere of Influence' includes only the towns which list that nation as their strongest influence.
 
 If a town's strongest influence comes from a foreign nation instead of its own nation, then the town falls into that foreign nation's Sphere of Influence, and the following 3 effects apply:
-1. The town's map colors change to those of the foreign nation.
+1. The town's map colours change to those of the foreign nation.
 2. The town's contributions to the `/n list` page go to the foreign nation.
 3. The town's contributions to the nation level go to the foreign nation.
 
 ## 🎁 Benefits
-* 😈 Neutralizes Claim-blocking:
-  * **The problem** - A small town is placed deep in the heart of a hostile nation's territory, just to be annoying.
-  * **The solution** - This plugin automatically 'absorbs' that town into the nation in multiple ways, including forcing it to change its map color to match.
-  * **The result** - The trolls become the trolled :-)
-* 💡 Gives nations new geopolitical options, for expanding or defending their Spheres of Influence:
+* 👑 Adds a new layer of geopolitical strategy. Every choice shifts the balance of influence:
   * **Grow** - Recruit residents and claim land, especially in border towns.
   * **Settle** - Found new towns near contested regions to project influence there.
   * **Ally** - Allied nations exert more influence on each other's towns (+20%).
-  * **Enemy** - Declaring a nation as an enemy reduces its influence on your towns (-60%).
-  * **Neutrality** - A town can go neutral/peaceful, reducing its normal projected influence (-80%).
-  * **Capital placement** - A capital projects a lot more influence than a regular town (+40%).
+  * **Make enemies** - Declaring a nation as an enemy reduces its influence on your towns (-60%).
+  * **Go neutral** - A town can go neutral/peaceful, reducing its normal projected influence (-80%).
+  * **Position your capital** - A capital projects a lot more influence than a regular town (+40%).
+* 🗺️ Consolidates national territory:
+  * **The problem** - Small towns planted deep inside a large nation's territory break up its map presence, and make it look smaller and more fragmented than it really is.
+  * **The solution** - Such towns fall into the surrounding nation's Sphere of Influence. They take on that nation's map colours, and count towards its `/n list` figures and nation level.
+  * **The result** - A nation's map presence and standing reflect the area it actually dominates.
 
 ## 🔍 Viewing Nation Influence
 * Each nation screen has a `[Sphere Of Influence]` hover, showing the number of home and foreign towns in the nation's Sphere of Influence.
 * Each town screen has a `[Nation Influences]` hover, listing strongest influences first.
 
-## 💻 Calculating Nation Influence
+## 📊 Calculating Nation Influence
 Every town which belongs to a nation is a **source** of influence for that nation. Every town on the server is a **target** which receives influence from nearby towns (including itself).
 
-The power of influence which a source town has on a target town, is calculated as follows. Every value below is configurable in `config.yml`; the defaults are shown.
+The power of influence which a source town has on a target town is calculated as follows. Every value below is configurable in `config.yml`; the defaults are shown.
 
 ### 1. Range
 * Distance is measured between the centres of the two towns' homeblocks.
@@ -65,8 +72,8 @@ So a town's own size matters most, but belonging to a big nation gives every tow
 | None of the above (e.g. an unrelated nation, or a nationless target) | x 1 | |
 
 *`*` It is intended that the influence on a town is stronger from allies than from enemies. 
-This is exactly what occurs in real-world-geopolitics: 
-Given two allied nations, the weaker nation gains a disproportionate increase in security, trade etc., at the cost of a disproportionate increase in influence from the Stronger Nation, on culture, national policies etc.* 
+This is exactly what occurs in real-world geopolitics: 
+Given two allied nations, the weaker nation gains a disproportionate increase in security, trade etc., at the cost of a disproportionate increase in influence from the stronger nation, on culture, national policies etc.* 
 
 ### 5. Distance drop-off
 Influence weakens with distance, using the "Power Rule", a standard for measuring geopolitical influence.
@@ -96,22 +103,18 @@ Influence of Town A on different targets:
 | A town 900 blocks away whose nation counts X as an enemy | x0.4 | x1/5 | 35.91 x 0.4 / 5 = **3** |
 
 ## 🔄 Recalculation Cycle
-* Nation Influences are recalculated every `cycle.interval_minutes` (default 7).
+* Nation influences are recalculated every `cycle.interval_minutes` (default 7).
 
 ## 🛠️ Admin Commands
 - `/soia reload` - reload config & language files.
 - `/soia recalculate` - recalculate influences now.
-
-## 📦 Prerequisites & Download
-* Requires Towny 0.103.4.0+.
-* Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
 
 ## 🤝 Contributing
 * Found a bug or have an idea? Please [open an issue](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/issues/new/choose).
 * Want to help with the code? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 🙏 Credits
-* Designed and Programmed by Goosius.
+* Designed and programmed by Goosius.
 * Tested by XLNuggets.
 * Many thanks to the playerbase on EMC, whose never-say-die enthusiasm for improving geopolitical mechanics inspired this plugin.
 * Also a huge thanks to the [TownyAdvanced](https://github.com/TownyAdvanced) team, whose years of dedicated work have made Towny the foundation of countless Minecraft communities, and without whom this add-on would not even be possible.
