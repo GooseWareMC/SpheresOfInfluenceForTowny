@@ -103,7 +103,7 @@ Influence of Town A on different targets:
 - `/soia recalculate` - recalculate influences now.
 
 ## 📦 Prerequisites & Download
-* Requires Towny 0.103.3.0+.
+* Requires Towny 0.103.4.0+.
 * Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
 
 ## 🤝 Contributing

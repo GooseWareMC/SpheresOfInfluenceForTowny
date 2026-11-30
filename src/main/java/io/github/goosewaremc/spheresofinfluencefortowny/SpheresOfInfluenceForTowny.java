@@ -103,7 +103,7 @@ public final class SpheresOfInfluenceForTowny extends JavaPlugin {
 		if (!(towny instanceof Towny townyPlugin) || !towny.isEnabled())
 			return "Towny is not enabled.";
 		if (!classExists(NEWEST_REQUIRED_TOWNY_CLASS))
-			return "Towny " + towny.getDescription().getVersion() + " has no nation map border colours; Towny 0.103.3.0 or newer, with nation map border colours, is required.";
+			return "Towny " + towny.getDescription().getVersion() + " has no nation map border colours; Towny 0.103.4.0 or newer is required.";
 		if (townyPlugin.isError())
 			return "Towny is in safe mode.";
 		if (!loadConfigAndTranslations())
