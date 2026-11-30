@@ -109,7 +109,7 @@ Influence of Town A on different targets:
 * Designed and Programmed by Goosius.
 * Tested by XLNuggets.
 * Many thanks to the playerbase on EMC, whose never-say-die enthusiasm for improving geopolitical mechanics inspired this plugin.
-* Also a huge thanks to the [TownyAdvanced](https://github.com/TownyAdvanced) team, without whom this add-on would not even be possible.
+* Also a huge thanks to the [TownyAdvanced](https://github.com/TownyAdvanced) team, whose years of dedicated work have made Towny the foundation of countless Minecraft communities, and without whom this add-on would not even be possible.
 
 ## 📜 Licence
 * Spheres Of Influence For Towny is released under the [GNU General Public License v3.0](LICENSE).
