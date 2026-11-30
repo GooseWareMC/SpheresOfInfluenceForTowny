@@ -1,0 +1,21 @@
+name: SpheresOfInfluenceForTowny
+main: com.gmail.goosius.spheresofinfluencefortowny.SpheresOfInfluenceForTowny
+version: ${project.version}
+api-version: '1.19'
+author: Goosius
+description: National spheres of influence for Towny.
+depend: [Towny]
+folia-supported: true
+
+commands:
+  soia:
+    description: SpheresOfInfluenceForTowny admin commands.
+    aliases: [spheresofinfluenceadmin]
+
+permissions:
+  spheresofinfluencefortowny.admin:
+    description: Allows use of all SpheresOfInfluenceForTowny admin commands.
+    default: op
+    children:
+      spheresofinfluencefortowny.command.admin.reload: true
+      spheresofinfluencefortowny.command.admin.recalculate: true

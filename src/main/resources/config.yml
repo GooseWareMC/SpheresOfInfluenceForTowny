@@ -1,0 +1,43 @@
+# SpheresOfInfluenceForTowny configuration.
+# Use /soia reload after editing this file.
+
+cycle:
+  # Minutes between recalculations of nation influence.
+  # In between, the plugin only reads the results it stored in town and nation metadata.
+  interval_minutes: 7
+
+influence_distance:
+  # Furthest distance, in blocks, between a source town's homeblock and a target town's homeblock
+  # at which the source town still gives influence to the target town.
+  max_range: 3000
+
+  # Influence gets weaker with distance, in steps of this many blocks.
+  # Distance multiplier = 1 / (1 + floor(distance / power_drop_off_increment_range)) ^ power_drop_off_exponent
+  # Example, step 200 and exponent 1: 0-199 blocks = x1, 200-399 = x1/2, 400-599 = x1/3, and so on.
+  # 0 turns the drop-off off.
+  power_drop_off_increment_range: 200
+
+  # Exponent of the drop-off. 1 = inverse, 2 = inverse-square.
+  power_drop_off_exponent: 1
+
+# How strongly a source town influences a target town.
+influence_power:
+  # Base power: every one of these is added together.
+  additions:
+    per_source_town_resident: 1
+    per_source_town_claim: 0.05
+    per_source_nation_resident: 0.01
+    per_source_nation_claim: 0.0005
+
+  multipliers:
+    # Fixed multipliers: every one that applies is used.
+    fixed:
+      source_town_is_nation_capital: 1.4
+      source_town_is_neutral: 0.2
+
+    # Dynamic multipliers: only the first one that applies is used, checked in this order.
+    dynamic:
+      source_town_is_target_town: 2
+      source_nation_is_target_town_nation: 1.5
+      source_nation_is_allied_to_target_town_nation: 1.2
+      source_nation_is_enemied_by_target_town_nation: 0.4

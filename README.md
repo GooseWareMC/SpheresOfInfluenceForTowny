@@ -1,0 +1,115 @@
+# Spheres Of Influence For Towny
+
+## 🌍 Overview
+A Towny add-on which adds geopolitical 'Spheres of Influence'.
+
+## 🏰 Effects
+Every town in a nation outputs influence, which is then soaked up by all nearby towns.
+A nation's 'Sphere of Influence' includes only the towns which list that nation as their strongest influence.
+
+If a town's strongest influence comes from a foreign nation instead of its own nation, then the town falls into that foreign nation's Sphere of Influence, and the following 3 effects apply:
+1. The town's map colors change to those of the foreign nation.
+2. The town's contributions to the `/n list` page go to the foreign nation.
+3. The town's contributions to the nation level go to the foreign nation.
+
+## 🎁 Benefits
+* 😈 Neutralizes Claim-blocking:
+  * **The problem** - A small town is placed deep in the heart of a hostile nation's territory, just to be annoying.
+  * **The solution** - The plugin automatically 'absorbs' that town into the nation in multiple ways, including forcing it to change its map color to match.
+  * **The result** - The trolls become the trolled :-)
+* 💡 Gives nations new geopolitical options, for expanding or defending their Spheres of Influence:
+  * **Grow** - Recruit residents and claim land, especially in border towns.
+  * **Settle** - Found new towns near contested regions to project influence there.
+  * **Ally** - Allied nations exert more influence on each other's towns (+20%).
+  * **Enemy** - Declaring a nation as an enemy reduces its influence on your towns (-60%).
+  * **Neutrality** - A town can go neutral/peaceful, reducing its normal projected influence (-80%).
+  * **Capital placement** - A capital projects a lot more influence than a regular town (+40%).
+
+## 🔍 Viewing Nation Influence
+* Each nation screen has a `[Sphere Of Influence]` hover, showing the number of home and foreign towns in the nation's Sphere of Influence.
+* Each town screen has a `[Nation Influences]` hover, listing strongest influences first.
+
+## 💻 Calculating Nation Influence
+Every town which belongs to a nation is a **source** of influence for that nation. Every town on the server is a **target** which receives influence from nearby towns (including itself).
+
+The power of influence which a source town has on a target town, is calculated as follows. Every value below is configurable in `config.yml`; the defaults are shown.
+
+### 1. Range
+* Distance is measured between the centres of the two towns' homeblocks.
+* A source only affects targets within **3000 blocks** (`influence_distance.max_range`).
+* Towns in different worlds never influence each other.
+
+### 2. Base power (all of these are added together)
+| Each... | Adds | Setting |
+|---|---|---|
+| Resident of the source town | 1 | `per_source_town_resident` |
+| Claim of the source town | 0.05 | `per_source_town_claim` |
+| Resident of the source town's nation | 0.01 | `per_source_nation_resident` |
+| Claim of the source town's nation | 0.0005 | `per_source_nation_claim` |
+
+So a town's own size matters most, but belonging to a big nation gives every town in it a small boost.
+
+### 3. Fixed multipliers (every one that applies is used)
+| If the source town...    | Multiplier | Setting |
+|--------------------------|-------|---|
+| Is its nation's capital  | x 1.4 | `source_town_is_nation_capital` |
+| Is neutral / peaceful    | x 0.2 | `source_town_is_neutral` |
+
+### 4. Dynamic multipliers (only the first one that applies is used)
+| Checked in this order                                                | Multiplier | Setting |
+|----------------------------------------------------------------------|-----|---|
+| The source town *is* the target town (a town's influence on itself)  | x 2 | `source_town_is_target_town` |
+| The source town is in the same nation as the target town             | x 1.5 | `source_nation_is_target_town_nation` |
+| The target town's nation has the source nation as an ally *          | x 1.2 | `source_nation_is_allied_to_target_town_nation` |
+| The target town's nation has the source nation as an enemy  *        | x 0.4 | `source_nation_is_enemied_by_target_town_nation` |
+| None of the above (e.g. an unrelated nation, or a nationless target) | x 1 | |
+
+*`*` It is intended that the influence on a town is stronger from allies than from enemies. 
+This is exactly what occurs in real-world-geopolitics: 
+Given two allied nations, the weaker nation gains a disproportionate increase in security, trade etc., at the cost of a disproportionate increase in influence from the Stronger Nation, on culture, national policies etc.* 
+
+### 5. Distance drop-off
+Influence weakens with distance, using the "Power Rule", a standard for measuring geopolitical influence.
+
+`multiplier = 1 / (1 + floor(distance / 200)) ^ 1`
+
+| Distance (blocks) | 0-199 | 200-399 | 400-599 | 600-799 | ... | 2800-2999 |
+|---|---|---|---|---|---|---|
+| Multiplier | x1 | x1/2 | x1/3 | x1/4 | ... | x1/15 |
+
+* The step size is `power_drop_off_increment_range` (default 200).
+* The exponent is `power_drop_off_exponent` (default 1).
+
+### Example (with default settings)
+Town A is the capital of Nation X. Town A has 20 residents and 100 claims; Nation X has 50 residents and 300 claims in total.
+
+* Base power: `20 x 1 + 100 x 0.05 + 50 x 0.01 + 300 x 0.0005 = 25.65`
+* Capital: `25.65 x 1.4 = 35.91`
+
+Influence of Town A on different targets:
+
+| Target | Dynamic | Distance | Influence |
+|---|---|---|---|
+| Town A itself | x2 | 0 blocks, x1 | 35.91 x 2 = **72** |
+| A Nation X town, 350 blocks away | x1.5 | x1/2 | 35.91 x 1.5 / 2 = **27** |
+| A nationless town, 650 blocks away | x1 | x1/4 | 35.91 / 4 = **9** |
+| A town 900 blocks away whose nation counts X as an enemy | x0.4 | x1/5 | 35.91 x 0.4 / 5 = **3** |
+
+## 🔄 Recalculation Cycle
+* Nation Influences are recalculated every `cycle.interval_minutes` (default 7).
+
+## 📦 Prerequisites
+* Requires Towny 0.103.3.0+.
+
+## 🛠️ Admin Commands
+- `/soia reload` - reload config & language files.
+- `/soia recalculate` - recalculate influences now.
+
+## 🙏 Credits
+* Designed and Programmed by Goosius.
+* Tested by XLNuggets.
+* Many thanks to the playerbase on EMC, whose never-say-die enthusiasm for improving geopolitical mechanics inspired this plugin.
+* Also a huge thanks to the [TownyAdvanced](https://github.com/TownyAdvanced) team, without whom this add-on would not even be possible.
+
+## 📜 Licence
+* Spheres Of Influence For Towny is released under the [GNU General Public License v3.0](LICENSE).
