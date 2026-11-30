@@ -15,7 +15,7 @@ If a town's strongest influence comes from a foreign nation instead of its own n
 ## 🎁 Benefits
 * 😈 Neutralizes Claim-blocking:
   * **The problem** - A small town is placed deep in the heart of a hostile nation's territory, just to be annoying.
-  * **The solution** - The plugin automatically 'absorbs' that town into the nation in multiple ways, including forcing it to change its map color to match.
+  * **The solution** - This plugin automatically 'absorbs' that town into the nation in multiple ways, including forcing it to change its map color to match.
   * **The result** - The trolls become the trolled :-)
 * 💡 Gives nations new geopolitical options, for expanding or defending their Spheres of Influence:
   * **Grow** - Recruit residents and claim land, especially in border towns.
