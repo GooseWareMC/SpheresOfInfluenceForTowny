@@ -2,9 +2,9 @@
 
 ## 🌍 Overview
 * Towny Nations already compete for geopolitical influence. This plugin turns that contest into a measurable game mechanic.
-* The competition can be friendly, such as a classic 'border region' between two friendly empires.
+* The competition can be friendly, like a classic 'border region' between two friendly empires.
 * Or it can be hostile, with a dispute over territorial influence leading to full-scale war.
-* By default, influence works in the style of ancient and medieval times IRL, when national borders were far more vague and flexible than in modern times. The configuration can also be adjusted to a stricter, modern style.
+* By default, influence works in the style of ancient and medieval times IRL, when national borders were more vague and flexible than in modern times. The configuration can also be adjusted to a stricter, modern style.
 
 ## 📦 Download
 * Requires Towny 0.103.4.0+.
