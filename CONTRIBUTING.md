@@ -3,9 +3,9 @@
 Thanks for your interest in helping out! Bug reports, suggestions and pull requests are all welcome.
 
 ## 🐛 Bugs & suggestions
+* [View existing issues](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/issues)
 * [Report a bug](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/issues/new?template=bug_report.yml)
 * [Make a suggestion](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/issues/new?template=suggestion.yml)
-* [Existing issues](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/issues)
 
 ## 🛠️ Building
 You will need JDK 17 or newer and [Maven](https://maven.apache.org/).
@@ -21,6 +21,7 @@ This builds the plugin. The jar is written to `target/SpheresOfInfluenceForTowny
 2. Before you start coding, fork the repository and create a branch for your change.
 3. Keep changes focused: one fix or feature per pull request.
 4. Make sure your code changes are tested manually on a local server.
+5. Contributors are welcome to vibe-code a prototype of their changes using AI, but they are expected to carefully review and test the generated code before submitting a PR.
 
 ### Code style
 Follow the style of the existing code: tabs for indentation, and comments explaining *why* rather than *what*.
