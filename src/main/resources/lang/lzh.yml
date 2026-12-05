@@ -1,19 +1,13 @@
-# SpheresOfInfluenceForTowny - lzh messages (MiniMessage format).
-# %s is replaced with values supplied by the plugin.
-
-# Status screens. Plain text only: colours and [brackets] come from Towny's own
-# status_format_* settings, so these hovers always match Towny's style.
-
-# Town status screen
+# 邑之狀
 soi_town_influence_label: "諸邦之勢"
 soi_town_influence_none: "無"
 
-# Nation status screen
+# 邦之狀
 soi_nation_sphere_label: "勢力所及"
 soi_nation_sphere_own_towns: "本邦之邑:"
 soi_nation_sphere_foreign_towns: "他邦之邑:"
 
-# Admin command
+# 管理之令
 soia_help_header: "<gold>SpheresOfInfluenceForTowny 管理之令:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "重載設定及語言之檔。"

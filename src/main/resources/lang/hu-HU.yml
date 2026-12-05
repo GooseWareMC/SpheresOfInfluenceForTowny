@@ -1,19 +1,13 @@
-# SpheresOfInfluenceForTowny - hu-HU messages (MiniMessage format).
-# %s is replaced with values supplied by the plugin.
-
-# Status screens. Plain text only: colours and [brackets] come from Towny's own
-# status_format_* settings, so these hovers always match Towny's style.
-
-# Town status screen
+# Város állapotképernyő
 soi_town_influence_label: "Nemzetek befolyása"
 soi_town_influence_none: "Nincs"
 
-# Nation status screen
+# Nemzet állapotképernyő
 soi_nation_sphere_label: "Befolyási övezet"
 soi_nation_sphere_own_towns: "Saját városok:"
 soi_nation_sphere_foreign_towns: "Külföldi városok:"
 
-# Admin command
+# Adminparancs
 soia_help_header: "<gold>SpheresOfInfluenceForTowny adminparancsok:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Újratölti a konfigurációt és a nyelvi fájlokat."

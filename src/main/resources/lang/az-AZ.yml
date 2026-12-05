@@ -1,19 +1,13 @@
-# SpheresOfInfluenceForTowny - az-AZ messages (MiniMessage format).
-# %s is replaced with values supplied by the plugin.
-
-# Status screens. Plain text only: colours and [brackets] come from Towny's own
-# status_format_* settings, so these hovers always match Towny's style.
-
-# Town status screen
+# Şəhər status ekranı
 soi_town_influence_label: "Millət Təsirləri"
 soi_town_influence_none: "Yoxdur"
 
-# Nation status screen
+# Millət status ekranı
 soi_nation_sphere_label: "Təsir Dairəsi"
 soi_nation_sphere_own_towns: "Öz Şəhərlər:"
 soi_nation_sphere_foreign_towns: "Xarici Şəhərlər:"
 
-# Admin command
+# Admin əmri
 soia_help_header: "<gold>SpheresOfInfluenceForTowny admin əmrləri:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Konfiqurasiya və dil fayllarını yenidən yükləyir."

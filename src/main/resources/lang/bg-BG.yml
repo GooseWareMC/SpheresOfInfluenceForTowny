@@ -1,19 +1,13 @@
-# SpheresOfInfluenceForTowny - bg-BG messages (MiniMessage format).
-# %s is replaced with values supplied by the plugin.
-
-# Status screens. Plain text only: colours and [brackets] come from Towny's own
-# status_format_* settings, so these hovers always match Towny's style.
-
-# Town status screen
+# Екран за състоянието на града
 soi_town_influence_label: "Влияния на нации"
 soi_town_influence_none: "Няма"
 
-# Nation status screen
+# Екран за състоянието на нацията
 soi_nation_sphere_label: "Сфера на влияние"
 soi_nation_sphere_own_towns: "Собствени градове:"
 soi_nation_sphere_foreign_towns: "Чужди градове:"
 
-# Admin command
+# Админ команда
 soia_help_header: "<gold>Админ команди на SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Презарежда конфигурацията и езиковите файлове."

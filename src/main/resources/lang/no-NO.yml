@@ -1,19 +1,13 @@
-# SpheresOfInfluenceForTowny - no-NO messages (MiniMessage format).
-# %s is replaced with values supplied by the plugin.
-
-# Status screens. Plain text only: colours and [brackets] come from Towny's own
-# status_format_* settings, so these hovers always match Towny's style.
-
-# Town status screen
+# Statusskjerm for by
 soi_town_influence_label: "Nasjoners innflytelse"
 soi_town_influence_none: "Ingen"
 
-# Nation status screen
+# Statusskjerm for nasjon
 soi_nation_sphere_label: "Innflytelsessfære"
 soi_nation_sphere_own_towns: "Egne byer:"
 soi_nation_sphere_foreign_towns: "Utenlandske byer:"
 
-# Admin command
+# Admin-kommando
 soia_help_header: "<gold>SpheresOfInfluenceForTowny admin-kommandoer:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Laster inn konfigurasjonen og språkfilene på nytt."

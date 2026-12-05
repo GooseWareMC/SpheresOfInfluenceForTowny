@@ -1,9 +1,3 @@
-# SpheresOfInfluenceForTowny - English messages (MiniMessage format).
-# %s is replaced with values supplied by the plugin.
-
-# Status screens. Plain text only: colours and [brackets] come from Towny's own
-# status_format_* settings, so these hovers always match Towny's style.
-
 # Town status screen
 soi_town_influence_label: "Nation Influences"
 soi_town_influence_none: "None"

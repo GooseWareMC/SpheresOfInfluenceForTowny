@@ -1,19 +1,13 @@
-# SpheresOfInfluenceForTowny - pt-PT messages (MiniMessage format).
-# %s is replaced with values supplied by the plugin.
-
-# Status screens. Plain text only: colours and [brackets] come from Towny's own
-# status_format_* settings, so these hovers always match Towny's style.
-
-# Town status screen
+# Ecrã de estado da cidade
 soi_town_influence_label: "Influências de nações"
 soi_town_influence_none: "Nenhuma"
 
-# Nation status screen
+# Ecrã de estado da nação
 soi_nation_sphere_label: "Esfera de Influência"
 soi_nation_sphere_own_towns: "Cidades próprias:"
 soi_nation_sphere_foreign_towns: "Cidades estrangeiras:"
 
-# Admin command
+# Comando de administração
 soia_help_header: "<gold>Comandos de administração do SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Recarrega a configuração e os ficheiros de idioma."

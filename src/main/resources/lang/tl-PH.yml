@@ -1,14 +1,8 @@
-# SpheresOfInfluenceForTowny - tl-PH messages (MiniMessage format).
-# %s is replaced with values supplied by the plugin.
-
-# Status screens. Plain text only: colours and [brackets] come from Towny's own
-# status_format_* settings, so these hovers always match Towny's style.
-
-# Town status screen
+# Status screen ng bayan
 soi_town_influence_label: "Mga Impluwensya ng Nasyon"
 soi_town_influence_none: "Wala"
 
-# Nation status screen
+# Status screen ng nasyon
 soi_nation_sphere_label: "Saklaw ng Impluwensya"
 soi_nation_sphere_own_towns: "Sariling Mga Bayan:"
 soi_nation_sphere_foreign_towns: "Dayuhang Mga Bayan:"

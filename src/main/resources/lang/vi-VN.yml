@@ -1,19 +1,13 @@
-# SpheresOfInfluenceForTowny - vi-VN messages (MiniMessage format).
-# %s is replaced with values supplied by the plugin.
-
-# Status screens. Plain text only: colours and [brackets] come from Towny's own
-# status_format_* settings, so these hovers always match Towny's style.
-
-# Town status screen
+# Màn hình trạng thái thị trấn
 soi_town_influence_label: "Ảnh hưởng của quốc gia"
 soi_town_influence_none: "Không có"
 
-# Nation status screen
+# Màn hình trạng thái quốc gia
 soi_nation_sphere_label: "Phạm vi ảnh hưởng"
 soi_nation_sphere_own_towns: "Thị trấn trong nước:"
 soi_nation_sphere_foreign_towns: "Thị trấn nước ngoài:"
 
-# Admin command
+# Lệnh quản trị
 soia_help_header: "<gold>Lệnh quản trị SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Tải lại cấu hình và các tệp ngôn ngữ."
