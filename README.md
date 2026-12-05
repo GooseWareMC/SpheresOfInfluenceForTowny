@@ -103,8 +103,7 @@ Influence of Town A on different targets:
 | A town 900 blocks away whose nation counts X as an enemy | x0.4 | x1/5 | 35.91 x 0.4 / 5 = **3** |
 
 ## 🔄 Recalculation Cycle
-* Nation influences are recalculated every `cycle.interval_minutes` (default 7).
-* Spheres of influence, and everything based on them (map colours, nation levels, nation lists and screens), only update on recalculation.
+* Spheres of influence (and their effects) update every `cycle.interval_minutes` (default 7).
 
 ## 🛠️ Admin Commands
 - `/soia reload` - reload config & language files.
