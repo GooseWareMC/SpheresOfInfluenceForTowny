@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - nl-NL messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "Invloed van naties"
+soi_town_influence_none: "Geen"
+
+# Nation status screen
+soi_nation_sphere_label: "Invloedssfeer"
+soi_nation_sphere_own_towns: "Eigen steden:"
+soi_nation_sphere_foreign_towns: "Buitenlandse steden:"
+
+# Admin command
+soia_help_header: "<gold>SpheresOfInfluenceForTowny admin-commando's:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "Herlaadt de configuratie en taalbestanden."
+soia_help_recalculate: "Berekent nu alle invloed van naties opnieuw."
+soia_msg_reloaded: "<green>Configuratie en taalbestanden herladen."
+soia_msg_reload_failed: "<red>Herladen mislukt. Controleer de console op fouten."
+soia_msg_recalculation_started: "<green>Invloed van naties wordt herberekend..."
+soia_msg_recalculation_already_running: "<red>Er loopt al een herberekening."
+soia_msg_err_unknown_subcommand: "<red>Onbekend subcommando. Gebruik /soia reload of /soia recalculate."
+soia_msg_err_no_permission: "<red>Je hebt niet genoeg permissies voor dat commando."

@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - he-IL messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "השפעות אומות"
+soi_town_influence_none: "אין"
+
+# Nation status screen
+soi_nation_sphere_label: "תחום השפעה"
+soi_nation_sphere_own_towns: "ערים משלה:"
+soi_nation_sphere_foreign_towns: "ערים זרות:"
+
+# Admin command
+soia_help_header: "<gold>פקודות ניהול של SpheresOfInfluenceForTowny:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "טוען מחדש את קובצי ההגדרות והשפה."
+soia_help_recalculate: "מחשב מחדש עכשיו את כל השפעות האומות."
+soia_msg_reloaded: "<green>קובצי ההגדרות והשפה נטענו מחדש."
+soia_msg_reload_failed: "<red>הטעינה מחדש נכשלה. בדוק את הקונסולה לשגיאות."
+soia_msg_recalculation_started: "<green>מחשב מחדש את השפעות האומות..."
+soia_msg_recalculation_already_running: "<red>חישוב מחדש כבר מתבצע."
+soia_msg_err_unknown_subcommand: "<red>תת-פקודה לא מוכרת. השתמש ב-/soia reload או /soia recalculate."
+soia_msg_err_no_permission: "<red>אין לך מספיק גישות לפקודה זו."

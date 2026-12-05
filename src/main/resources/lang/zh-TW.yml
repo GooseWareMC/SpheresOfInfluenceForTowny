@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - zh-TW messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "城邦影響力"
+soi_town_influence_none: "無"
+
+# Nation status screen
+soi_nation_sphere_label: "勢力範圍"
+soi_nation_sphere_own_towns: "本國市鎮:"
+soi_nation_sphere_foreign_towns: "外國市鎮:"
+
+# Admin command
+soia_help_header: "<gold>SpheresOfInfluenceForTowny 管理指令:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "重新載入設定與語言檔案。"
+soia_help_recalculate: "立即重新計算所有城邦影響力。"
+soia_msg_reloaded: "<green>設定與語言檔案已重新載入。"
+soia_msg_reload_failed: "<red>重新載入失敗。請檢查主控台中的錯誤。"
+soia_msg_recalculation_started: "<green>正在重新計算城邦影響力..."
+soia_msg_recalculation_already_running: "<red>重新計算已在進行中。"
+soia_msg_err_unknown_subcommand: "<red>未知的子指令。請使用 /soia reload 或 /soia recalculate。"
+soia_msg_err_no_permission: "<red>你沒有足夠的權限使用這個指令。"

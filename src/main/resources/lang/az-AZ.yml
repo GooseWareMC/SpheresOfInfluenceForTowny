@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - az-AZ messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "Millət Təsirləri"
+soi_town_influence_none: "Yoxdur"
+
+# Nation status screen
+soi_nation_sphere_label: "Təsir Dairəsi"
+soi_nation_sphere_own_towns: "Öz Şəhərlər:"
+soi_nation_sphere_foreign_towns: "Xarici Şəhərlər:"
+
+# Admin command
+soia_help_header: "<gold>SpheresOfInfluenceForTowny admin əmrləri:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "Konfiqurasiya və dil fayllarını yenidən yükləyir."
+soia_help_recalculate: "Bütün millət təsirlərini indi yenidən hesablayır."
+soia_msg_reloaded: "<green>Konfiqurasiya və dil faylları yenidən yükləndi."
+soia_msg_reload_failed: "<red>Yenidən yükləmə uğursuz oldu. Xətalar üçün konsolu yoxlayın."
+soia_msg_recalculation_started: "<green>Millət təsirləri yenidən hesablanır..."
+soia_msg_recalculation_already_running: "<red>Yenidən hesablama artıq davam edir."
+soia_msg_err_unknown_subcommand: "<red>Naməlum alt əmr. /soia reload və ya /soia recalculate istifadə edin."
+soia_msg_err_no_permission: "<red>Bu əmri istifadə etmək üçün icazəniz yoxdur."

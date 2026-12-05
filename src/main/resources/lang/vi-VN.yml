@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - vi-VN messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "Ảnh hưởng của quốc gia"
+soi_town_influence_none: "Không có"
+
+# Nation status screen
+soi_nation_sphere_label: "Phạm vi ảnh hưởng"
+soi_nation_sphere_own_towns: "Thị trấn trong nước:"
+soi_nation_sphere_foreign_towns: "Thị trấn nước ngoài:"
+
+# Admin command
+soia_help_header: "<gold>Lệnh quản trị SpheresOfInfluenceForTowny:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "Tải lại cấu hình và các tệp ngôn ngữ."
+soia_help_recalculate: "Tính lại toàn bộ ảnh hưởng của các quốc gia ngay bây giờ."
+soia_msg_reloaded: "<green>Đã tải lại cấu hình và các tệp ngôn ngữ."
+soia_msg_reload_failed: "<red>Tải lại thất bại. Hãy kiểm tra lỗi trong console."
+soia_msg_recalculation_started: "<green>Đang tính lại ảnh hưởng của các quốc gia..."
+soia_msg_recalculation_already_running: "<red>Một lần tính lại đang được thực hiện."
+soia_msg_err_unknown_subcommand: "<red>Lệnh con không xác định. Hãy dùng /soia reload hoặc /soia recalculate."
+soia_msg_err_no_permission: "<red>Bạn không có đủ quyền để thực hiện lệnh này."

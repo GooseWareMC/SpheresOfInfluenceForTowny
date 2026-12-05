@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - lt-LT messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "Valstybių įtaka"
+soi_town_influence_none: "Nėra"
+
+# Nation status screen
+soi_nation_sphere_label: "Įtakos sfera"
+soi_nation_sphere_own_towns: "Savi miestai:"
+soi_nation_sphere_foreign_towns: "Užsienio miestai:"
+
+# Admin command
+soia_help_header: "<gold>SpheresOfInfluenceForTowny administratoriaus komandos:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "Iš naujo įkelia konfigūraciją ir kalbos failus."
+soia_help_recalculate: "Dabar perskaičiuoja visų valstybių įtaką."
+soia_msg_reloaded: "<green>Konfigūracija ir kalbos failai įkelti iš naujo."
+soia_msg_reload_failed: "<red>Įkelti iš naujo nepavyko. Patikrinkite konsolę dėl klaidų."
+soia_msg_recalculation_started: "<green>Perskaičiuojama valstybių įtaka..."
+soia_msg_recalculation_already_running: "<red>Perskaičiavimas jau vyksta."
+soia_msg_err_unknown_subcommand: "<red>Nežinoma subkomanda. Naudokite /soia reload arba /soia recalculate."
+soia_msg_err_no_permission: "<red>Neturite pakankamai teisių šiai komandai."

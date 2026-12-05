@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - hu-HU messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "Nemzetek befolyása"
+soi_town_influence_none: "Nincs"
+
+# Nation status screen
+soi_nation_sphere_label: "Befolyási övezet"
+soi_nation_sphere_own_towns: "Saját városok:"
+soi_nation_sphere_foreign_towns: "Külföldi városok:"
+
+# Admin command
+soia_help_header: "<gold>SpheresOfInfluenceForTowny adminparancsok:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "Újratölti a konfigurációt és a nyelvi fájlokat."
+soia_help_recalculate: "Most újraszámolja az összes nemzet befolyását."
+soia_msg_reloaded: "<green>Konfiguráció és nyelvi fájlok újratöltve."
+soia_msg_reload_failed: "<red>Az újratöltés sikertelen. Nézd meg a konzolt a hibákért."
+soia_msg_recalculation_started: "<green>Nemzetek befolyásának újraszámolása..."
+soia_msg_recalculation_already_running: "<red>Már folyamatban van egy újraszámolás."
+soia_msg_err_unknown_subcommand: "<red>Ismeretlen alparancs. Használd: /soia reload vagy /soia recalculate."
+soia_msg_err_no_permission: "<red>Nincs elég jogosultságod ehhez a parancshoz."

@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - th-TH messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "อิทธิพลของชาติ"
+soi_town_influence_none: "ไม่มี"
+
+# Nation status screen
+soi_nation_sphere_label: "เขตอิทธิพล"
+soi_nation_sphere_own_towns: "เมืองของตนเอง:"
+soi_nation_sphere_foreign_towns: "เมืองต่างชาติ:"
+
+# Admin command
+soia_help_header: "<gold>คำสั่งผู้ดูแลของ SpheresOfInfluenceForTowny:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "โหลดการตั้งค่าและไฟล์ภาษาใหม่"
+soia_help_recalculate: "คำนวณอิทธิพลของทุกชาติใหม่ตอนนี้"
+soia_msg_reloaded: "<green>โหลดการตั้งค่าและไฟล์ภาษาใหม่แล้ว"
+soia_msg_reload_failed: "<red>โหลดใหม่ล้มเหลว ตรวจสอบข้อผิดพลาดในคอนโซล"
+soia_msg_recalculation_started: "<green>กำลังคำนวณอิทธิพลของชาติใหม่..."
+soia_msg_recalculation_already_running: "<red>กำลังคำนวณใหม่อยู่แล้ว"
+soia_msg_err_unknown_subcommand: "<red>ไม่รู้จักคำสั่งย่อย ใช้ /soia reload หรือ /soia recalculate"
+soia_msg_err_no_permission: "<red>คุณไม่ได้รับอนุญาตให้ใช้คำสั่งนี้"

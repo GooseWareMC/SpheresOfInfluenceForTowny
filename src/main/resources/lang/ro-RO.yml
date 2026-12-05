@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - ro-RO messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "Influențele națiunilor"
+soi_town_influence_none: "Niciuna"
+
+# Nation status screen
+soi_nation_sphere_label: "Sferă de influență"
+soi_nation_sphere_own_towns: "Orașe proprii:"
+soi_nation_sphere_foreign_towns: "Orașe străine:"
+
+# Admin command
+soia_help_header: "<gold>Comenzi de administrare SpheresOfInfluenceForTowny:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "Reîncarcă configurația și fișierele de limbă."
+soia_help_recalculate: "Recalculează acum toate influențele națiunilor."
+soia_msg_reloaded: "<green>Configurația și fișierele de limbă au fost reîncărcate."
+soia_msg_reload_failed: "<red>Reîncărcarea a eșuat. Verifică erorile în consolă."
+soia_msg_recalculation_started: "<green>Se recalculează influențele națiunilor..."
+soia_msg_recalculation_already_running: "<red>O recalculare este deja în desfășurare."
+soia_msg_err_unknown_subcommand: "<red>Subcomandă necunoscută. Folosește /soia reload sau /soia recalculate."
+soia_msg_err_no_permission: "<red>Nu ai permisiunea de a folosi această comandă."

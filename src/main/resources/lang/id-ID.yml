@@ -1,0 +1,26 @@
+# SpheresOfInfluenceForTowny - id-ID messages (MiniMessage format).
+# %s is replaced with values supplied by the plugin.
+
+# Status screens. Plain text only: colours and [brackets] come from Towny's own
+# status_format_* settings, so these hovers always match Towny's style.
+
+# Town status screen
+soi_town_influence_label: "Pengaruh Negara"
+soi_town_influence_none: "Tidak ada"
+
+# Nation status screen
+soi_nation_sphere_label: "Lingkup Pengaruh"
+soi_nation_sphere_own_towns: "Kota Sendiri:"
+soi_nation_sphere_foreign_towns: "Kota Asing:"
+
+# Admin command
+soia_help_header: "<gold>Perintah admin SpheresOfInfluenceForTowny:"
+soia_help_line: "<aqua>/%s %s <gray>- %s"
+soia_help_reload: "Memuat ulang konfigurasi dan file bahasa."
+soia_help_recalculate: "Menghitung ulang semua pengaruh negara sekarang."
+soia_msg_reloaded: "<green>Konfigurasi dan file bahasa dimuat ulang."
+soia_msg_reload_failed: "<red>Gagal memuat ulang. Periksa konsol untuk melihat kesalahan."
+soia_msg_recalculation_started: "<green>Menghitung ulang pengaruh negara..."
+soia_msg_recalculation_already_running: "<red>Penghitungan ulang sedang berlangsung."
+soia_msg_err_unknown_subcommand: "<red>Subperintah tidak dikenal. Gunakan /soia reload atau /soia recalculate."
+soia_msg_err_no_permission: "<red>Kamu tidak memiliki izin mengakses perintah tersebut."
