@@ -1,4 +1,4 @@
-package io.github.goosewaremc.spheresofinfluencefortowny.command;
+package com.goosewaremc.spheresofinfluencefortowny.command;
 
 import java.util.List;
 import java.util.Locale;
@@ -8,8 +8,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.jetbrains.annotations.NotNull;
 
-import io.github.goosewaremc.spheresofinfluencefortowny.SphereManager;
-import io.github.goosewaremc.spheresofinfluencefortowny.SpheresOfInfluenceForTowny;
+import com.goosewaremc.spheresofinfluencefortowny.InfluenceManager;
+import com.goosewaremc.spheresofinfluencefortowny.SpheresOfInfluenceForTowny;
 import com.palmergames.bukkit.towny.TownyMessaging;
 import com.palmergames.bukkit.towny.object.Translatable;
 
@@ -37,7 +37,7 @@ public class SoiaCommand implements TabExecutor {
 			case "recalculate" -> {
 				if (!hasPermission(sender, subcommand))
 					return true;
-				if (SphereManager.recalculate())
+				if (InfluenceManager.calculateInfluences())
 					TownyMessaging.sendMsg(sender, Translatable.of("soia_msg_recalculation_started"));
 				else
 					TownyMessaging.sendErrorMsg(sender, Translatable.of("soia_msg_recalculation_already_running"));

@@ -104,6 +104,7 @@ Influence of Town A on different targets:
 
 ## 🔄 Recalculation Cycle
 * Nation influences are recalculated every `cycle.interval_minutes` (default 7).
+* Spheres of influence, and everything based on them (map colours, nation levels, nation lists and screens), only update on recalculation.
 
 ## 🛠️ Admin Commands
 - `/soia reload` - reload config & language files.
@@ -114,10 +115,14 @@ Influence of Town A on different targets:
 * Want to help with the code? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 🙏 Credits
-* Designed and programmed by Goosius.
-* Tested by XLNuggets.
-* Many thanks to the playerbase on EMC, whose never-say-die enthusiasm for improving geopolitical mechanics inspired this plugin.
-* Also a huge thanks to the [TownyAdvanced](https://github.com/TownyAdvanced) team, whose years of dedicated work have made Towny the foundation of countless Minecraft communities, and without whom this add-on would not even be possible.
+* Designed by Goosius
+* Vibe Coding / Prototyping by Goosius
+* Code Cleanup & Polishing by Goosius
+* Code Reviewing on GitHub by Goosius
+* Local Server Testing by XLNuggets
+* Beta Testing by (Server ?)
+* Thanks to the playerbase on EMC, whose enthusiasm for improving geopolitical mechanics inspired this plugin.
+* Also, a huge thanks to the [TownyAdvanced](https://github.com/TownyAdvanced) team, whose years of dedicated work have made Towny the foundation of countless Minecraft communities, and without whom this add-on would not even be possible.
 
 ## 📜 Licence
 * Spheres Of Influence For Towny is released under the [GNU General Public License v3.0](LICENSE).

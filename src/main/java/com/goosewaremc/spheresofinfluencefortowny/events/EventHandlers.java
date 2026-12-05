@@ -1,17 +1,14 @@
-package io.github.goosewaremc.spheresofinfluencefortowny.hooks;
+package com.goosewaremc.spheresofinfluencefortowny.events;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.function.ToIntFunction;
 
 import org.bukkit.command.CommandSender;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-import io.github.goosewaremc.spheresofinfluencefortowny.SphereManager;
-import io.github.goosewaremc.spheresofinfluencefortowny.influence.SphereMath;
+import com.goosewaremc.spheresofinfluencefortowny.utils.DataUtils;
 import com.palmergames.bukkit.towny.TownyFormatter;
 import com.palmergames.bukkit.towny.TownySettings;
 import com.palmergames.bukkit.towny.event.nation.DisplayedNationsListSortEvent;
@@ -36,86 +33,87 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 /**
  * Applies sphere-of-influence overrides to Towny.
  *
- * Nothing here recalculates influence: all data is read from the cached metadata
- * via {@link SphereManager}.
+ * Nothing here recalculates influence: all data is read from the stored metadata
+ * via {@link DataUtils}.
  */
-public class TownyHooks implements Listener {
-
-	private static final String TOWN_SCREEN_KEY = "soi_town_influences";
-	private static final String NATION_SCREEN_KEY = "soi_nation_sphere";
+public class EventHandlers implements Listener {
 
 	/*
-	 * 1: The nation fill map colour of a town comes from the overriding nation.
+	 * The nation fill map colour of a town comes from the overriding nation.
 	 */
 	@EventHandler
 	public void onTownMapColourNationalCalculation(TownMapColourNationalCalculationEvent event) {
-		Nation overridingNation = SphereManager.getOverridingNation(event.getTown());
+		Nation overridingNation = DataUtils.getOverridingNation(event.getTown());
 		if (overridingNation == null)
 			return;
 		event.setMapColorHexCode(overridingNation.getMapColorHexCode());
 	}
 
 	/*
-	 * 2: The nation border map colour of a town comes from the overriding nation.
+	 * The nation border map colour of a town comes from the overriding nation.
 	 */
 	@EventHandler
 	public void onTownMapBorderColourNationalCalculation(TownMapBorderColourNationalCalculationEvent event) {
-		Nation overridingNation = SphereManager.getOverridingNation(event.getTown());
+		Nation overridingNation = DataUtils.getOverridingNation(event.getTown());
 		if (overridingNation == null)
 			return;
 		event.setMapBorderColorHexCode(overridingNation.getMapBorderColorHexCode());
 	}
 
 	/*
-	 * 3: The resident count shown in /n list comes from the sphere of influence.
+	 * The resident count shown in /n list comes from the sphere of influence.
 	 */
 	@EventHandler
 	public void onNationListDisplayedNumResidents(NationListDisplayedNumResidentsCalculationEvent event) {
-		event.setDisplayedValue(SphereManager.getSphereResidentCount(event.getNation()));
+		event.setDisplayedValue(DataUtils.getNumResidentsInSphereOfInfluence(event.getNation()));
 	}
 
 	/*
-	 * 4: The town count shown in /n list comes from the sphere of influence.
+	 * The town count shown in /n list comes from the sphere of influence.
 	 */
 	@EventHandler
 	public void onNationListDisplayedNumTowns(NationListDisplayedNumTownsCalculationEvent event) {
-		event.setDisplayedValue(SphereManager.getSphereTowns(event.getNation()).size());
+		event.setDisplayedValue(DataUtils.getNumTownsInSphereOfInfluence(event.getNation()));
 	}
 
 	/*
-	 * 5: The online resident count shown in /n list comes from the sphere of influence.
+	 * The online resident count shown in /n list comes from the sphere of influence.
 	 */
 	@EventHandler
 	public void onNationListDisplayedNumOnlinePlayers(NationListDisplayedNumOnlinePlayersCalculationEvent event) {
-		event.setDisplayedValue(SphereManager.getSphereOnlineResidentCount(event.getNation()));
+		event.setDisplayedValue(DataUtils.getNumOnlinePlayersInSphereOfInfluence(event.getNation()));
 	}
 
 	/*
-	 * Re-sort /n list by the displayed (sphere-of-influence) values, for the sort types whose values
-	 * are overridden above. Otherwise Towny would sort by the raw values, and the list would look out of order.
-	 * Each nation's value is computed once; the sort is stable, so ties keep Towny's order.
+	 * Re-sort the displayed /n list by the sphere-of-influence values.
+	 * Otherwise, Towny would sort by the raw values, and the list would look out of order.
 	 */
 	@EventHandler
 	public void onDisplayedNationsListSort(DisplayedNationsListSortEvent event) {
-		ToIntFunction<Nation> displayedValue = switch (event.getComparatorType()) {
-			case RESIDENTS -> SphereManager::getSphereResidentCount;
-			case TOWNS -> nation -> SphereManager.getSphereTowns(nation).size();
-			case ONLINE -> SphereManager::getSphereOnlineResidentCount;
-			default -> null;
-		};
-		if (displayedValue == null)
-			return;
-
-		event.setNations(SphereMath.sortByValueDescending(event.getNations(), displayedValue));
+		List<Nation> nations = new ArrayList<>(event.getNations());
+		switch (event.getComparatorType()) {
+			case RESIDENTS -> {
+				// Highest first
+				nations.sort((a, b) -> Integer.compare(DataUtils.getNumResidentsInSphereOfInfluence(b), DataUtils.getNumResidentsInSphereOfInfluence(a)));
+			}
+			case TOWNS -> {
+				// Highest first
+				nations.sort((a, b) -> Integer.compare(DataUtils.getNumTownsInSphereOfInfluence(b), DataUtils.getNumTownsInSphereOfInfluence(a)));
+			}
+			case ONLINE -> {
+				// Highest first
+				nations.sort((a, b) -> Integer.compare(DataUtils.getNumOnlinePlayersInSphereOfInfluence(b), DataUtils.getNumOnlinePlayersInSphereOfInfluence(a)));
+			}
+			default -> {
+				return; // Towny's own sort is correct for other types.
+			}
+		}
+		event.setNations(nations);
 	}
 
 	/*
-	 * 6: The nation level includes outside towns in the nation's sphere of influence,
-	 * and excludes the nation's own towns which are in the sphere of other nations.
-	 *
-	 * The event's modifier may be hypothetical (e.g. "what level would we be with N residents?"),
-	 * so rather than replacing it, it is adjusted by the difference between the nation's
-	 * sphere-of-influence value and its raw value.
+	 * The nation level counts the towns or residents in the nation's sphere of influence,
+	 * instead of the nation's own towns or residents.
 	 */
 	@EventHandler
 	public void onNationCalculateNationLevelNumber(NationCalculateNationLevelNumberEvent event) {
@@ -123,15 +121,17 @@ public class TownyHooks implements Listener {
 		if (nation.getManualNationLevel() >= 0)
 			return; // Admin-set levels are left alone.
 
-		int rawValue = TownySettings.getNationLevelModifier(nation);
-		int sphereValue = TownySettings.isNationLevelDeterminedByTownCount()
-				? SphereManager.getSphereTowns(nation).size()
-				: SphereManager.getSphereResidentCount(nation);
-		if (sphereValue == rawValue)
-			return;
+		// The event.getModifier()) field, which supplies a count is ignored,
+		// because it was based on raw nation data, rather than spheres of influence,
+		// so it cannot be relied on in this plugin.
+		// The counts are stored at each recalculation, as this event fires very often.
+		int count;
+		if (TownySettings.isNationLevelDeterminedByTownCount())
+			count = DataUtils.getNumTownsInSphereOfInfluence(nation);
+		else
+			count = DataUtils.getNumResidentsInSphereOfInfluence(nation);
 
-		int adjustedModifier = SphereMath.adjustNationLevelModifier(event.getModifier(), rawValue, sphereValue);
-		event.setNationLevelNumber(TownySettings.getNationLevelFromGivenInt(adjustedModifier));
+		event.setNationLevelNumber(TownySettings.getNationLevelFromGivenInt(count));
 	}
 
 	/*
@@ -148,14 +148,14 @@ public class TownyHooks implements Listener {
 	public void onTownStatusScreen(TownStatusScreenEvent event) {
 		CommandSender viewer = event.getCommandSender();
 		List<String> lines = new ArrayList<>();
-		for (Map.Entry<Nation, Integer> influence : SphereManager.getNationInfluences(event.getTown())) {
+		for (Map.Entry<Nation, Integer> influence : DataUtils.getNationInfluences(event.getTown()).entrySet()) {
 			String nationName = MiniMessage.miniMessage().escapeTags(influence.getKey().getName().replace('_', ' '));
 			lines.add(TownyFormatter.colourKeyValue(nationName, String.valueOf(influence.getValue())));
 		}
 		if (lines.isEmpty())
 			lines.add(TownyFormatter.colourKey(translate(viewer, "soi_town_influence_none")));
 
-		event.getStatusScreen().addComponentOf(TOWN_SCREEN_KEY, hoverable(translate(viewer, "soi_town_influence_label"), lines));
+		event.getStatusScreen().addComponentOf("soi_town_influences", hoverable(translate(viewer, "soi_town_influence_label"), lines));
 	}
 
 	/*
@@ -165,15 +165,14 @@ public class TownyHooks implements Listener {
 	@EventHandler
 	public void onNationStatusScreen(NationStatusScreenEvent event) {
 		Nation nation = event.getNation();
-		Set<Town> sphere = SphereManager.getSphereTowns(nation);
-		long ownTowns = sphere.stream().filter(nation::hasTown).count();
-		long foreignTowns = sphere.size() - ownTowns;
+		int foreignTowns = DataUtils.getNumForeignTownsInSphereOfInfluence(nation);
+		int ownTowns = DataUtils.getNumTownsInSphereOfInfluence(nation) - foreignTowns;
 
 		CommandSender viewer = event.getCommandSender();
 		List<String> lines = List.of(
 				TownyFormatter.colourKeyValue(translate(viewer, "soi_nation_sphere_own_towns"), String.valueOf(ownTowns)),
 				TownyFormatter.colourKeyValue(translate(viewer, "soi_nation_sphere_foreign_towns"), String.valueOf(foreignTowns)));
-		event.getStatusScreen().addComponentOf(NATION_SCREEN_KEY, hoverable(translate(viewer, "soi_nation_sphere_label"), lines));
+		event.getStatusScreen().addComponentOf("soi_nation_sphere", hoverable(translate(viewer, "soi_nation_sphere_label"), lines));
 	}
 
 	/** A Towny-styled "[label]" which shows the given lines, one per row, when hovered. */

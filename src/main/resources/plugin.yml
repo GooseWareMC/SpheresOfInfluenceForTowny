@@ -1,5 +1,5 @@
 name: SpheresOfInfluenceForTowny
-main: io.github.goosewaremc.spheresofinfluencefortowny.SpheresOfInfluenceForTowny
+main: com.goosewaremc.spheresofinfluencefortowny.SpheresOfInfluenceForTowny
 version: ${project.version}
 api-version: '1.19'
 author: Goosius
