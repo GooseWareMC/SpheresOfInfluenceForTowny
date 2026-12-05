@@ -27,7 +27,7 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match pom.xml version $POM_VERSION"
             exit 1
           fi
-      - name: Build and test
+      - name: Build
         run: mvn -B package
       - name: Publish release
         env:
