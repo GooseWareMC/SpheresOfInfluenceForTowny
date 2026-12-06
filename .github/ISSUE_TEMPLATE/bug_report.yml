@@ -34,7 +34,7 @@ body:
     id: plugin-version
     attributes:
       label: Spheres Of Influence For Towny version
-      placeholder: e.g. 0.0.1
+      placeholder: e.g. 0.1.0
     validations:
       required: true
   - type: input
