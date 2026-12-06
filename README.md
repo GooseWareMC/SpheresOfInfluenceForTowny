@@ -18,6 +18,8 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
   * The town's map colours change to those of the foreign nation. 
   * The town's contributions to the `/n list` page go to the foreign nation. 
   * The town's contributions to the nation level go to the foreign nation.
+* Example:
+  <img width="1098" height="515" alt="image" src="https://github.com/user-attachments/assets/8bc7abc6-0f40-460d-84bf-98aa645742fe" />
 
 ## 🏰 Meta Effects
 * 👑 Adds a new layer of geopolitical strategy. Every choice shifts the balance of influence:
@@ -31,12 +33,14 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
       * `IRL Example: West Germany considered the USSR its enemy, and did not fall into its sphere of influence.` 
 * 🗺️ Consolidates national territory:
   * **The problem** - Small towns planted deep inside a large nation's territory break up its map presence, and make it look smaller and more fragmented than it really is.
-  * **The solution** - Such towns fall into the surrounding nation's Sphere of Influence. They take on that nation's map colours, and count towards its `/n list` figures and nation level.
+  * **The solution** - Such towns fall into the large nation's Sphere of Influence. They take on that nation's map colours, and count towards its `/n list` figures and nation level.
   * **The result** - A nation's map presence and standing reflect the area it actually dominates.
 
 ## 🔍 Viewing Nation Influence
-* Each nation screen has a `[Sphere Of Influence]` hover, showing the number of home and foreign towns in the nation's Sphere of Influence.
-* Each town screen has a `[Nation Influences]` hover, listing strongest influences first.
+* Town Screen:
+  * <img width="642" height="202" alt="image" src="https://github.com/user-attachments/assets/67c46fe1-1a3d-42ee-a1c7-d5c819273df4" />
+* Nation Screen:
+  * <img width="647" height="160" alt="image" src="https://github.com/user-attachments/assets/4c9c280d-e221-47d8-8770-e89027686a03" />
 
 ## 📊 Calculating Nation Influence
 Every town which belongs to a nation is a **source** of influence for that nation. Every town on the server is a **target** which receives influence from nearby towns (including itself).
