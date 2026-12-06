@@ -15,6 +15,7 @@ soia_help_recalculate: "Tính lại toàn bộ ảnh hưởng của các quốc 
 soia_msg_reloaded: "<green>Đã tải lại cấu hình và các tệp ngôn ngữ."
 soia_msg_reload_failed: "<red>Tải lại thất bại. Hãy kiểm tra lỗi trong console."
 soia_msg_recalculation_started: "<green>Đang tính lại ảnh hưởng của các quốc gia..."
+soia_msg_recalculation_finished: "<green>Đã tính lại ảnh hưởng của các quốc gia."
 soia_msg_recalculation_already_running: "<red>Một lần tính lại đang được thực hiện."
 soia_msg_err_unknown_subcommand: "<red>Lệnh con không xác định. Hãy dùng /soia reload hoặc /soia recalculate."
 soia_msg_err_no_permission: "<red>Bạn không có đủ quyền để thực hiện lệnh này."

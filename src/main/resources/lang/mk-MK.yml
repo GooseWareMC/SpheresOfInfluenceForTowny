@@ -15,6 +15,7 @@ soia_help_recalculate: "Сега повторно ги пресметува си
 soia_msg_reloaded: "<green>Конфигурацијата и јазичните датотеки се повторно вчитани."
 soia_msg_reload_failed: "<red>Повторното вчитување не успеа. Проверете ја конзолата за грешки."
 soia_msg_recalculation_started: "<green>Се пресметуваат влијанијата на нациите..."
+soia_msg_recalculation_finished: "<green>Влијанијата на нациите се пресметани повторно."
 soia_msg_recalculation_already_running: "<red>Повторно пресметување е веќе во тек."
 soia_msg_err_unknown_subcommand: "<red>Непозната подкоманда. Користете /soia reload или /soia recalculate."
 soia_msg_err_no_permission: "<red>Немате дозвола да ја користите оваа команда."

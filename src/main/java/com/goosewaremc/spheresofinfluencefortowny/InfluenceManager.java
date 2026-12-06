@@ -8,16 +8,21 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 
+import org.bukkit.command.CommandSender;
+import org.jetbrains.annotations.Nullable;
+
 import com.goosewaremc.spheresofinfluencefortowny.utils.InfluenceCalculationUtils;
 import com.goosewaremc.spheresofinfluencefortowny.utils.InfluenceCalculationUtils.ResultOfInfluenceCalculation;
 import com.goosewaremc.spheresofinfluencefortowny.scheduling.PluginScheduler;
 import com.goosewaremc.spheresofinfluencefortowny.utils.ConfigUtil;
 import com.goosewaremc.spheresofinfluencefortowny.utils.DataUtils;
+import com.palmergames.bukkit.towny.TownyMessaging;
 import com.palmergames.bukkit.towny.TownyUniverse;
 import com.palmergames.bukkit.towny.event.nation.NationLevelDecreaseEvent;
 import com.palmergames.bukkit.towny.event.nation.NationLevelIncreaseEvent;
 import com.palmergames.bukkit.towny.object.Nation;
 import com.palmergames.bukkit.towny.object.Town;
+import com.palmergames.bukkit.towny.object.Translatable;
 
 /**
  * Runs the influence calculation cycle, typically once every couple of minutes (configurable),
@@ -35,7 +40,7 @@ public class InfluenceManager {
 		SpheresOfInfluenceForTowny plugin = SpheresOfInfluenceForTowny.getPlugin();
 		long periodTicks = ConfigUtil.getCycleIntervalMinutes() * 60L * 20L;
 		long initialDelayTicks = 20L * 30; // Give the server and other plugins time to finish starting up.
-		influenceCalculationTask = plugin.getScheduler().runSyncRepeating(InfluenceManager::calculateInfluences, initialDelayTicks, periodTicks);
+		influenceCalculationTask = plugin.getScheduler().runSyncRepeating(() -> calculateInfluences(null), initialDelayTicks, periodTicks);
 	}
 	public static void stopInfluenceCalculationCycle() {
 		if (influenceCalculationTask != null) {
@@ -48,9 +53,10 @@ public class InfluenceManager {
 	 * Calculate all nation influences, and store the results in metadata.
 	 * Runs entirely on the main thread (the global region thread on Folia).
 	 *
+	 * @param sender who to tell when it has finished, or null for nobody.
 	 * @return false if a recalculation was already in progress.
 	 */
-	public static boolean calculateInfluences() {
+	public static boolean calculateInfluences(@Nullable CommandSender sender) {
 		if (!influenceCalculationInProgress.compareAndSet(false, true))
 			return false;
 
@@ -60,6 +66,8 @@ public class InfluenceManager {
 				ResultOfInfluenceCalculation result = InfluenceCalculationUtils.calculate();
 				saveInfluencesToMetadata(result);
 				fireNationLevelChangeEventsIfRequired();
+				if (sender != null)
+					TownyMessaging.sendMsg(sender, Translatable.of("soia_msg_recalculation_finished"));
 			} catch (Exception e) {
 				plugin.getLogger().log(Level.SEVERE, "Problem calculating nation influences", e);
 			} finally {

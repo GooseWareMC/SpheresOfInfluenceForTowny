@@ -15,6 +15,7 @@ soia_help_recalculate: "Пересчитывает влияние всех на�
 soia_msg_reloaded: "<green>Конфигурация и языковые файлы перезагружены."
 soia_msg_reload_failed: "<red>Перезагрузка не удалась. Проверьте консоль на ошибки."
 soia_msg_recalculation_started: "<green>Пересчёт влияния наций..."
+soia_msg_recalculation_finished: "<green>Влияние наций пересчитано."
 soia_msg_recalculation_already_running: "<red>Пересчёт уже выполняется."
 soia_msg_err_unknown_subcommand: "<red>Неизвестная подкоманда. Используйте /soia reload или /soia recalculate."
 soia_msg_err_no_permission: "<red>У вас недостаточно прав для этой команды."

@@ -15,6 +15,7 @@ soia_help_recalculate: "คำนวณอิทธิพลของทุก�
 soia_msg_reloaded: "<green>โหลดการตั้งค่าและไฟล์ภาษาใหม่แล้ว"
 soia_msg_reload_failed: "<red>โหลดใหม่ล้มเหลว ตรวจสอบข้อผิดพลาดในคอนโซล"
 soia_msg_recalculation_started: "<green>กำลังคำนวณอิทธิพลของชาติใหม่..."
+soia_msg_recalculation_finished: "<green>คำนวณอิทธิพลของชาติใหม่เรียบร้อยแล้ว"
 soia_msg_recalculation_already_running: "<red>กำลังคำนวณใหม่อยู่แล้ว"
 soia_msg_err_unknown_subcommand: "<red>ไม่รู้จักคำสั่งย่อย ใช้ /soia reload หรือ /soia recalculate"
 soia_msg_err_no_permission: "<red>คุณไม่ได้รับอนุญาตให้ใช้คำสั่งนี้"

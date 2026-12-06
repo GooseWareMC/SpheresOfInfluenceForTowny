@@ -15,6 +15,7 @@ soia_help_recalculate: "すべての国の影響力を今すぐ再計算しま�
 soia_msg_reloaded: "<green>設定ファイルと言語ファイルを再読み込みしました。"
 soia_msg_reload_failed: "<red>再読み込みに失敗しました。コンソールでエラーを確認してください。"
 soia_msg_recalculation_started: "<green>国の影響力を再計算しています..."
+soia_msg_recalculation_finished: "<green>国の影響力を再計算しました。"
 soia_msg_recalculation_already_running: "<red>再計算はすでに実行中です。"
 soia_msg_err_unknown_subcommand: "<red>不明なサブコマンドです。/soia reload または /soia recalculate を使用してください。"
 soia_msg_err_no_permission: "<red>権限がありません。"

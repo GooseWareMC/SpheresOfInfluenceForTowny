@@ -15,6 +15,7 @@ soia_help_recalculate: "Bütün millət təsirlərini indi yenidən hesablayır.
 soia_msg_reloaded: "<green>Konfiqurasiya və dil faylları yenidən yükləndi."
 soia_msg_reload_failed: "<red>Yenidən yükləmə uğursuz oldu. Xətalar üçün konsolu yoxlayın."
 soia_msg_recalculation_started: "<green>Millət təsirləri yenidən hesablanır..."
+soia_msg_recalculation_finished: "<green>Millət təsirləri yenidən hesablandı."
 soia_msg_recalculation_already_running: "<red>Yenidən hesablama artıq davam edir."
 soia_msg_err_unknown_subcommand: "<red>Naməlum alt əmr. /soia reload və ya /soia recalculate istifadə edin."
 soia_msg_err_no_permission: "<red>Bu əmri istifadə etmək üçün icazəniz yoxdur."

@@ -15,6 +15,7 @@ soia_help_recalculate: "모든 국가 영향력을 지금 다시 계산합니다
 soia_msg_reloaded: "<green>설정 및 언어 파일을 다시 불러왔습니다."
 soia_msg_reload_failed: "<red>다시 불러오기에 실패했습니다. 콘솔에서 오류를 확인하세요."
 soia_msg_recalculation_started: "<green>국가 영향력을 다시 계산하는 중..."
+soia_msg_recalculation_finished: "<green>국가 영향력을 다시 계산했습니다."
 soia_msg_recalculation_already_running: "<red>이미 재계산이 진행 중입니다."
 soia_msg_err_unknown_subcommand: "<red>알 수 없는 하위 명령어입니다. /soia reload 또는 /soia recalculate를 사용하세요."
 soia_msg_err_no_permission: "<red>이 명령어를 사용할 권한이 없습니다."
