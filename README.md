@@ -38,9 +38,9 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 
 ## 🔍 Viewing Nation Influence
 * Town Screen:
-  * <img width="642" height="202" alt="image" src="https://github.com/user-attachments/assets/67c46fe1-1a3d-42ee-a1c7-d5c819273df4" />
+  * <img width="650" height="209" alt="image" src="https://github.com/user-attachments/assets/8f13b5c1-fc30-4173-b88a-c23ffb877f0c" />
 * Nation Screen:
-  * <img width="647" height="160" alt="image" src="https://github.com/user-attachments/assets/4c9c280d-e221-47d8-8770-e89027686a03" />
+  * <img width="650" height="157" alt="image" src="https://github.com/user-attachments/assets/6f881bac-5df9-4561-93ef-c6cf47da279c" />
 
 ## 📊 Calculating Nation Influence
 Every town which belongs to a nation is a **source** of influence for that nation. Every town on the server is a **target** which receives influence from nearby towns (including itself).
