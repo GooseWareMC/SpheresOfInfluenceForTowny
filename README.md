@@ -11,15 +11,15 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 * Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
 
 ## ⚙️ Mechanical Effects
-* Every town in a nation outputs influence, which is then soaked up by all nearby towns.
-* The power of influence is based on the size of the source town, is modified by various factors (see next section) and drops off over a distance of **3000 blocks** (`influence_distance.max_range`).
-* A nation's 'Sphere of Influence' comprises the towns which list that nation as their strongest influence.
-* If a town's strongest influence comes from a foreign nation instead of its own nation, then the town falls into that foreign nation's Sphere of Influence, and the following 3 effects apply:
-  * The town's map colours change to those of the foreign nation. 
-  * The town's contributions to the `/n list` page go to the foreign nation. 
-  * The town's contributions to the nation level go to the foreign nation.
 * Example:
   <img width="1098" height="515" alt="image" src="https://github.com/user-attachments/assets/8bc7abc6-0f40-460d-84bf-98aa645742fe" />
+* Every town in a nation outputs influence, which is then soaked up by all nearby towns.
+* The power of influence is based on the size of the source town, modified by various factors (see next section) and drops off over a distance of **3000 blocks** (`influence_distance.max_range`).
+* A nation's 'Sphere of Influence' comprises the towns which list that nation as their strongest influence.
+* If a town's strongest influence comes from a foreign nation instead of its own nation, then the town falls into that foreign nation's Sphere of Influence, and the following 3 effects apply:
+  * The town's map colour changes to that of the foreign nation. 
+  * The town's contributions to the `/n list` page go to the foreign nation. 
+  * The town's contributions to the nation level go to the foreign nation.
 
 ## 🏰 Meta Effects
 * 👑 Adds a new layer of geopolitical strategy. Every choice shifts the balance of influence:
@@ -125,7 +125,7 @@ Influence of Town A on different targets:
 * Code Cleanup & Polishing by Goosius
 * Code Reviewing on GitHub by Goosius
 * Local Server Testing by XLNuggets
-* Beta Testing by (Server ?)
+* Beta Testing by ? (***YOUR SERVER COULD BE CREDITED HERE!***)
 * Thanks to the playerbase on EMC, whose enthusiasm for improving geopolitical mechanics inspired this plugin.
 * Also, a huge thanks to the [TownyAdvanced](https://github.com/TownyAdvanced) team, whose years of dedicated work have made Towny the foundation of countless Minecraft communities, and without whom this add-on would not even be possible.
 
