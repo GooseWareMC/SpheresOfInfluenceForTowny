@@ -18,7 +18,6 @@ import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumResidents
 import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumTownsCalculationEvent;
 import com.palmergames.bukkit.towny.event.statusscreen.NationStatusScreenEvent;
 import com.palmergames.bukkit.towny.event.statusscreen.TownStatusScreenEvent;
-import com.palmergames.bukkit.towny.event.town.TownMapBorderColourNationalCalculationEvent;
 import com.palmergames.bukkit.towny.event.town.TownMapColourNationalCalculationEvent;
 import com.palmergames.bukkit.towny.object.Nation;
 import com.palmergames.bukkit.towny.object.Town;
@@ -47,17 +46,6 @@ public class EventHandlers implements Listener {
 		if (overridingNation == null)
 			return;
 		event.setMapColorHexCode(overridingNation.getMapColorHexCode());
-	}
-
-	/*
-	 * The nation border map colour of a town comes from the overriding nation.
-	 */
-	@EventHandler
-	public void onTownMapBorderColourNationalCalculation(TownMapBorderColourNationalCalculationEvent event) {
-		Nation overridingNation = DataUtils.getOverridingNation(event.getTown());
-		if (overridingNation == null)
-			return;
-		event.setMapBorderColorHexCode(overridingNation.getMapBorderColorHexCode());
 	}
 
 	/*

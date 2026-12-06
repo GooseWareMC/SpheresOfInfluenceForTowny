@@ -16,7 +16,7 @@ import com.palmergames.bukkit.towny.object.TranslationLoader;
 
 public final class SpheresOfInfluenceForTowny extends JavaPlugin {
 
-	private static final String REQUIRED_TOWNY_VERSION = "0.103.4.0";
+	private static final String REQUIRED_TOWNY_VERSION = "0.103.3.0";
 
 	private PluginScheduler scheduler;
 

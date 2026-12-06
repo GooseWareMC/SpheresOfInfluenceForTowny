@@ -7,7 +7,7 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 * This plugin also works well as a complement to a war plugin, by allowing one-sided disputes (*e.g. between an empire and a 1-resident town*) to be settled automatically, without a pointless battle. The effect of a town falling into a foreign sphere of influence is similar to the light-occupation mechanic found in earlier versions of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)***.
 
 ## 📦 Download
-* Requires Towny 0.103.4.0+.
+* Requires Towny 0.103.3.0+.
 * Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
 
 ## ⚙️ Mechanical Effects
