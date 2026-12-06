@@ -1,32 +1,34 @@
 # Spheres Of Influence For Towny
 
-## 🌍 Overview
-* Towny Nations already compete for geopolitical influence. This plugin turns that contest into a measurable game mechanic.
-* The competition can be friendly, like a classic 'border region' between two friendly empires.
-* Or it can be hostile, with a dispute over territorial influence leading to full-scale war.
-* By default, influence works in the style of ancient and medieval times IRL, when national borders were more vague and flexible than in modern times. The configuration can also be adjusted to a stricter, modern style.
+## 🌍 Introduction
+From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** comes a new plugin: ***[Spheres Of Influence For Towny](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny)***.
+* This plugin gives nations a new way to compete, by implementing the classic geopolitical idea of national 'Spheres of Influence'.
+* This plugin is most beneficial on servers without a war plugin, where nations may struggle to achieve meaningful "wins" over rival nations.
+* This plugin also works well as a complement to a war plugin, by allowing one-sided disputes (*e.g. between an empire and a 1-resident town*) to be settled automatically, without a pointless battle. The effect of a town falling into a foreign sphere of influence is similar to the light-occupation mechanic found in earlier versions of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)***.
 
 ## 📦 Download
 * Requires Towny 0.103.4.0+.
 * Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
 
-## 🏰 Effects
-Every town in a nation outputs influence, which is then soaked up by all nearby towns.
-A nation's 'Sphere of Influence' includes only the towns which list that nation as their strongest influence.
+## ⚙️ Mechanical Effects
+* Every town in a nation outputs influence, which is then soaked up by all nearby towns.
+* The power of influence is based on the size of the source town, is modified by various factors (see next section) and drops off over a distance of **3000 blocks** (`influence_distance.max_range`).
+* A nation's 'Sphere of Influence' comprises the towns which list that nation as their strongest influence.
+* If a town's strongest influence comes from a foreign nation instead of its own nation, then the town falls into that foreign nation's Sphere of Influence, and the following 3 effects apply:
+  * The town's map colours change to those of the foreign nation. 
+  * The town's contributions to the `/n list` page go to the foreign nation. 
+  * The town's contributions to the nation level go to the foreign nation.
 
-If a town's strongest influence comes from a foreign nation instead of its own nation, then the town falls into that foreign nation's Sphere of Influence, and the following 3 effects apply:
-1. The town's map colours change to those of the foreign nation.
-2. The town's contributions to the `/n list` page go to the foreign nation.
-3. The town's contributions to the nation level go to the foreign nation.
-
-## 🎁 Benefits
+## 🏰 Meta Effects
 * 👑 Adds a new layer of geopolitical strategy. Every choice shifts the balance of influence:
   * **Grow** - Recruit residents and claim land, especially in border towns.
   * **Settle** - Found new towns near contested regions to project influence there.
-  * **Ally** - Allied nations exert more influence on each other's towns (+20%).
-  * **Make enemies** - Declaring a nation as an enemy reduces its influence on your towns (-60%).
   * **Go neutral** - A town can go neutral/peaceful, reducing its normal projected influence (-80%).
   * **Position your capital** - A capital projects a lot more influence than a regular town (+40%).
+  * **Ally** - Allied nations exert more influence on each other's towns (+20%). 
+      * `IRL Example: East Germany considered the USSR its ally, and fell into its sphere of influence.`
+  * **Make enemies** - Declaring a nation as an enemy reduces its influence on your towns (-60%).
+      * `IRL Example: West Germany considered the USSR its enemy, and did not fall into its sphere of influence.` 
 * 🗺️ Consolidates national territory:
   * **The problem** - Small towns planted deep inside a large nation's territory break up its map presence, and make it look smaller and more fragmented than it really is.
   * **The solution** - Such towns fall into the surrounding nation's Sphere of Influence. They take on that nation's map colours, and count towards its `/n list` figures and nation level.
@@ -76,7 +78,7 @@ This is exactly what occurs in real-world geopolitics:
 Given two allied nations, the weaker nation gains a disproportionate increase in security, trade etc., at the cost of a disproportionate increase in influence from the stronger nation, on culture, national policies etc.* 
 
 ### 5. Distance drop-off
-Influence weakens with distance, using the "Power Rule", a standard for measuring geopolitical influence.
+Influence weakens with distance, using the "Power Rule".
 
 `multiplier = 1 / (1 + floor(distance / 200)) ^ 1`
 
@@ -111,7 +113,7 @@ Influence of Town A on different targets:
 
 ## 🤝 Contributing
 * Found a bug or have an idea? Please [open an issue](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/issues/new/choose).
-* Want to help with the code? See [CONTRIBUTING.md](CONTRIBUTING.md).
+* Want to help with the code? See how to [contribute to the plugin](CONTRIBUTING.md).
 
 ## 🙏 Credits
 * Designed by Goosius
