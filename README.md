@@ -6,7 +6,7 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 * This plugin is most beneficial on servers without a war plugin, where nations may currently struggle to achieve meaningful "wins" over rival nations.
 * This plugin also pairs well with a war plugin. Disputes over influence give nations a natural reason to go to war, while one-sided disputes (e.g. between an empire and a 1-resident town) are settled automatically, with no need for a pointless battle.
 
-## 📦 Download
+## 📦 Installation
 * Requires Towny 0.103.3.0+.
 * Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
 
