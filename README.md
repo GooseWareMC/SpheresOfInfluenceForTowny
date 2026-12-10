@@ -7,8 +7,8 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 * This plugin also pairs well with a war plugin. Disputes over influence give nations a natural reason to go to war, while one-sided disputes (e.g. between an empire and a 1-resident town) are settled automatically, with no need for a pointless battle.
 
 ## 📦 Installation
-* Requires Towny 0.103.3.0+.
-* Download the latest jar from the [Releases page](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
+* Check that your server is running  [Towny](https://github.com/TownyAdvanced/Towny/releases) 0.103.4.0+.
+* Download the latest SOIFT jar from the [HERE](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
 
 ## ⚙️ Mechanical Effects
 * Example:
@@ -38,7 +38,7 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
   * **The result** - A nation's map presence and standing reflect the area it actually dominates.
 
 ## 🔍 Viewing Spheres Of Influence
-* Town Screen (the `[Loyalties]` hover shows the town's loyalty to each nation, e.g. `Nation X: 62%`, `Nation Y: 38%`):
+* Town Screen:
   * <img width="671" height="198" alt="image" src="https://github.com/user-attachments/assets/28d22d78-27ab-44e4-bfe4-cf1a26bf627a" />
 * Nation Screen:
   * <img width="718" height="165" alt="image" src="https://github.com/user-attachments/assets/10208b0c-f0d5-4065-8dea-0b69587d2f8c" />
