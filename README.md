@@ -12,7 +12,7 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 
 ## ⚙️ Mechanical Effects
 * Example:
-  <img width="1260" height="671" alt="image" src="https://github.com/user-attachments/assets/7d726529-7f82-461f-b325-2dd6221649ac" />
+  <img width="1111" height="573" alt="image" src="https://github.com/user-attachments/assets/94b8902a-c3ef-446b-b386-a8d8f1f76863" />
 * Every town in a nation outputs influence, which is then soaked up by all nearby towns.
 * The power of influence is based on the size of the source town, modified by various factors (see next section) and drops off over a distance of **3000 blocks** (`influence_distance.max_range`).
 * A nation's 'Sphere of Influence' comprises the towns which list that nation as their strongest influence.
