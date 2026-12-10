@@ -1,6 +1,6 @@
 # Tela de status da cidade
-soi_town_influence_label: "Influências de nações"
-soi_town_influence_none: "Nenhuma"
+soi_town_loyalties_label: "Lealdades"
+soi_town_loyalties_none: "Nenhuma"
 
 # Tela de status da nação
 soi_nation_sphere_label: "Esfera de Influência"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Cidades estrangeiras:"
 soia_help_header: "<gold>Comandos de administração do SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Recarrega a configuração e os arquivos de idioma."
-soia_help_recalculate: "Recalcula agora todas as influências das nações."
+soia_help_recalculate: "Executa agora a atualização horária de lealdades."
 soia_msg_reloaded: "<green>Configuração e arquivos de idioma recarregados."
 soia_msg_reload_failed: "<red>Falha ao recarregar. Verifique o console para ver os erros."
-soia_msg_recalculation_started: "<green>Recalculando as influências das nações..."
-soia_msg_recalculation_finished: "<green>Influências das nações recalculadas."
+soia_msg_recalculation_started: "<green>Atualizando as lealdades das cidades..."
+soia_msg_recalculation_finished: "<green>Lealdades das cidades atualizadas."
 soia_msg_recalculation_already_running: "<red>Já existe um recálculo em andamento."
 soia_msg_err_unknown_subcommand: "<red>Subcomando desconhecido. Use /soia reload ou /soia recalculate."
 soia_msg_err_no_permission: "<red>Você não tem permissões suficientes para executar esse comando."

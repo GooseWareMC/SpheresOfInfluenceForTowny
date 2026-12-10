@@ -2,6 +2,7 @@ package com.goosewaremc.spheresofinfluencefortowny;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -11,11 +12,10 @@ import java.util.logging.Level;
 import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.Nullable;
 
-import com.goosewaremc.spheresofinfluencefortowny.utils.InfluenceCalculationUtils;
-import com.goosewaremc.spheresofinfluencefortowny.utils.InfluenceCalculationUtils.ResultOfInfluenceCalculation;
-import com.goosewaremc.spheresofinfluencefortowny.scheduling.PluginScheduler;
 import com.goosewaremc.spheresofinfluencefortowny.utils.ConfigUtil;
 import com.goosewaremc.spheresofinfluencefortowny.utils.DataUtils;
+import com.goosewaremc.spheresofinfluencefortowny.utils.InfluenceCalculationUtils;
+import com.goosewaremc.spheresofinfluencefortowny.utils.LoyaltyUtils;
 import com.palmergames.bukkit.towny.TownyMessaging;
 import com.palmergames.bukkit.towny.TownyUniverse;
 import com.palmergames.bukkit.towny.event.nation.NationLevelDecreaseEvent;
@@ -25,73 +25,70 @@ import com.palmergames.bukkit.towny.object.Town;
 import com.palmergames.bukkit.towny.object.Translatable;
 
 /**
- * Runs the influence calculation cycle, typically once every couple of minutes (configurable),
+ * Runs the hourly update: calculates nation influences, updates every town's loyalty points,
  * and stores the results in town and nation metadata via {@link DataUtils}.
+ *
+ * It runs on Towny's new hour, or when an admin uses /soia recalculate.
  */
 public class InfluenceManager {
 
-	private static final AtomicBoolean influenceCalculationInProgress = new AtomicBoolean(false);
-	private static PluginScheduler.Task influenceCalculationTask;
-	/** Nation uuid -> nation level, as of the last recalculation cycle. */
-	private static Map<UUID, Integer> nationLevelsFromLastCycle = new HashMap<>();
-
-	public static void startInfluenceCalculationCycle() {
-		stopInfluenceCalculationCycle();
-		SpheresOfInfluenceForTowny plugin = SpheresOfInfluenceForTowny.getPlugin();
-		long periodTicks = ConfigUtil.getCycleIntervalMinutes() * 60L * 20L;
-		long initialDelayTicks = 20L * 30; // Give the server and other plugins time to finish starting up.
-		influenceCalculationTask = plugin.getScheduler().runSyncRepeating(() -> calculateInfluences(null), initialDelayTicks, periodTicks);
-	}
-	public static void stopInfluenceCalculationCycle() {
-		if (influenceCalculationTask != null) {
-			influenceCalculationTask.cancel();
-			influenceCalculationTask = null;
-		}
-	}
+	private static final AtomicBoolean updateInProgress = new AtomicBoolean(false);
+	/** Nation uuid -> nation level, as of the last update. */
+	private static Map<UUID, Integer> nationLevelsFromLastUpdate = new HashMap<>();
 
 	/**
-	 * Calculate all nation influences, and store the results in metadata.
+	 * Calculate all nation influences, update town loyalties, and store the results in metadata.
 	 * Runs entirely on the main thread (the global region thread on Folia).
 	 *
 	 * @param sender who to tell when it has finished, or null for nobody.
-	 * @return false if a recalculation was already in progress.
+	 * @return false if an update was already in progress.
 	 */
-	public static boolean calculateInfluences(@Nullable CommandSender sender) {
-		if (!influenceCalculationInProgress.compareAndSet(false, true))
+	public static boolean updateLoyalties(@Nullable CommandSender sender) {
+		if (!updateInProgress.compareAndSet(false, true))
 			return false;
 
 		SpheresOfInfluenceForTowny plugin = SpheresOfInfluenceForTowny.getPlugin();
 		plugin.getScheduler().runSync(() -> {
 			try {
-				ResultOfInfluenceCalculation result = InfluenceCalculationUtils.calculate();
-				saveInfluencesToMetadata(result);
+				Map<UUID, Map<UUID, Double>> townInfluences = InfluenceCalculationUtils.calculate();
+				saveLoyaltiesToMetadata(townInfluences);
 				fireNationLevelChangeEventsIfRequired();
 				if (sender != null)
 					TownyMessaging.sendMsg(sender, Translatable.of("soia_msg_recalculation_finished"));
 			} catch (Exception e) {
-				plugin.getLogger().log(Level.SEVERE, "Problem calculating nation influences", e);
+				plugin.getLogger().log(Level.SEVERE, "Problem updating town loyalties", e);
 			} finally {
-				influenceCalculationInProgress.set(false);
+				updateInProgress.set(false);
 			}
 		});
 		return true;
 	}
 
-	private static void saveInfluencesToMetadata(ResultOfInfluenceCalculation resultOfInfluenceCalculation) {
-		int townsSaved = 0;
+	private static void saveLoyaltiesToMetadata(Map<UUID, Map<UUID, Double>> townInfluences) {
+		double decayPercent = ConfigUtil.getLoyaltyDecayPercent();
+		long cap = ConfigUtil.getLoyaltyCap();
+		Map<UUID, Set<UUID>> nationSphereForeignTowns = new HashMap<>();
+
 		for (Town town : new ArrayList<>(TownyUniverse.getInstance().getTowns())) {
-			Map<UUID, Integer> influences = resultOfInfluenceCalculation.townInfluences().getOrDefault(town.getUUID(), Map.of());
-			boolean changed = DataUtils.setNationInfluences(town, influences);
-			changed |= DataUtils.setOverridingNationUUID(town, resultOfInfluenceCalculation.overridingNations().get(town.getUUID()));
-			if (changed) {
+			Map<UUID, Long> oldLoyalties = new HashMap<>();
+			DataUtils.getNationLoyalties(town).forEach((nation, points) -> oldLoyalties.put(nation.getUUID(), points));
+			Map<UUID, Long> loyalties = LoyaltyUtils.applyHourlyChange(oldLoyalties, townInfluences.getOrDefault(town.getUUID(), Map.of()), decayPercent, cap);
+
+			UUID ownNationUUID = town.hasNation() ? town.getNationOrNull().getUUID() : null;
+			UUID topNationUUID = LoyaltyUtils.getTopNation(loyalties, ownNationUUID);
+			UUID overridingNationUUID = topNationUUID == null || topNationUUID.equals(ownNationUUID) ? null : topNationUUID;
+			if (overridingNationUUID != null)
+				nationSphereForeignTowns.computeIfAbsent(overridingNationUUID, k -> new HashSet<>()).add(town.getUUID());
+
+			boolean changed = DataUtils.setNationLoyalties(town, loyalties);
+			changed |= DataUtils.setOverridingNationUUID(town, overridingNationUUID);
+			changed |= DataUtils.removeLegacyInfluences(town);
+			if (changed)
 				town.save();
-				townsSaved++;
-			}
 		}
 
-		int nationsSaved = 0;
 		for (Nation nation : new ArrayList<>(TownyUniverse.getInstance().getNations())) {
-			Set<UUID> foreignTowns = resultOfInfluenceCalculation.nationSphereForeignTowns().getOrDefault(nation.getUUID(), Set.of());
+			Set<UUID> foreignTowns = nationSphereForeignTowns.getOrDefault(nation.getUUID(), Set.of());
 			boolean changed = DataUtils.setSphereForeignTownUUIDs(nation, foreignTowns);
 
 			// Store the sphere's town and resident counts, for the nation level.
@@ -100,22 +97,19 @@ public class InfluenceManager {
 			changed |= DataUtils.setNumTownsInSphereOfInfluence(nation, sphereTowns.size());
 			changed |= DataUtils.setNumResidentsInSphereOfInfluence(nation, numResidents);
 
-			if (changed) {
+			if (changed)
 				nation.save();
-				nationsSaved++;
-			}
 		}
 
-		if (townsSaved > 0 || nationsSaved > 0)
-			SpheresOfInfluenceForTowny.getPlugin().getLogger().info("Nation influences recalculated. Updated " + townsSaved + " towns and " + nationsSaved + " nations.");
+		SpheresOfInfluenceForTowny.getPlugin().getLogger().info("Town loyalties updated.");
 	}
 
 	/**
-	 * Compare each nation's level with its level at the last recalculation cycle,
+	 * Compare each nation's level with its level at the last update,
 	 * and fire Towny's level increase/decrease events for any which changed.
 	 * Towny uses these events to refresh permissions for ranks which require a nation level.
 	 *
-	 * Nothing is fired on the first cycle after startup, as there are no previous levels to compare with.
+	 * Nothing is fired on the first update after startup, as there are no previous levels to compare with.
 	 */
 	private static void fireNationLevelChangeEventsIfRequired() {
 		Map<UUID, Integer> nationLevels = new HashMap<>();
@@ -123,7 +117,7 @@ public class InfluenceManager {
 			int level = nation.getLevelNumber();
 			nationLevels.put(nation.getUUID(), level);
 
-			Integer previousLevel = nationLevelsFromLastCycle.get(nation.getUUID());
+			Integer previousLevel = nationLevelsFromLastUpdate.get(nation.getUUID());
 			if (previousLevel == null)
 				continue;
 			if (level > previousLevel)
@@ -131,6 +125,6 @@ public class InfluenceManager {
 			else if (level < previousLevel)
 				new NationLevelDecreaseEvent(nation).callEvent();
 		}
-		nationLevelsFromLastCycle = nationLevels;
+		nationLevelsFromLastUpdate = nationLevels;
 	}
 }

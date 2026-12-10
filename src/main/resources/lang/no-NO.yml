@@ -1,6 +1,6 @@
 # Statusskjerm for by
-soi_town_influence_label: "Nasjoners innflytelse"
-soi_town_influence_none: "Ingen"
+soi_town_loyalties_label: "Lojalitet"
+soi_town_loyalties_none: "Ingen"
 
 # Statusskjerm for nasjon
 soi_nation_sphere_label: "Innflytelsessfære"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Utenlandske byer:"
 soia_help_header: "<gold>SpheresOfInfluenceForTowny admin-kommandoer:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Laster inn konfigurasjonen og språkfilene på nytt."
-soia_help_recalculate: "Beregner all nasjonal innflytelse på nytt nå."
+soia_help_recalculate: "Kjører den timevise lojalitetsoppdateringen nå."
 soia_msg_reloaded: "<green>Konfigurasjon og språkfiler lastet inn på nytt."
 soia_msg_reload_failed: "<red>Innlasting mislyktes. Sjekk konsollen for feil."
-soia_msg_recalculation_started: "<green>Beregner nasjoners innflytelse på nytt..."
-soia_msg_recalculation_finished: "<green>Nasjoners innflytelse er beregnet på nytt."
+soia_msg_recalculation_started: "<green>Oppdaterer byenes lojalitet..."
+soia_msg_recalculation_finished: "<green>Byenes lojalitet er oppdatert."
 soia_msg_recalculation_already_running: "<red>En ny beregning pågår allerede."
 soia_msg_err_unknown_subcommand: "<red>Ukjent underkommando. Bruk /soia reload eller /soia recalculate."
 soia_msg_err_no_permission: "<red>Du har ikke nok tilganger for den kommandoen."

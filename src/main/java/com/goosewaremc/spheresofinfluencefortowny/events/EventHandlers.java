@@ -3,14 +3,19 @@ package com.goosewaremc.spheresofinfluencefortowny.events;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
 
 import org.bukkit.command.CommandSender;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
+import com.goosewaremc.spheresofinfluencefortowny.InfluenceManager;
+import com.goosewaremc.spheresofinfluencefortowny.SpheresOfInfluenceForTowny;
 import com.goosewaremc.spheresofinfluencefortowny.utils.DataUtils;
+import com.goosewaremc.spheresofinfluencefortowny.utils.LoyaltyUtils;
 import com.palmergames.bukkit.towny.TownyFormatter;
 import com.palmergames.bukkit.towny.TownySettings;
+import com.palmergames.bukkit.towny.event.TranslationLoadEvent;
 import com.palmergames.bukkit.towny.event.nation.DisplayedNationsListSortEvent;
 import com.palmergames.bukkit.towny.event.nation.NationCalculateNationLevelNumberEvent;
 import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumOnlinePlayersCalculationEvent;
@@ -18,10 +23,12 @@ import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumResidents
 import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumTownsCalculationEvent;
 import com.palmergames.bukkit.towny.event.statusscreen.NationStatusScreenEvent;
 import com.palmergames.bukkit.towny.event.statusscreen.TownStatusScreenEvent;
+import com.palmergames.bukkit.towny.event.time.NewHourEvent;
 import com.palmergames.bukkit.towny.event.town.TownMapColourNationalCalculationEvent;
 import com.palmergames.bukkit.towny.object.Nation;
 import com.palmergames.bukkit.towny.object.Town;
 import com.palmergames.bukkit.towny.object.Translatable;
+import com.palmergames.bukkit.towny.object.TranslationLoader;
 import com.palmergames.bukkit.towny.utils.TownyComponents;
 
 import net.kyori.adventure.text.Component;
@@ -32,10 +39,34 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 /**
  * Applies sphere-of-influence overrides to Towny.
  *
- * Nothing here recalculates influence: all data is read from the stored metadata
- * via {@link DataUtils}.
+ * Apart from starting the hourly update, nothing here recalculates anything:
+ * all data is read from the stored metadata via {@link DataUtils}.
  */
 public class EventHandlers implements Listener {
+
+	/*
+	 * When Towny reloads its language strings, it drops every plugin's strings,
+	 * so add this plugin's strings again.
+	 */
+	@EventHandler
+	public void onTranslationLoad(TranslationLoadEvent event) {
+		SpheresOfInfluenceForTowny plugin = SpheresOfInfluenceForTowny.getPlugin();
+		try {
+			TranslationLoader loader = new TranslationLoader(plugin);
+			loader.load();
+			loader.getTranslations().forEach((locale, strings) -> strings.forEach((key, value) -> event.addTranslation(locale, key, value)));
+		} catch (Exception e) {
+			plugin.getLogger().log(Level.SEVERE, "Could not reload language files", e);
+		}
+	}
+
+	/*
+	 * Every new hour, update town loyalties.
+	 */
+	@EventHandler
+	public void onNewHour(NewHourEvent event) {
+		InfluenceManager.updateLoyalties(null);
+	}
 
 	/*
 	 * The nation fill map colour of a town comes from the overriding nation.
@@ -112,7 +143,7 @@ public class EventHandlers implements Listener {
 		// The event.getModifier()) field, which supplies a count is ignored,
 		// because it was based on raw nation data, rather than spheres of influence,
 		// so it cannot be relied on in this plugin.
-		// The counts are stored at each recalculation, as this event fires very often.
+		// The counts are stored at each hourly update, as this event fires very often.
 		int count;
 		if (TownySettings.isNationLevelDeterminedByTownCount())
 			count = DataUtils.getNumTownsInSphereOfInfluence(nation);
@@ -129,21 +160,21 @@ public class EventHandlers implements Listener {
 	 */
 
 	/*
-	 * Town screen: a "[Nation Influences]" entry whose hover lists every influence, strongest first
-	 * (or "None").
+	 * Town screen: a "[Loyalties]" entry whose hover lists the town's loyalty to each nation
+	 * as a percentage, highest first (or "None").
 	 */
 	@EventHandler
 	public void onTownStatusScreen(TownStatusScreenEvent event) {
 		CommandSender viewer = event.getCommandSender();
 		List<String> lines = new ArrayList<>();
-		for (Map.Entry<Nation, Integer> influence : DataUtils.getNationInfluences(event.getTown()).entrySet()) {
-			String nationName = MiniMessage.miniMessage().escapeTags(influence.getKey().getName().replace('_', ' '));
-			lines.add(TownyFormatter.colourKeyValue(nationName, String.valueOf(influence.getValue())));
+		for (Map.Entry<Nation, String> loyalty : LoyaltyUtils.toDisplayPercentages(DataUtils.getNationLoyalties(event.getTown())).entrySet()) {
+			String nationName = MiniMessage.miniMessage().escapeTags(loyalty.getKey().getName().replace('_', ' '));
+			lines.add(TownyFormatter.colourKeyValue(nationName, MiniMessage.miniMessage().escapeTags(loyalty.getValue())));
 		}
 		if (lines.isEmpty())
-			lines.add(TownyFormatter.colourKey(translate(viewer, "soi_town_influence_none")));
+			lines.add(TownyFormatter.colourKey(translate(viewer, "soi_town_loyalties_none")));
 
-		event.getStatusScreen().addComponentOf("soi_town_influences", hoverable(translate(viewer, "soi_town_influence_label"), lines));
+		event.getStatusScreen().addComponentOf("soi_town_loyalties", hoverable(translate(viewer, "soi_town_loyalties_label"), lines));
 	}
 
 	/*

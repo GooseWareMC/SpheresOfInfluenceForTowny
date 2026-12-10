@@ -10,11 +10,6 @@ import org.bukkit.plugin.Plugin;
  */
 public final class PluginScheduler {
 
-	/** Handle used to stop a repeating task. */
-	public interface Task {
-		void cancel();
-	}
-
 	private final Plugin plugin;
 	private final boolean folia;
 
@@ -38,17 +33,5 @@ public final class PluginScheduler {
 			Bukkit.getGlobalRegionScheduler().run(plugin, task -> runnable.run());
 		else
 			Bukkit.getScheduler().runTask(plugin, runnable);
-	}
-
-	/** Run a task repeatedly on the main (or Folia global region) thread. */
-	public Task runSyncRepeating(Runnable runnable, long delayTicks, long periodTicks) {
-		long delay = Math.max(1L, delayTicks);
-		long period = Math.max(1L, periodTicks);
-		if (folia) {
-			var handle = Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin, task -> runnable.run(), delay, period);
-			return handle::cancel;
-		}
-		var handle = Bukkit.getScheduler().runTaskTimer(plugin, runnable, delay, period);
-		return handle::cancel;
 	}
 }

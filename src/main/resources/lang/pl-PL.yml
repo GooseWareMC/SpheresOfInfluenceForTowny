@@ -1,6 +1,6 @@
 # Ekran statusu miasta
-soi_town_influence_label: "Wpływy nacji"
-soi_town_influence_none: "Brak"
+soi_town_loyalties_label: "Lojalności"
+soi_town_loyalties_none: "Brak"
 
 # Ekran statusu nacji
 soi_nation_sphere_label: "Strefa wpływów"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Obce miasta:"
 soia_help_header: "<gold>Komendy administracyjne SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Przeładowuje konfigurację i pliki językowe."
-soia_help_recalculate: "Przelicza teraz wszystkie wpływy nacji."
+soia_help_recalculate: "Uruchamia teraz cogodzinną aktualizację lojalności."
 soia_msg_reloaded: "<green>Przeładowano konfigurację i pliki językowe."
 soia_msg_reload_failed: "<red>Przeładowanie nie powiodło się. Sprawdź błędy w konsoli."
-soia_msg_recalculation_started: "<green>Przeliczanie wpływów nacji..."
-soia_msg_recalculation_finished: "<green>Wpływy nacji zostały przeliczone."
+soia_msg_recalculation_started: "<green>Aktualizowanie lojalności miast..."
+soia_msg_recalculation_finished: "<green>Lojalność miast zaktualizowana."
 soia_msg_recalculation_already_running: "<red>Przeliczanie jest już w toku."
 soia_msg_err_unknown_subcommand: "<red>Nieznana podkomenda. Użyj /soia reload lub /soia recalculate."
 soia_msg_err_no_permission: "<red>Nie masz wymaganych uprawnień, aby użyć tego polecenia."

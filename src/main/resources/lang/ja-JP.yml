@@ -1,6 +1,6 @@
 # 町のステータス画面
-soi_town_influence_label: "国の影響力"
-soi_town_influence_none: "なし"
+soi_town_loyalties_label: "忠誠"
+soi_town_loyalties_none: "なし"
 
 # 国のステータス画面
 soi_nation_sphere_label: "勢力圏"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "他国の町:"
 soia_help_header: "<gold>SpheresOfInfluenceForTowny 管理コマンド:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "設定ファイルと言語ファイルを再読み込みします。"
-soia_help_recalculate: "すべての国の影響力を今すぐ再計算します。"
+soia_help_recalculate: "1時間ごとの忠誠度更新を今すぐ実行します。"
 soia_msg_reloaded: "<green>設定ファイルと言語ファイルを再読み込みしました。"
 soia_msg_reload_failed: "<red>再読み込みに失敗しました。コンソールでエラーを確認してください。"
-soia_msg_recalculation_started: "<green>国の影響力を再計算しています..."
-soia_msg_recalculation_finished: "<green>国の影響力を再計算しました。"
+soia_msg_recalculation_started: "<green>町の忠誠度を更新しています..."
+soia_msg_recalculation_finished: "<green>町の忠誠度を更新しました。"
 soia_msg_recalculation_already_running: "<red>再計算はすでに実行中です。"
 soia_msg_err_unknown_subcommand: "<red>不明なサブコマンドです。/soia reload または /soia recalculate を使用してください。"
 soia_msg_err_no_permission: "<red>権限がありません。"

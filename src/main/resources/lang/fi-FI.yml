@@ -1,6 +1,6 @@
 # Kylän tilanäkymä
-soi_town_influence_label: "Valtioiden vaikutus"
-soi_town_influence_none: "Ei mitään"
+soi_town_loyalties_label: "Uskollisuudet"
+soi_town_loyalties_none: "Ei mitään"
 
 # Valtion tilanäkymä
 soi_nation_sphere_label: "Vaikutuspiiri"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Vieraat kylät:"
 soia_help_header: "<gold>SpheresOfInfluenceForTowny-ylläpitokomennot:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Lataa asetukset ja kielitiedostot uudelleen."
-soia_help_recalculate: "Laskee kaikkien valtioiden vaikutuksen uudelleen nyt."
+soia_help_recalculate: "Suorittaa tunnittaisen uskollisuuspäivityksen nyt."
 soia_msg_reloaded: "<green>Asetukset ja kielitiedostot ladattu uudelleen."
 soia_msg_reload_failed: "<red>Uudelleenlataus epäonnistui. Tarkista virheet konsolista."
-soia_msg_recalculation_started: "<green>Lasketaan valtioiden vaikutusta uudelleen..."
-soia_msg_recalculation_finished: "<green>Valtioiden vaikutus laskettu uudelleen."
+soia_msg_recalculation_started: "<green>Päivitetään kaupunkien uskollisuutta..."
+soia_msg_recalculation_finished: "<green>Kaupunkien uskollisuus päivitetty."
 soia_msg_recalculation_already_running: "<red>Uudelleenlaskenta on jo käynnissä."
 soia_msg_err_unknown_subcommand: "<red>Tuntematon alikomento. Käytä /soia reload tai /soia recalculate."
 soia_msg_err_no_permission: "<red>Sinulla ei ole riittäviä oikeuksia tähän komentoon."

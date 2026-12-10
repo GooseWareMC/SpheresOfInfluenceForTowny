@@ -21,9 +21,9 @@ import com.palmergames.bukkit.towny.object.TownyObject;
 import com.palmergames.bukkit.towny.object.metadata.StringDataField;
 
 /**
- * Reads and writes the results of the influence calculation, which are stored in Towny's town and nation metadata.
+ * Reads and writes the plugin's data, which is stored in Towny's town and nation metadata.
  *
- * The results are written once per recalculation cycle, so between cycles they can disagree with live Towny data
+ * The data is written once per hourly update, so between updates it can disagree with live Towny data
  * (e.g. a town was deleted, or joined a different nation). Where that matters, the getters check against live data.
  *
  * The setters never save the town or nation. They return true if the stored value changed, so the caller can save once.
@@ -34,8 +34,10 @@ public final class DataUtils {
 	 * Metadata tags
 	 */
 
-	/** On a town: the influence of each nation on the town, highest first. */
-	static final String TOWN_INFLUENCES_METADATA_TAG = "spheresofinfluencefortowny_influences";
+	/** On a town: the loyalty points the town holds for each nation, highest first. */
+	static final String TOWN_LOYALTIES_METADATA_TAG = "spheresofinfluencefortowny_loyalties";
+	/** On a town: no longer used. Held each nation's influence on the town, before loyalties replaced it. */
+	static final String LEGACY_TOWN_INFLUENCES_METADATA_TAG = "spheresofinfluencefortowny_influences";
 	/** On a town: the nation whose sphere of influence the town is in, if that is not the town's own nation. */
 	static final String TOWN_OVERRIDING_NATION_METADATA_TAG = "spheresofinfluencefortowny_overriding_nation";
 	/** On a nation: the towns outside the nation which are in its sphere of influence. */
@@ -63,32 +65,39 @@ public final class DataUtils {
 			return null;
 		Nation overridingNation = TownyUniverse.getInstance().getNation(uuid);
 		if (overridingNation == null)
-			return null; // The nation has been deleted since the last cycle.
+			return null; // The nation has been deleted since the last update.
 		if (overridingNation.equals(town.getNationOrNull()))
-			return null; // The town has joined the overriding nation since the last cycle.
+			return null; // The town has joined the overriding nation since the last update.
 		return overridingNation;
 	}
 
 	/**
-	 * Get the influence of each nation on a town, highest first.
-	 * Nations deleted since the last cycle are left out.
+	 * Get the loyalty points a town holds for each nation, highest first.
+	 * Nations deleted since the last update are left out.
 	 */
-	public static Map<Nation, Integer> getNationInfluences(Town town) {
-		Map<Nation, Integer> result = new LinkedHashMap<>();
+	public static Map<Nation, Long> getNationLoyalties(Town town) {
+		Map<Nation, Long> result = new LinkedHashMap<>();
 		TownyUniverse universe = TownyUniverse.getInstance();
-		deserializeInfluences(read(town, TOWN_INFLUENCES_METADATA_TAG)).forEach((nationUUID, amount) -> {
+		deserializeLoyalties(read(town, TOWN_LOYALTIES_METADATA_TAG)).forEach((nationUUID, points) -> {
 			Nation nation = universe.getNation(nationUUID);
 			if (nation != null)
-				result.put(nation, amount);
+				result.put(nation, points);
 		});
 		return result;
 	}
 
 	/**
-	 * @param influences nation uuid -> influence on the town, highest first. If empty, the stored value is removed.
+	 * @param loyalties nation uuid -> loyalty points, highest first. If empty, the stored value is removed.
 	 */
-	public static boolean setNationInfluences(Town town, Map<UUID, Integer> influences) {
-		return write(town, TOWN_INFLUENCES_METADATA_TAG, influences.isEmpty() ? null : serializeInfluences(influences));
+	public static boolean setNationLoyalties(Town town, Map<UUID, Long> loyalties) {
+		return write(town, TOWN_LOYALTIES_METADATA_TAG, loyalties.isEmpty() ? null : serializeLoyalties(loyalties));
+	}
+
+	/**
+	 * Remove the influences stored by older versions of the plugin.
+	 */
+	public static boolean removeLegacyInfluences(Town town) {
+		return write(town, LEGACY_TOWN_INFLUENCES_METADATA_TAG, null);
 	}
 
 	/**
@@ -138,7 +147,7 @@ public final class DataUtils {
 	}
 
 	/**
-	 * Get the number of foreign towns in a nation's sphere of influence, as of the last cycle.
+	 * Get the number of foreign towns in a nation's sphere of influence, as of the last update.
 	 */
 	public static int getNumForeignTownsInSphereOfInfluence(Nation nation) {
 		return getSphereForeignTownUUIDs(nation).size();
@@ -159,8 +168,8 @@ public final class DataUtils {
 	}
 
 	/**
-	 * Get the number of towns in a nation's sphere of influence, as of the last cycle.
-	 * If the nation has not been through a cycle yet, its own number of towns is returned.
+	 * Get the number of towns in a nation's sphere of influence, as of the last update.
+	 * If the nation has not been through an update yet, its own number of towns is returned.
 	 */
 	public static int getNumTownsInSphereOfInfluence(Nation nation) {
 		Integer numTowns = deserializeInteger(read(nation, NATION_SPHERE_NUM_TOWNS_METADATA_TAG));
@@ -172,8 +181,8 @@ public final class DataUtils {
 	}
 
 	/**
-	 * Get the number of residents in a nation's sphere of influence, as of the last cycle.
-	 * If the nation has not been through a cycle yet, its own number of residents is returned.
+	 * Get the number of residents in a nation's sphere of influence, as of the last update.
+	 * If the nation has not been through an update yet, its own number of residents is returned.
 	 */
 	public static int getNumResidentsInSphereOfInfluence(Nation nation) {
 		Integer numResidents = deserializeInteger(read(nation, NATION_SPHERE_NUM_RESIDENTS_METADATA_TAG));
@@ -203,11 +212,11 @@ public final class DataUtils {
 	}
 
 	/**
-	 * @return the influences in their given order, e.g. "uuid1:122;uuid2:40".
+	 * @return the loyalties in their given order, e.g. "uuid1:565501;uuid2:16701".
 	 */
-	static String serializeInfluences(Map<UUID, Integer> influences) {
+	static String serializeLoyalties(Map<UUID, Long> loyalties) {
 		StringBuilder sb = new StringBuilder();
-		influences.forEach((nationUUID, amount) -> {
+		loyalties.forEach((nationUUID, amount) -> {
 			if (sb.length() > 0)
 				sb.append(';');
 			sb.append(nationUUID).append(':').append(amount);
@@ -216,10 +225,10 @@ public final class DataUtils {
 	}
 
 	/**
-	 * The reverse of {@link #serializeInfluences}, keeping the stored order. Malformed entries are skipped.
+	 * The reverse of {@link #serializeLoyalties}, keeping the stored order. Malformed entries are skipped.
 	 */
-	static Map<UUID, Integer> deserializeInfluences(@Nullable String data) {
-		Map<UUID, Integer> result = new LinkedHashMap<>();
+	static Map<UUID, Long> deserializeLoyalties(@Nullable String data) {
+		Map<UUID, Long> result = new LinkedHashMap<>();
 		if (data == null || data.isEmpty())
 			return result;
 		for (String entry : data.split(";")) {
@@ -227,7 +236,7 @@ public final class DataUtils {
 			if (parts.length != 2)
 				continue;
 			try {
-				result.put(UUID.fromString(parts[0]), Integer.parseInt(parts[1]));
+				result.put(UUID.fromString(parts[0]), Long.parseLong(parts[1]));
 			} catch (IllegalArgumentException ignored) {
 				// Skip malformed entry.
 			}

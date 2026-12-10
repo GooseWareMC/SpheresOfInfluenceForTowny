@@ -37,7 +37,7 @@ public class SoiaCommand implements TabExecutor {
 			case "recalculate" -> {
 				if (!hasPermission(sender, subcommand))
 					return true;
-				if (InfluenceManager.calculateInfluences(sender))
+				if (InfluenceManager.updateLoyalties(sender))
 					TownyMessaging.sendMsg(sender, Translatable.of("soia_msg_recalculation_started"));
 				else
 					TownyMessaging.sendErrorMsg(sender, Translatable.of("soia_msg_recalculation_already_running"));

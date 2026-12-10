@@ -12,7 +12,8 @@ import org.bukkit.configuration.ConfigurationSection;
  */
 public final class ConfigUtil {
 
-	private static int cycleIntervalMinutes;
+	private static double loyaltyDecayPercent;
+	private static long loyaltyCap;
 	private static double maxRange;
 	private static double dropOffIncrementRange;
 	private static double dropOffExponent;
@@ -34,7 +35,16 @@ public final class ConfigUtil {
 	 * Numbers may be stored either as YAML numbers or as quoted strings.
 	 */
 	public static void loadConfig(ConfigurationSection config, Logger logger) {
-		cycleIntervalMinutes = Math.max(1, (int) Math.round(readNumber(config, logger, "cycle.interval_minutes", 7)));
+		loyaltyDecayPercent = readNumber(config, logger, "loyalty.decay_percent", 1);
+		if (loyaltyDecayPercent > 100) {
+			logger.warning("Invalid value '" + loyaltyDecayPercent + "' for loyalty.decay_percent (must be 100 or less), using 100");
+			loyaltyDecayPercent = 100;
+		}
+		loyaltyCap = Math.max(1, Math.round(readNumber(config, logger, "loyalty.cap", 10_000_000)));
+		if (loyaltyCap > Integer.MAX_VALUE) {
+			logger.warning("Invalid value '" + loyaltyCap + "' for loyalty.cap (must be " + Integer.MAX_VALUE + " or less), using " + Integer.MAX_VALUE);
+			loyaltyCap = Integer.MAX_VALUE;
+		}
 		maxRange = readNumber(config, logger, "influence_distance.max_range", 3000);
 		dropOffIncrementRange = readNumber(config, logger, "influence_distance.power_drop_off_increment_range", 200);
 		dropOffExponent = readNumber(config, logger, "influence_distance.power_drop_off_exponent", 1);
@@ -77,8 +87,12 @@ public final class ConfigUtil {
 		return value;
 	}
 
-	public static int getCycleIntervalMinutes() {
-		return cycleIntervalMinutes;
+	public static double getLoyaltyDecayPercent() {
+		return loyaltyDecayPercent;
+	}
+
+	public static long getLoyaltyCap() {
+		return loyaltyCap;
 	}
 
 	public static double getMaxRange() {

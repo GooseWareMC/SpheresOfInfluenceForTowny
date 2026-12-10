@@ -1,10 +1,17 @@
 # SpheresOfInfluenceForTowny configuration.
 # Use /soia reload after editing this file.
 
-cycle:
-  # Minutes between recalculations of nation influence.
-  # In between, the plugin only reads the results it stored in town and nation metadata.
-  interval_minutes: 7
+loyalty:
+  # Every hour (on Towny's new hour, or with /soia recalculate), each town's loyalty points are updated:
+  #   1. Every nation's points in the town drop by this percentage (rounded down).
+  #   2. Every nation gains 100 points for each 1 influence it has on the town.
+  #   3. If the town's total is over the cap, all points are scaled down to fit.
+  # A town is in the sphere of influence of the nation with the most loyalty points.
+  # Lower decay = slower changes of loyalty, and a longer memory of past influence.
+  decay_percent: 1
+
+  # The most loyalty points a town can hold in total, across all nations.
+  cap: 10000000
 
 influence_distance:
   # Furthest distance, in blocks, between a source town's homeblock and a target town's homeblock

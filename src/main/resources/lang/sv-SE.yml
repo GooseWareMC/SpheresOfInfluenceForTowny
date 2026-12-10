@@ -1,6 +1,6 @@
 # Statusskärm för stad
-soi_town_influence_label: "Nationers inflytande"
-soi_town_influence_none: "Inget"
+soi_town_loyalties_label: "Lojaliteter"
+soi_town_loyalties_none: "Inget"
 
 # Statusskärm för nation
 soi_nation_sphere_label: "Inflytandesfär"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Utländska städer:"
 soia_help_header: "<gold>SpheresOfInfluenceForTowny admin-kommandon:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Laddar om konfigurationen och språkfilerna."
-soia_help_recalculate: "Räknar om alla nationers inflytande nu."
+soia_help_recalculate: "Kör den timvisa lojalitetsuppdateringen nu."
 soia_msg_reloaded: "<green>Konfiguration och språkfiler omladdade."
 soia_msg_reload_failed: "<red>Omladdningen misslyckades. Kontrollera konsolen efter fel."
-soia_msg_recalculation_started: "<green>Räknar om nationers inflytande..."
-soia_msg_recalculation_finished: "<green>Nationers inflytande har räknats om."
+soia_msg_recalculation_started: "<green>Uppdaterar städernas lojalitet..."
+soia_msg_recalculation_finished: "<green>Städernas lojalitet har uppdaterats."
 soia_msg_recalculation_already_running: "<red>En omräkning pågår redan."
 soia_msg_err_unknown_subcommand: "<red>Okänt underkommando. Använd /soia reload eller /soia recalculate."
 soia_msg_err_no_permission: "<red>Du har inte tillräckligt med behörigheter för det kommandot."
