@@ -1,6 +1,6 @@
 # Екран за статус на градот
-soi_town_influence_label: "Влијанија на нации"
-soi_town_influence_none: "Нема"
+soi_town_loyalties_label: "Лојалности"
+soi_town_loyalties_none: "Нема"
 
 # Екран за статус на нацијата
 soi_nation_sphere_label: "Сфера на влијание"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Странски градови:"
 soia_help_header: "<gold>Админ команди на SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Повторно ги вчитува конфигурацијата и јазичните датотеки."
-soia_help_recalculate: "Сега повторно ги пресметува сите влијанија на нациите."
+soia_help_recalculate: "Сега го извршува часовното ажурирање на лојалноста."
 soia_msg_reloaded: "<green>Конфигурацијата и јазичните датотеки се повторно вчитани."
 soia_msg_reload_failed: "<red>Повторното вчитување не успеа. Проверете ја конзолата за грешки."
-soia_msg_recalculation_started: "<green>Се пресметуваат влијанијата на нациите..."
-soia_msg_recalculation_finished: "<green>Влијанијата на нациите се пресметани повторно."
+soia_msg_recalculation_started: "<green>Се ажурира лојалноста на градовите..."
+soia_msg_recalculation_finished: "<green>Лојалноста на градовите е ажурирана."
 soia_msg_recalculation_already_running: "<red>Повторно пресметување е веќе во тек."
 soia_msg_err_unknown_subcommand: "<red>Непозната подкоманда. Користете /soia reload или /soia recalculate."
 soia_msg_err_no_permission: "<red>Немате дозвола да ја користите оваа команда."

@@ -51,23 +51,13 @@ public final class SpheresOfInfluenceForTowny extends JavaPlugin {
 		PluginCommand adminCommand = getCommand("soia");
 		if (adminCommand != null)
 			adminCommand.setExecutor(new SoiaCommand());
-
-		InfluenceManager.startInfluenceCalculationCycle();
-	}
-
-	@Override
-	public void onDisable() {
-		InfluenceManager.stopInfluenceCalculationCycle();
 	}
 
 	/**
-	 * Reload config and language files, and restart the cycle so a new interval takes effect.
+	 * Reload config and language files.
 	 */
 	public boolean reload() {
-		if (!loadConfigAndTranslations())
-			return false;
-		InfluenceManager.startInfluenceCalculationCycle();
-		return true;
+		return loadConfigAndTranslations();
 	}
 
 	private boolean loadConfigAndTranslations() {

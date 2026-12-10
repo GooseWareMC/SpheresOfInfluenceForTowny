@@ -1,6 +1,6 @@
 # Status screen ng bayan
-soi_town_influence_label: "Mga Impluwensya ng Nasyon"
-soi_town_influence_none: "Wala"
+soi_town_loyalties_label: "Mga Katapatan"
+soi_town_loyalties_none: "Wala"
 
 # Status screen ng nasyon
 soi_nation_sphere_label: "Saklaw ng Impluwensya"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Dayuhang Mga Bayan:"
 soia_help_header: "<gold>Mga admin command ng SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Nire-reload ang config at mga file ng wika."
-soia_help_recalculate: "Kinakalkula muli ngayon ang lahat ng impluwensya ng nasyon."
+soia_help_recalculate: "Pinapatakbo ngayon ang oras-oras na pag-update ng katapatan."
 soia_msg_reloaded: "<green>Na-reload ang config at mga file ng wika."
 soia_msg_reload_failed: "<red>Nabigo ang pag-reload. Tingnan ang console para sa mga error."
-soia_msg_recalculation_started: "<green>Kinakalkula muli ang mga impluwensya ng nasyon..."
-soia_msg_recalculation_finished: "<green>Nakalkula na muli ang mga impluwensya ng nasyon."
+soia_msg_recalculation_started: "<green>Ina-update ang mga katapatan ng bayan..."
+soia_msg_recalculation_finished: "<green>Na-update na ang mga katapatan ng bayan."
 soia_msg_recalculation_already_running: "<red>May kasalukuyang muling pagkalkula na."
 soia_msg_err_unknown_subcommand: "<red>Hindi kilalang subcommand. Gamitin ang /soia reload o /soia recalculate."
 soia_msg_err_no_permission: "<red>Ikaw ay walang sapat na permiso para sa command na ito."

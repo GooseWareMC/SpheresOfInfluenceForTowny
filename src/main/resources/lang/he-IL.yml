@@ -1,6 +1,6 @@
 # מסך מצב העיר
-soi_town_influence_label: "השפעות אומות"
-soi_town_influence_none: "אין"
+soi_town_loyalties_label: "נאמנויות"
+soi_town_loyalties_none: "אין"
 
 # מסך מצב האומה
 soi_nation_sphere_label: "תחום השפעה"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "ערים זרות:"
 soia_help_header: "<gold>פקודות ניהול של SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "טוען מחדש את קובצי ההגדרות והשפה."
-soia_help_recalculate: "מחשב מחדש עכשיו את כל השפעות האומות."
+soia_help_recalculate: "מריץ כעת את עדכון הנאמנות השעתי."
 soia_msg_reloaded: "<green>קובצי ההגדרות והשפה נטענו מחדש."
 soia_msg_reload_failed: "<red>הטעינה מחדש נכשלה. בדוק את הקונסולה לשגיאות."
-soia_msg_recalculation_started: "<green>מחשב מחדש את השפעות האומות..."
-soia_msg_recalculation_finished: "<green>השפעות האומות חושבו מחדש."
+soia_msg_recalculation_started: "<green>מעדכן את נאמנויות הערים..."
+soia_msg_recalculation_finished: "<green>נאמנויות הערים עודכנו."
 soia_msg_recalculation_already_running: "<red>חישוב מחדש כבר מתבצע."
 soia_msg_err_unknown_subcommand: "<red>תת-פקודה לא מוכרת. השתמש ב-/soia reload או /soia recalculate."
 soia_msg_err_no_permission: "<red>אין לך מספיק גישות לפקודה זו."

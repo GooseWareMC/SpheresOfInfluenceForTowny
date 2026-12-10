@@ -1,6 +1,6 @@
 # Stavová obrazovka města
-soi_town_influence_label: "Vlivy národů"
-soi_town_influence_none: "Žádné"
+soi_town_loyalties_label: "Loajality"
+soi_town_loyalties_none: "Žádné"
 
 # Stavová obrazovka národa
 soi_nation_sphere_label: "Sféra vlivu"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Cizí města:"
 soia_help_header: "<gold>Administrátorské příkazy SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Znovu načte konfiguraci a jazykové soubory."
-soia_help_recalculate: "Nyní přepočítá všechny vlivy národů."
+soia_help_recalculate: "Nyní spustí hodinovou aktualizaci loajality."
 soia_msg_reloaded: "<green>Konfigurace a jazykové soubory byly znovu načteny."
 soia_msg_reload_failed: "<red>Opětovné načtení selhalo. Zkontrolujte chyby v konzoli."
-soia_msg_recalculation_started: "<green>Přepočítávají se vlivy národů..."
-soia_msg_recalculation_finished: "<green>Vlivy národů byly přepočítány."
+soia_msg_recalculation_started: "<green>Aktualizuje se loajalita měst..."
+soia_msg_recalculation_finished: "<green>Loajalita měst byla aktualizována."
 soia_msg_recalculation_already_running: "<red>Přepočet již probíhá."
 soia_msg_err_unknown_subcommand: "<red>Neznámý podpříkaz. Použijte /soia reload nebo /soia recalculate."
 soia_msg_err_no_permission: "<red>Pro tento příkaz nemáš dostatečná oprávnění."

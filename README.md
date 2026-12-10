@@ -15,8 +15,9 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
   <img width="1111" height="573" alt="image" src="https://github.com/user-attachments/assets/94b8902a-c3ef-446b-b386-a8d8f1f76863" />
 * Every town in a nation outputs influence, which is then soaked up by all nearby towns.
 * The power of influence is based on the size of the source town, modified by various factors (see next section) and drops off over a distance of **3000 blocks** (`influence_distance.max_range`).
-* A nation's 'Sphere of Influence' comprises the towns which list that nation as their strongest influence.
-* If a town's strongest influence comes from a foreign nation instead of its own nation, then the town falls into that foreign nation's Sphere of Influence, and the following 3 effects apply:
+* Every hour, the influence on each town builds up the town's **loyalty** to each nation (see [Loyalty](#-loyalty)).
+* A nation's 'Sphere of Influence' comprises the towns which are most loyal to that nation.
+* If a town is most loyal to a foreign nation instead of its own nation, then the town falls into that foreign nation's Sphere of Influence, and the following 3 effects apply:
   * The town's map colour changes to that of the foreign nation. 
   * The town's contributions to the `/n list` page go to the foreign nation. 
   * The town's contributions to the nation level go to the foreign nation.
@@ -36,8 +37,8 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
   * **The solution** - Such towns fall into the large nation's Sphere of Influence. They take on that nation's map colours, and count towards its `/n list` figures and nation level.
   * **The result** - A nation's map presence and standing reflect the area it actually dominates.
 
-## 🔍 Viewing Nation Influence
-* Town Screen:
+## 🔍 Viewing Spheres Of Influence
+* Town Screen (the `[Loyalties]` hover shows the town's loyalty to each nation, e.g. `Nation X: 62%`, `Nation Y: 38%`):
   * <img width="671" height="198" alt="image" src="https://github.com/user-attachments/assets/28d22d78-27ab-44e4-bfe4-cf1a26bf627a" />
 * Nation Screen:
   * <img width="718" height="165" alt="image" src="https://github.com/user-attachments/assets/10208b0c-f0d5-4065-8dea-0b69587d2f8c" />
@@ -108,12 +109,32 @@ Influence of Town A on different targets:
 | A nationless town, 650 blocks away | x1 | x1/4 | 35.91 / 4 = **9** |
 | A town 900 blocks away whose nation counts X as an enemy | x0.4 | x1/5 | 35.91 x 0.4 / 5 = **3** |
 
-## 🔄 Recalculation Cycle
-* Spheres of influence (and their effects) update every `cycle.interval_minutes` (default 7).
+## 🤝 Loyalty
+Influence does not change spheres straight away. Instead, every town holds **loyalty points** for each nation, which change gradually.
+
+Every hour (on Towny's new hour), for each town:
+1. Every nation's loyalty points in the town drop by **1%** (`loyalty.decay_percent`), rounded down.
+2. Every nation gains **100 points** for each 1 influence it has on the town.
+3. If the town's total is over **10,000,000** (`loyalty.cap`), all points are scaled down to fit.
+
+* The town falls into the Sphere of Influence of the nation with the most loyalty points (on a tie, its own nation wins).
+* Players see each nation's share of the points as a percentage. A share under 1% is shown as `<1%`, and a share over 99% as `>99%`.
+* Joining or leaving a nation does not change a town's loyalty.
+* A town with no influence on it slowly fades back to no loyalty at all.
+
+### Example (with default settings)
+A town has long been loyal to Nation Y alone. Nation X starts influencing it as strongly as Nation Y does. Loyalty shifts gradually:
+
+| After | 1 hour | 1 day | 3 days | 1 week | 2 weeks |
+|---|---|---|---|---|---|
+| Nation Y | 99% | 82% | 65% | 55% | 51% |
+| Nation X | 1% | 18% | 35% | 45% | 49% |
+
+A lower `decay_percent` makes loyalty change more slowly; a higher one, more quickly.
 
 ## 🛠️ Admin Commands
 - `/soia reload` - reload config & language files.
-- `/soia recalculate` - recalculate influences now.
+- `/soia recalculate` - run the hourly loyalty update now (useful if a server does not want to wait for the new hour).
 
 ## 🤝 Contributing
 * Found a bug or have an idea? Please [open an issue](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/issues/new/choose).

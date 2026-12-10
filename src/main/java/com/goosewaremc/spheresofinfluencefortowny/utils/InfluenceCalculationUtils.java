@@ -1,13 +1,9 @@
 package com.goosewaremc.spheresofinfluencefortowny.utils;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 import org.jetbrains.annotations.Nullable;
@@ -26,23 +22,14 @@ import com.palmergames.bukkit.towny.object.WorldCoord;
 public class InfluenceCalculationUtils {
 
 	/**
-	 * @param townInfluences         town uuid -> (nation uuid -> influence on that town), highest first.
-	 * @param overridingNations      town uuid -> uuid of the nation overriding that town (only for overridden towns).
-	 * @param nationSphereForeignTowns nation uuid -> uuids of towns outside the nation which are in its sphere of influence.
-	 */
-	public record ResultOfInfluenceCalculation(Map<UUID, Map<UUID, Integer>> townInfluences,
-	                                           Map<UUID, UUID> overridingNations,
-	                                           Map<UUID, Set<UUID>> nationSphereForeignTowns) {}
-
-	/**
 	 * Calculate the influence of every nation on every town.
+	 *
+	 * @return town uuid -> (nation uuid -> influence on that town). Influences are not rounded.
+	 *         Towns with no influence on them are left out.
 	 */
-	public static ResultOfInfluenceCalculation calculate() {
+	public static Map<UUID, Map<UUID, Double>> calculate() {
 		List<Town> towns = new ArrayList<>(TownyUniverse.getInstance().getTowns());
-
-		Map<UUID, Map<UUID, Integer>> townInfluences = new HashMap<>();
-		Map<UUID, UUID> overridingNations = new HashMap<>();
-		Map<UUID, Set<UUID>> nationSphereForeignTowns = new HashMap<>();
+		Map<UUID, Map<UUID, Double>> townInfluences = new HashMap<>();
 
 		// Find the towns which give out influence (those with a home block and a nation),
 		// and work out the part of their power which does not depend on the target town.
@@ -68,44 +55,10 @@ public class InfluenceCalculationUtils {
 				if (power > 0)
 					powerByNation.merge(source.getNationOrNull().getUUID(), power, Double::sum);
 			}
-			// Influences are whole numbers. Any which round to 0 are dropped entirely,
-			// so they are never stored, shown, or used to override a town.
-			List<Map.Entry<UUID, Integer>> influences = new ArrayList<>(powerByNation.size());
-			powerByNation.forEach((nationUUID, amount) -> {
-				int rounded = (int) Math.round(amount);
-				if (rounded > 0)
-					influences.add(Map.entry(nationUUID, rounded));
-			});
-			if (influences.isEmpty())
-				continue;
-
-			Nation targetNation = target.getNationOrNull();
-			UUID targetNationUUID = targetNation == null ? null : targetNation.getUUID();
-			influences.sort(influenceOrder(targetNationUUID));
-			Map<UUID, Integer> sortedInfluences = new LinkedHashMap<>();
-			for (Map.Entry<UUID, Integer> influence : influences)
-				sortedInfluences.put(influence.getKey(), influence.getValue());
-			townInfluences.put(target.getUUID(), sortedInfluences);
-
-			UUID topNation = influences.get(0).getKey();
-			if (!topNation.equals(targetNationUUID)) {
-				overridingNations.put(target.getUUID(), topNation);
-				nationSphereForeignTowns.computeIfAbsent(topNation, k -> new HashSet<>()).add(target.getUUID());
-			}
+			if (!powerByNation.isEmpty())
+				townInfluences.put(target.getUUID(), powerByNation);
 		}
-
-		return new ResultOfInfluenceCalculation(townInfluences, overridingNations, nationSphereForeignTowns);
-	}
-
-	/**
-	 * Highest first. On a tie, the target town's own nation wins, so a town is never
-	 * overridden by a nation which only equals its own nation's influence.
-	 * Remaining ties are broken by uuid, for a stable result between cycles.
-	 */
-	private static Comparator<Map.Entry<UUID, Integer>> influenceOrder(@Nullable UUID targetNationUUID) {
-		return Comparator.comparingInt((Map.Entry<UUID, Integer> i) -> i.getValue()).reversed()
-				.thenComparing(i -> !i.getKey().equals(targetNationUUID))
-				.thenComparing(i -> i.getKey().toString());
+		return townInfluences;
 	}
 
 	/**

@@ -1,6 +1,6 @@
 # Statusanzeige der Stadt
-soi_town_influence_label: "Einfluss der Länder"
-soi_town_influence_none: "Keine"
+soi_town_loyalties_label: "Loyalitäten"
+soi_town_loyalties_none: "Keine"
 
 # Statusanzeige des Landes
 soi_nation_sphere_label: "Einflusssphäre"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Fremde Städte:"
 soia_help_header: "<gold>SpheresOfInfluenceForTowny Admin-Befehle:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Lädt die Konfiguration und die Sprachdateien neu."
-soia_help_recalculate: "Berechnet jetzt alle Einflüsse der Länder neu."
+soia_help_recalculate: "Führt die stündliche Aktualisierung der Loyalitäten jetzt aus."
 soia_msg_reloaded: "<green>Konfiguration und Sprachdateien neu geladen."
 soia_msg_reload_failed: "<red>Neuladen fehlgeschlagen. Prüfe die Konsole auf Fehler."
-soia_msg_recalculation_started: "<green>Einflüsse der Länder werden neu berechnet..."
-soia_msg_recalculation_finished: "<green>Einflüsse der Länder wurden neu berechnet."
+soia_msg_recalculation_started: "<green>Loyalitäten der Städte werden aktualisiert..."
+soia_msg_recalculation_finished: "<green>Loyalitäten der Städte wurden aktualisiert."
 soia_msg_recalculation_already_running: "<red>Eine Neuberechnung läuft bereits."
 soia_msg_err_unknown_subcommand: "<red>Unbekannter Unterbefehl. Nutze /soia reload oder /soia recalculate."
 soia_msg_err_no_permission: "<red>Dir ist es nicht erlaubt, diesen Befehl auszuführen."

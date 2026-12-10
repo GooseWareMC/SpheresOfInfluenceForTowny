@@ -1,6 +1,6 @@
 # 邑之狀
-soi_town_influence_label: "諸邦之勢"
-soi_town_influence_none: "無"
+soi_town_loyalties_label: "諸邦之忠"
+soi_town_loyalties_none: "無"
 
 # 邦之狀
 soi_nation_sphere_label: "勢力所及"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "他邦之邑:"
 soia_help_header: "<gold>SpheresOfInfluenceForTowny 管理之令:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "重載設定及語言之檔。"
-soia_help_recalculate: "即時重算諸邦之勢。"
+soia_help_recalculate: "即行每時之忠更。"
 soia_msg_reloaded: "<green>設定及語言之檔已重載。"
 soia_msg_reload_failed: "<red>重載未成,請察控制台之誤。"
-soia_msg_recalculation_started: "<green>方重算諸邦之勢..."
-soia_msg_recalculation_finished: "<green>諸邦之勢重算已畢。"
+soia_msg_recalculation_started: "<green>方更諸城之忠..."
+soia_msg_recalculation_finished: "<green>諸城之忠已更。"
 soia_msg_recalculation_already_running: "<red>重算已在行。"
 soia_msg_err_unknown_subcommand: "<red>未識之子令。請用 /soia reload 或 /soia recalculate。"
 soia_msg_err_no_permission: "<red>汝無權用此令。"

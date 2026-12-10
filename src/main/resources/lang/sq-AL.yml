@@ -1,6 +1,6 @@
 # Ekrani i statusit të qytetit
-soi_town_influence_label: "Ndikimet e kombeve"
-soi_town_influence_none: "Asnjë"
+soi_town_loyalties_label: "Besnikëritë"
+soi_town_loyalties_none: "Asnjë"
 
 # Ekrani i statusit të kombit
 soi_nation_sphere_label: "Sfera e ndikimit"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Qytetet e huaja:"
 soia_help_header: "<gold>Komandat e administratorit të SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Ringarkon konfigurimin dhe skedarët e gjuhës."
-soia_help_recalculate: "Rillogarit tani të gjitha ndikimet e kombeve."
+soia_help_recalculate: "Ekzekuton tani përditësimin për çdo orë të besnikërive."
 soia_msg_reloaded: "<green>Konfigurimi dhe skedarët e gjuhës u ringarkuan."
 soia_msg_reload_failed: "<red>Ringarkimi dështoi. Kontrollo konsolën për gabime."
-soia_msg_recalculation_started: "<green>Po rillogariten ndikimet e kombeve..."
-soia_msg_recalculation_finished: "<green>Ndikimet e kombeve u rillogaritën."
+soia_msg_recalculation_started: "<green>Po përditësohen besnikëritë e qyteteve..."
+soia_msg_recalculation_finished: "<green>Besnikëritë e qyteteve u përditësuan."
 soia_msg_recalculation_already_running: "<red>Një rillogaritje është tashmë në vazhdim."
 soia_msg_err_unknown_subcommand: "<red>Nënkomandë e panjohur. Përdor /soia reload ose /soia recalculate."
 soia_msg_err_no_permission: "<red>Nuk ke leje për të përdorur këtë komandë."

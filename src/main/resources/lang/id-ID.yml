@@ -1,6 +1,6 @@
 # Layar status kota
-soi_town_influence_label: "Pengaruh Negara"
-soi_town_influence_none: "Tidak ada"
+soi_town_loyalties_label: "Loyalitas"
+soi_town_loyalties_none: "Tidak ada"
 
 # Layar status negara
 soi_nation_sphere_label: "Lingkup Pengaruh"
@@ -11,11 +11,11 @@ soi_nation_sphere_foreign_towns: "Kota Asing:"
 soia_help_header: "<gold>Perintah admin SpheresOfInfluenceForTowny:"
 soia_help_line: "<aqua>/%s %s <gray>- %s"
 soia_help_reload: "Memuat ulang konfigurasi dan file bahasa."
-soia_help_recalculate: "Menghitung ulang semua pengaruh negara sekarang."
+soia_help_recalculate: "Menjalankan pembaruan loyalitas per jam sekarang."
 soia_msg_reloaded: "<green>Konfigurasi dan file bahasa dimuat ulang."
 soia_msg_reload_failed: "<red>Gagal memuat ulang. Periksa konsol untuk melihat kesalahan."
-soia_msg_recalculation_started: "<green>Menghitung ulang pengaruh negara..."
-soia_msg_recalculation_finished: "<green>Pengaruh negara telah dihitung ulang."
+soia_msg_recalculation_started: "<green>Memperbarui loyalitas kota..."
+soia_msg_recalculation_finished: "<green>Loyalitas kota diperbarui."
 soia_msg_recalculation_already_running: "<red>Penghitungan ulang sedang berlangsung."
 soia_msg_err_unknown_subcommand: "<red>Subperintah tidak dikenal. Gunakan /soia reload atau /soia recalculate."
 soia_msg_err_no_permission: "<red>Kamu tidak memiliki izin mengakses perintah tersebut."
