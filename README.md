@@ -12,7 +12,7 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 
 ## ⚙️ Mechanical Effects
 * Example:
-  <img width="1098" height="515" alt="image" src="https://github.com/user-attachments/assets/8bc7abc6-0f40-460d-84bf-98aa645742fe" />
+  <img width="1260" height="671" alt="image" src="https://github.com/user-attachments/assets/7d726529-7f82-461f-b325-2dd6221649ac" />
 * Every town in a nation outputs influence, which is then soaked up by all nearby towns.
 * The power of influence is based on the size of the source town, modified by various factors (see next section) and drops off over a distance of **3000 blocks** (`influence_distance.max_range`).
 * A nation's 'Sphere of Influence' comprises the towns which list that nation as their strongest influence.
@@ -38,9 +38,9 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 
 ## 🔍 Viewing Nation Influence
 * Town Screen:
-  * <img width="650" height="209" alt="image" src="https://github.com/user-attachments/assets/8f13b5c1-fc30-4173-b88a-c23ffb877f0c" />
+  * <img width="671" height="198" alt="image" src="https://github.com/user-attachments/assets/28d22d78-27ab-44e4-bfe4-cf1a26bf627a" />
 * Nation Screen:
-  * <img width="650" height="157" alt="image" src="https://github.com/user-attachments/assets/6f881bac-5df9-4561-93ef-c6cf47da279c" />
+  * <img width="718" height="165" alt="image" src="https://github.com/user-attachments/assets/10208b0c-f0d5-4065-8dea-0b69587d2f8c" />
 
 ## 📊 Calculating Nation Influence
 Every town which belongs to a nation is a **source** of influence for that nation. Every town on the server is a **target** which receives influence from nearby towns (including itself).
