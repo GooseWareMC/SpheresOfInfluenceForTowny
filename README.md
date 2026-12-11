@@ -1,4 +1,4 @@
-# Spheres Of Influence For Towny
+<img src="images/icon.png" width="200" alt="Spheres of Influence for Towny">
 
 ## 🌍 Introduction
 From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** comes a new add-on plugin for Towny: ***[Spheres Of Influence For Towny](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny)***.
