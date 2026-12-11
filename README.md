@@ -9,7 +9,6 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 ## 📦 Installation
 * Check that your server is running [Towny](https://github.com/TownyAdvanced/Towny/releases) 0.103.3.0+.
 * Download the plugin .jar file from [HERE](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
-* Optional: [TownyChat](https://github.com/TownyAdvanced/TownyChat/releases), so occupied towns keep chatting with their home nation.
 
 ## ⚙️ Mechanical Effects
 * Example:
