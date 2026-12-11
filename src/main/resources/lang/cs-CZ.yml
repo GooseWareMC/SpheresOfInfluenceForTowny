@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Stavová obrazovka města
 soi_town_loyalties_label: "Loajality"
 soi_town_loyalties_none: "Žádné"
+soi_town_home_nation: "Domovský národ:"
 
 # Stavová obrazovka národa
 soi_nation_sphere_label: "Sféra vlivu"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Loajalita měst byla aktualizována."
 soia_msg_recalculation_already_running: "<red>Přepočet již probíhá."
 soia_msg_err_unknown_subcommand: "<red>Neznámý podpříkaz. Použijte /soia reload nebo /soia recalculate."
 soia_msg_err_no_permission: "<red>Pro tento příkaz nemáš dostatečná oprávnění."
+
+# Player command
+soi_help_header: "<gold>Příkazy SpheresOfInfluenceForTowny:"
+soi_help_subvert: "<aqua>/%s subvert [město] <gray>- Podvrátí město ve prospěch tvého národa, pokud je jeho loajalita k tvému národu dost vysoká."
+soi_msg_err_unknown_subcommand: "<red>Neznámý podpříkaz. /soi subvert [město]"
+soi_msg_err_players_only: "<red>Tento příkaz mohou používat jen hráči."
+soi_msg_err_subvert_usage: "<red>/soi subvert [město]"
+soi_msg_err_subversion_disabled: "<red>Podvracení je na tomto serveru vypnuté."
+soi_msg_err_no_nation: "<red>Abys mohl podvrátit město, musíš být v národě."
+soi_msg_err_unknown_town: "<red>Město %s nebylo nalezeno."
+soi_msg_err_town_already_in_nation: "<red>%s už je ve tvém národě."
+soi_msg_err_town_is_capital: "<red>%s je hlavní město národa. Hlavní města nelze podvrátit."
+soi_msg_err_town_is_ruined: "<red>%s je v troskách a nelze ho podvrátit."
+soi_msg_err_not_enough_loyalty: "<red>Loajalita města %s k tvému národu je %s. K podvrácení města musí být alespoň %s."
+soi_msg_town_subverted: "<aqua>Město %s bylo podvráceno národem %s a je nyní okupováno!"
+soi_msg_town_returned_home: "<aqua>Město %s bylo podvráceno svým domovským národem, %s, a už není okupováno!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Tvé město je okupováno národem %s a může odejít až poté, co jeho loajalita k tomuto národu klesne pod %s."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Města se místo toho podvracejí příkazem /soi subvert [město]."
+soi_msg_err_revolt_loyalty_too_high: "Tvé město se nemůže vzbouřit, dokud je jeho loajalita k národu %s alespoň %s."

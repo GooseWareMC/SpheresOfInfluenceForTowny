@@ -14,6 +14,8 @@ public final class ConfigUtil {
 
 	private static double loyaltyDecayPercent;
 	private static long loyaltyCap;
+	private static boolean subversionEnabled;
+	private static double subversionThreshold;
 	private static double maxRange;
 	private static double dropOffIncrementRange;
 	private static double dropOffExponent;
@@ -23,6 +25,7 @@ public final class ConfigUtil {
 	private static double perSourceNationClaim;
 	private static double capitalMultiplier;
 	private static double neutralMultiplier;
+	private static double occupiedMultiplier;
 	private static double sourceTownIsTargetTownMultiplier;
 	private static double sameNationMultiplier;
 	private static double alliedMultiplier;
@@ -45,6 +48,15 @@ public final class ConfigUtil {
 			logger.warning("Invalid value '" + loyaltyCap + "' for loyalty.cap (must be " + Integer.MAX_VALUE + " or less), using " + Integer.MAX_VALUE);
 			loyaltyCap = Integer.MAX_VALUE;
 		}
+		subversionEnabled = readBoolean(config, logger, "subversion.enabled", true);
+		subversionThreshold = readNumber(config, logger, "subversion.threshold", 50);
+		if (subversionThreshold < 50) {
+			logger.warning("Invalid value '" + subversionThreshold + "' for subversion.threshold (must be 50 or more), using 50");
+			subversionThreshold = 50;
+		} else if (subversionThreshold > 100) {
+			logger.warning("Invalid value '" + subversionThreshold + "' for subversion.threshold (must be 100 or less), using 100");
+			subversionThreshold = 100;
+		}
 		maxRange = readNumber(config, logger, "influence_distance.max_range", 3000);
 		dropOffIncrementRange = readNumber(config, logger, "influence_distance.power_drop_off_increment_range", 200);
 		dropOffExponent = readNumber(config, logger, "influence_distance.power_drop_off_exponent", 1);
@@ -54,6 +66,7 @@ public final class ConfigUtil {
 		perSourceNationClaim = readNumber(config, logger, "influence_power.additions.per_source_nation_claim", 0.0005);
 		capitalMultiplier = readNumber(config, logger, "influence_power.multipliers.fixed.source_town_is_nation_capital", 1.4);
 		neutralMultiplier = readNumber(config, logger, "influence_power.multipliers.fixed.source_town_is_neutral", 0.2);
+		occupiedMultiplier = readNumber(config, logger, "influence_power.multipliers.fixed.source_town_is_occupied", 0.5);
 		sourceTownIsTargetTownMultiplier = readNumber(config, logger, "influence_power.multipliers.dynamic.source_town_is_target_town", 2);
 		sameNationMultiplier = readNumber(config, logger, "influence_power.multipliers.dynamic.source_nation_is_target_town_nation", 1.5);
 		alliedMultiplier = readNumber(config, logger, "influence_power.multipliers.dynamic.source_nation_is_allied_to_target_town_nation", 1.2);
@@ -61,7 +74,23 @@ public final class ConfigUtil {
 	}
 
 	/**
-	 * Every setting must be a number of 0 or more. Anything else is logged and replaced by the fallback.
+	 * A true/false setting. Anything else is logged and replaced by the fallback.
+	 */
+	private static boolean readBoolean(ConfigurationSection config, Logger logger, String path, boolean fallback) {
+		Object raw = config.get(path);
+		if (raw == null)
+			return fallback;
+		if (raw instanceof Boolean b)
+			return b;
+		String text = raw.toString().trim();
+		if (text.equalsIgnoreCase("true") || text.equalsIgnoreCase("false"))
+			return Boolean.parseBoolean(text);
+		logger.warning("Invalid value '" + raw + "' for " + path + " (must be true or false), using " + fallback);
+		return fallback;
+	}
+
+	/**
+	 * A number setting, which must be 0 or more. Anything else is logged and replaced by the fallback.
 	 */
 	private static double readNumber(ConfigurationSection config, Logger logger, String path, double fallback) {
 		Object raw = config.get(path);
@@ -93,6 +122,14 @@ public final class ConfigUtil {
 
 	public static long getLoyaltyCap() {
 		return loyaltyCap;
+	}
+
+	public static boolean isSubversionEnabled() {
+		return subversionEnabled;
+	}
+
+	public static double getSubversionThreshold() {
+		return subversionThreshold;
 	}
 
 	public static double getMaxRange() {
@@ -129,6 +166,10 @@ public final class ConfigUtil {
 
 	public static double getNeutralMultiplier() {
 		return neutralMultiplier;
+	}
+
+	public static double getOccupiedMultiplier() {
+		return occupiedMultiplier;
 	}
 
 	public static double getSourceTownIsTargetTownMultiplier() {

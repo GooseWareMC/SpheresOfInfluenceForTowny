@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Layar status kota
 soi_town_loyalties_label: "Loyalitas"
 soi_town_loyalties_none: "Tidak ada"
+soi_town_home_nation: "Negara Asal:"
 
 # Layar status negara
 soi_nation_sphere_label: "Lingkup Pengaruh"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Loyalitas kota diperbarui."
 soia_msg_recalculation_already_running: "<red>Penghitungan ulang sedang berlangsung."
 soia_msg_err_unknown_subcommand: "<red>Subperintah tidak dikenal. Gunakan /soia reload atau /soia recalculate."
 soia_msg_err_no_permission: "<red>Kamu tidak memiliki izin mengakses perintah tersebut."
+
+# Player command
+soi_help_header: "<gold>Perintah SpheresOfInfluenceForTowny:"
+soi_help_subvert: "<aqua>/%s subvert [kota] <gray>- Menundukkan kota untuk negaramu, jika loyalitasnya kepada negaramu cukup tinggi."
+soi_msg_err_unknown_subcommand: "<red>Subperintah tidak dikenal. /soi subvert [kota]"
+soi_msg_err_players_only: "<red>Hanya pemain yang dapat menggunakan perintah ini."
+soi_msg_err_subvert_usage: "<red>/soi subvert [kota]"
+soi_msg_err_subversion_disabled: "<red>Penundukan dinonaktifkan di server ini."
+soi_msg_err_no_nation: "<red>Kamu harus berada di sebuah negara untuk menundukkan kota."
+soi_msg_err_unknown_town: "<red>Kota %s tidak ditemukan."
+soi_msg_err_town_already_in_nation: "<red>%s sudah berada di negaramu."
+soi_msg_err_town_is_capital: "<red>%s adalah ibu kota negara. Ibu kota tidak dapat ditundukkan."
+soi_msg_err_town_is_ruined: "<red>%s telah hancur dan tidak dapat ditundukkan."
+soi_msg_err_not_enough_loyalty: "<red>Loyalitas %s kepada negaramu adalah %s. Harus minimal %s untuk menundukkan kota ini."
+soi_msg_town_subverted: "<aqua>%s telah ditundukkan oleh %s dan kini diduduki!"
+soi_msg_town_returned_home: "<aqua>%s telah ditundukkan oleh negara asalnya, %s, dan tidak lagi diduduki!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Kotamu diduduki oleh %s dan hanya dapat keluar setelah loyalitasnya kepada negara itu turun di bawah %s."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Kota ditundukkan dengan /soi subvert [kota] sebagai gantinya."
+soi_msg_err_revolt_loyalty_too_high: "Kotamu tidak dapat memberontak selama loyalitasnya kepada %s masih %s atau lebih."

@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Város állapotképernyő
 soi_town_loyalties_label: "Hűség"
 soi_town_loyalties_none: "Nincs"
+soi_town_home_nation: "Anyanemzet:"
 
 # Nemzet állapotképernyő
 soi_nation_sphere_label: "Befolyási övezet"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>A városok hűsége frissítve."
 soia_msg_recalculation_already_running: "<red>Már folyamatban van egy újraszámolás."
 soia_msg_err_unknown_subcommand: "<red>Ismeretlen alparancs. Használd: /soia reload vagy /soia recalculate."
 soia_msg_err_no_permission: "<red>Nincs elég jogosultságod ehhez a parancshoz."
+
+# Player command
+soi_help_header: "<gold>SpheresOfInfluenceForTowny parancsok:"
+soi_help_subvert: "<aqua>/%s subvert [város] <gray>- Felforgatja a várost a nemzeted javára, ha elég nagy a hűsége a nemzeted iránt."
+soi_msg_err_unknown_subcommand: "<red>Ismeretlen alparancs. /soi subvert [város]"
+soi_msg_err_players_only: "<red>Ezt a parancsot csak játékosok használhatják."
+soi_msg_err_subvert_usage: "<red>/soi subvert [város]"
+soi_msg_err_subversion_disabled: "<red>A felforgatás ki van kapcsolva ezen a szerveren."
+soi_msg_err_no_nation: "<red>Egy város felforgatásához nemzetben kell lenned."
+soi_msg_err_unknown_town: "<red>%s város nem található."
+soi_msg_err_town_already_in_nation: "<red>%s már a nemzetedben van."
+soi_msg_err_town_is_capital: "<red>%s egy nemzet fővárosa. Fővárosokat nem lehet felforgatni."
+soi_msg_err_town_is_ruined: "<red>%s romokban van, és nem lehet felforgatni."
+soi_msg_err_not_enough_loyalty: "<red>%s hűsége a nemzeted iránt %s. A város felforgatásához legalább %s kell."
+soi_msg_town_subverted: "<aqua>%s várost felforgatta %s, és most megszállás alatt áll!"
+soi_msg_town_returned_home: "<aqua>%s várost visszaforgatta anyanemzete, %s, és már nincs megszállás alatt!"
+soi_msg_err_occupied_town_cannot_leave: "<red>A városodat %s szállta meg, és csak akkor léphet ki, ha a nemzet iránti hűsége %s alá csökken."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "A városokat ehelyett a /soi subvert [város] paranccsal lehet felforgatni."
+soi_msg_err_revolt_loyalty_too_high: "A városod nem lázadhat fel, amíg %s iránti hűsége legalább %s."

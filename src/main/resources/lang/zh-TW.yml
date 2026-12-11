@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # 市鎮狀態畫面
 soi_town_loyalties_label: "忠誠度"
 soi_town_loyalties_none: "無"
+soi_town_home_nation: "母國："
 
 # 城邦狀態畫面
 soi_nation_sphere_label: "勢力範圍"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>城鎮忠誠度已更新。"
 soia_msg_recalculation_already_running: "<red>重新計算已在進行中。"
 soia_msg_err_unknown_subcommand: "<red>未知的子指令。請使用 /soia reload 或 /soia recalculate。"
 soia_msg_err_no_permission: "<red>你沒有足夠的權限使用這個指令。"
+
+# Player command
+soi_help_header: "<gold>SpheresOfInfluenceForTowny 指令："
+soi_help_subvert: "<aqua>/%s subvert [城鎮] <gray>- 如果城鎮對你的國家的忠誠度夠高，則為你的國家顛覆該城鎮。"
+soi_msg_err_unknown_subcommand: "<red>未知的子指令。 /soi subvert [城鎮]"
+soi_msg_err_players_only: "<red>只有玩家可以使用此指令。"
+soi_msg_err_subvert_usage: "<red>/soi subvert [城鎮]"
+soi_msg_err_subversion_disabled: "<red>此伺服器已停用顛覆。"
+soi_msg_err_no_nation: "<red>你必須屬於一個國家才能顛覆城鎮。"
+soi_msg_err_unknown_town: "<red>找不到城鎮 %s。"
+soi_msg_err_town_already_in_nation: "<red>%s 已經在你的國家中。"
+soi_msg_err_town_is_capital: "<red>%s 是國家的首都。首都無法被顛覆。"
+soi_msg_err_town_is_ruined: "<red>%s 已成廢墟，無法被顛覆。"
+soi_msg_err_not_enough_loyalty: "<red>%s 對你的國家的忠誠度為 %s。至少需要 %s 才能顛覆該城鎮。"
+soi_msg_town_subverted: "<aqua>%s 已被 %s 顛覆，現在處於佔領狀態！"
+soi_msg_town_returned_home: "<aqua>%s 已被其母國 %s 顛覆，不再處於佔領狀態！"
+soi_msg_err_occupied_town_cannot_leave: "<red>你的城鎮被 %s 佔領，只有當它對該國的忠誠度降到 %s 以下時才能離開。"
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "請改用 /soi subvert [城鎮] 來顛覆城鎮。"
+soi_msg_err_revolt_loyalty_too_high: "當你的城鎮對 %s 的忠誠度在 %s 或以上時，無法發動叛亂。"

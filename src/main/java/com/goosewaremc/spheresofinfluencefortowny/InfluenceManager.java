@@ -16,7 +16,8 @@ import com.goosewaremc.spheresofinfluencefortowny.utils.ConfigUtil;
 import com.goosewaremc.spheresofinfluencefortowny.utils.DataUtils;
 import com.goosewaremc.spheresofinfluencefortowny.utils.InfluenceCalculationUtils;
 import com.goosewaremc.spheresofinfluencefortowny.utils.LoyaltyUtils;
-import com.palmergames.bukkit.towny.TownyMessaging;
+import com.goosewaremc.spheresofinfluencefortowny.utils.SubversionUtils;
+import com.goosewaremc.spheresofinfluencefortowny.utils.MessagingUtil;
 import com.palmergames.bukkit.towny.TownyUniverse;
 import com.palmergames.bukkit.towny.event.nation.NationLevelDecreaseEvent;
 import com.palmergames.bukkit.towny.event.nation.NationLevelIncreaseEvent;
@@ -54,7 +55,7 @@ public class InfluenceManager {
 				saveLoyaltiesToMetadata(townInfluences);
 				fireNationLevelChangeEventsIfRequired();
 				if (sender != null)
-					TownyMessaging.sendMsg(sender, Translatable.of("soia_msg_recalculation_finished"));
+					MessagingUtil.sendMsg(sender, Translatable.of("soia_msg_recalculation_finished"));
 			} catch (Exception e) {
 				plugin.getLogger().log(Level.SEVERE, "Problem updating town loyalties", e);
 			} finally {
@@ -83,6 +84,7 @@ public class InfluenceManager {
 			boolean changed = DataUtils.setNationLoyalties(town, loyalties);
 			changed |= DataUtils.setOverridingNationUUID(town, overridingNationUUID);
 			changed |= DataUtils.removeLegacyInfluences(town);
+			changed |= SubversionUtils.maintainOccupation(town);
 			if (changed)
 				town.save();
 		}

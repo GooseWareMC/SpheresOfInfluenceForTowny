@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 
 import com.goosewaremc.spheresofinfluencefortowny.InfluenceManager;
 import com.goosewaremc.spheresofinfluencefortowny.SpheresOfInfluenceForTowny;
-import com.palmergames.bukkit.towny.TownyMessaging;
+import com.goosewaremc.spheresofinfluencefortowny.utils.MessagingUtil;
 import com.palmergames.bukkit.towny.object.Translatable;
 
 /**
@@ -30,19 +30,19 @@ public class SoiaCommand implements TabExecutor {
 				if (!hasPermission(sender, subcommand))
 					return true;
 				if (SpheresOfInfluenceForTowny.getPlugin().reload())
-					TownyMessaging.sendMsg(sender, Translatable.of("soia_msg_reloaded"));
+					MessagingUtil.sendMsg(sender, Translatable.of("soia_msg_reloaded"));
 				else
-					TownyMessaging.sendErrorMsg(sender, Translatable.of("soia_msg_reload_failed"));
+					MessagingUtil.sendErrorMsg(sender, Translatable.of("soia_msg_reload_failed"));
 			}
 			case "recalculate" -> {
 				if (!hasPermission(sender, subcommand))
 					return true;
 				if (InfluenceManager.updateLoyalties(sender))
-					TownyMessaging.sendMsg(sender, Translatable.of("soia_msg_recalculation_started"));
+					MessagingUtil.sendMsg(sender, Translatable.of("soia_msg_recalculation_started"));
 				else
-					TownyMessaging.sendErrorMsg(sender, Translatable.of("soia_msg_recalculation_already_running"));
+					MessagingUtil.sendErrorMsg(sender, Translatable.of("soia_msg_recalculation_already_running"));
 			}
-			default -> TownyMessaging.sendErrorMsg(sender, Translatable.of("soia_msg_err_unknown_subcommand"));
+			default -> MessagingUtil.sendErrorMsg(sender, Translatable.of("soia_msg_err_unknown_subcommand"));
 		}
 		return true;
 	}
@@ -50,14 +50,14 @@ public class SoiaCommand implements TabExecutor {
 	private static boolean hasPermission(CommandSender sender, String subcommand) {
 		if (sender.hasPermission(PERMISSION_PREFIX + subcommand))
 			return true;
-		TownyMessaging.sendErrorMsg(sender, Translatable.of("soia_msg_err_no_permission"));
+		MessagingUtil.sendErrorMsg(sender, Translatable.of("soia_msg_err_no_permission"));
 		return false;
 	}
 
 	private static void sendHelp(CommandSender sender, String label) {
-		TownyMessaging.sendMsg(sender, Translatable.of("soia_help_header"));
+		MessagingUtil.sendMsg(sender, Translatable.of("soia_help_header"));
 		for (String subcommand : SUBCOMMANDS)
-			TownyMessaging.sendMsg(sender, Translatable.of("soia_help_line", label, subcommand,
+			MessagingUtil.sendMsg(sender, Translatable.of("soia_help_line", label, subcommand,
 					Translatable.of("soia_help_" + subcommand)));
 	}
 

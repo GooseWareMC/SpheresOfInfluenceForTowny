@@ -6,10 +6,14 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import com.goosewaremc.spheresofinfluencefortowny.command.SoiCommand;
 import com.goosewaremc.spheresofinfluencefortowny.command.SoiaCommand;
 import com.goosewaremc.spheresofinfluencefortowny.events.EventHandlers;
+import com.goosewaremc.spheresofinfluencefortowny.events.SiegeWarEventHandlers;
+import com.goosewaremc.spheresofinfluencefortowny.events.TownyChatEventHandlers;
 import com.goosewaremc.spheresofinfluencefortowny.scheduling.PluginScheduler;
 import com.goosewaremc.spheresofinfluencefortowny.utils.ConfigUtil;
+import com.goosewaremc.spheresofinfluencefortowny.utils.TownyPermsUtil;
 import com.palmergames.bukkit.towny.Towny;
 import com.palmergames.bukkit.towny.TownyAPI;
 import com.palmergames.bukkit.towny.object.TranslationLoader;
@@ -26,6 +30,9 @@ public final class SpheresOfInfluenceForTowny extends JavaPlugin {
 
 	@Override
 	public void onEnable() {
+		// The plugin's folder is only created when the plugin first runs, so its absence means a fresh install.
+		boolean freshInstall = !getDataFolder().exists();
+
 		Plugin towny = getServer().getPluginManager().getPlugin("Towny");
 		if (!(towny instanceof Towny townyPlugin) || !towny.isEnabled()) {
 			disableWithError("Towny is not enabled.");
@@ -47,10 +54,20 @@ public final class SpheresOfInfluenceForTowny extends JavaPlugin {
 
 		scheduler = new PluginScheduler(this);
 		getServer().getPluginManager().registerEvents(new EventHandlers(), this);
+		if (getServer().getPluginManager().isPluginEnabled("TownyChat"))
+			getServer().getPluginManager().registerEvents(new TownyChatEventHandlers(), this);
+		if (getServer().getPluginManager().isPluginEnabled("SiegeWar"))
+			getServer().getPluginManager().registerEvents(new SiegeWarEventHandlers(), this);
 
 		PluginCommand adminCommand = getCommand("soia");
 		if (adminCommand != null)
 			adminCommand.setExecutor(new SoiaCommand());
+		PluginCommand playerCommand = getCommand("soi");
+		if (playerCommand != null)
+			playerCommand.setExecutor(new SoiCommand());
+
+		if (freshInstall)
+			TownyPermsUtil.addSubvertPermissionToNationLeaders(getLogger());
 	}
 
 	/**

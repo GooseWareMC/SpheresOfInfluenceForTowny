@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Kasaba durum ekranı
 soi_town_loyalties_label: "Sadakatler"
 soi_town_loyalties_none: "Yok"
+soi_town_home_nation: "Ana Ulus:"
 
 # Ulus durum ekranı
 soi_nation_sphere_label: "Etki Alanı"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Kasaba sadakatleri güncellendi."
 soia_msg_recalculation_already_running: "<red>Zaten bir yeniden hesaplama sürüyor."
 soia_msg_err_unknown_subcommand: "<red>Bilinmeyen alt komut. /soia reload veya /soia recalculate kullanın."
 soia_msg_err_no_permission: "<red>Bu komut için yeterli izne sahip değilsiniz."
+
+# Player command
+soi_help_header: "<gold>SpheresOfInfluenceForTowny komutları:"
+soi_help_subvert: "<aqua>/%s subvert [kasaba] <gray>- Kasabanın ulusuna sadakati yeterince yüksekse, onu ulusun adına devirir."
+soi_msg_err_unknown_subcommand: "<red>Bilinmeyen alt komut. /soi subvert [kasaba]"
+soi_msg_err_players_only: "<red>Bu komutu yalnızca oyuncular kullanabilir."
+soi_msg_err_subvert_usage: "<red>/soi subvert [kasaba]"
+soi_msg_err_subversion_disabled: "<red>Bu sunucuda devirme devre dışı."
+soi_msg_err_no_nation: "<red>Bir kasabayı devirmek için bir ulusta olmalısın."
+soi_msg_err_unknown_town: "<red>%s kasabası bulunamadı."
+soi_msg_err_town_already_in_nation: "<red>%s zaten ulusunda."
+soi_msg_err_town_is_capital: "<red>%s bir ulusun başkenti. Başkentler devrilemez."
+soi_msg_err_town_is_ruined: "<red>%s harabe durumunda ve devrilemez."
+soi_msg_err_not_enough_loyalty: "<red>%s kasabasının ulusuna sadakati %s. Kasabayı devirmek için en az %s olmalı."
+soi_msg_town_subverted: "<aqua>%s, %s tarafından devrildi ve artık işgal altında!"
+soi_msg_town_returned_home: "<aqua>%s, ana ulusu %s tarafından devrildi ve artık işgal altında değil!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Kasaban %s tarafından işgal edildi ve ancak o ulusa sadakati %s altına düştüğünde ayrılabilir."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Kasabalar bunun yerine /soi subvert [kasaba] ile devrilir."
+soi_msg_err_revolt_loyalty_too_high: "Kasabanın %s ulusuna sadakati %s veya üzerindeyken isyan edemez."

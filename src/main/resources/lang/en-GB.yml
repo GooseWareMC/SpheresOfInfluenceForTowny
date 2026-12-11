@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Town status screen
 soi_town_loyalties_label: "Loyalties"
 soi_town_loyalties_none: "None"
+soi_town_home_nation: "Home Nation:"
 
 # Nation status screen
 soi_nation_sphere_label: "Sphere Of Influence"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Town loyalties updated."
 soia_msg_recalculation_already_running: "<red>A recalculation is already in progress."
 soia_msg_err_unknown_subcommand: "<red>Unknown subcommand. Use /soia reload or /soia recalculate."
 soia_msg_err_no_permission: "<red>You do not have permission to use this command."
+
+# Player command
+soi_help_header: "<gold>SpheresOfInfluenceForTowny commands:"
+soi_help_subvert: "<aqua>/%s subvert [town] <gray>- Subverts a town for your nation, if its loyalty to your nation is high enough."
+soi_msg_err_unknown_subcommand: "<red>Unknown subcommand. /soi subvert [town]"
+soi_msg_err_players_only: "<red>Only players can use this command."
+soi_msg_err_subvert_usage: "<red>/soi subvert [town]"
+soi_msg_err_subversion_disabled: "<red>Subversion is disabled on this server."
+soi_msg_err_no_nation: "<red>You must be in a nation to subvert a town."
+soi_msg_err_unknown_town: "<red>Town %s not found."
+soi_msg_err_town_already_in_nation: "<red>%s is already in your nation."
+soi_msg_err_town_is_capital: "<red>%s is a nation capital. Capitals cannot be subverted."
+soi_msg_err_town_is_ruined: "<red>%s is ruined, and cannot be subverted."
+soi_msg_err_not_enough_loyalty: "<red>%s's loyalty to your nation is %s. It must be at least %s to subvert the town."
+soi_msg_town_subverted: "<aqua>%s has been subverted and occupied by %s!"
+soi_msg_town_returned_home: "<aqua>%s has been subverted back by its home nation, %s, and is no longer occupied!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Your town is occupied by %s, and can only leave once its loyalty to that nation drops below %s."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Towns are subverted with /soi subvert [town] instead."
+soi_msg_err_revolt_loyalty_too_high: "Your town cannot revolt while its loyalty to %s is at or above %s."

@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Miesto būsenos ekranas
 soi_town_loyalties_label: "Lojalumas"
 soi_town_loyalties_none: "Nėra"
+soi_town_home_nation: "Gimtoji valstybė:"
 
 # Valstybės būsenos ekranas
 soi_nation_sphere_label: "Įtakos sfera"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Miestų lojalumas atnaujintas."
 soia_msg_recalculation_already_running: "<red>Perskaičiavimas jau vyksta."
 soia_msg_err_unknown_subcommand: "<red>Nežinoma subkomanda. Naudokite /soia reload arba /soia recalculate."
 soia_msg_err_no_permission: "<red>Neturite pakankamai teisių šiai komandai."
+
+# Player command
+soi_help_header: "<gold>SpheresOfInfluenceForTowny komandos:"
+soi_help_subvert: "<aqua>/%s subvert [miestas] <gray>- Perverčia miestą tavo valstybei, jei jo lojalumas tavo valstybei pakankamai didelis."
+soi_msg_err_unknown_subcommand: "<red>Nežinoma subkomanda. /soi subvert [miestas]"
+soi_msg_err_players_only: "<red>Šią komandą gali naudoti tik žaidėjai."
+soi_msg_err_subvert_usage: "<red>/soi subvert [miestas]"
+soi_msg_err_subversion_disabled: "<red>Pervertimas šiame serveryje išjungtas."
+soi_msg_err_no_nation: "<red>Kad perverstum miestą, turi būti valstybėje."
+soi_msg_err_unknown_town: "<red>Miestas %s nerastas."
+soi_msg_err_town_already_in_nation: "<red>%s jau yra tavo valstybėje."
+soi_msg_err_town_is_capital: "<red>%s yra valstybės sostinė. Sostinių pervers­ti negalima."
+soi_msg_err_town_is_ruined: "<red>%s yra griuvėsiai ir negali būti perverstas."
+soi_msg_err_not_enough_loyalty: "<red>%s lojalumas tavo valstybei yra %s. Kad perverstum miestą, jis turi būti bent %s."
+soi_msg_town_subverted: "<aqua>%s buvo perverstas %s ir dabar yra okupuotas!"
+soi_msg_town_returned_home: "<aqua>%s buvo perverstas savo gimtosios valstybės, %s, ir nebėra okupuotas!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Tavo miestą okupavo %s, ir jis galės išeiti tik tada, kai jo lojalumas tai valstybei nukris žemiau %s."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Miestai vietoj to perverčiami komanda /soi subvert [miestas]."
+soi_msg_err_revolt_loyalty_too_high: "Tavo miestas negali sukilti, kol jo lojalumas %s yra %s ar didesnis."

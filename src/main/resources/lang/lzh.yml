@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # 邑之狀
 soi_town_loyalties_label: "諸邦之忠"
 soi_town_loyalties_none: "無"
+soi_town_home_nation: "故國："
 
 # 邦之狀
 soi_nation_sphere_label: "勢力所及"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>諸城之忠已更。"
 soia_msg_recalculation_already_running: "<red>重算已在行。"
 soia_msg_err_unknown_subcommand: "<red>未識之子令。請用 /soia reload 或 /soia recalculate。"
 soia_msg_err_no_permission: "<red>汝無權用此令。"
+
+# Player command
+soi_help_header: "<gold>SpheresOfInfluenceForTowny 之令："
+soi_help_subvert: "<aqua>/%s subvert [城] <gray>- 若城之忠於汝邦足矣，則覆之以歸汝邦。"
+soi_msg_err_unknown_subcommand: "<red>不識之令。 /soi subvert [城]"
+soi_msg_err_players_only: "<red>唯玩者可用此令。"
+soi_msg_err_subvert_usage: "<red>/soi subvert [城]"
+soi_msg_err_subversion_disabled: "<red>此服禁覆城。"
+soi_msg_err_no_nation: "<red>欲覆城者，必屬一邦。"
+soi_msg_err_unknown_town: "<red>未得城 %s。"
+soi_msg_err_town_already_in_nation: "<red>%s 已屬汝邦。"
+soi_msg_err_town_is_capital: "<red>%s 乃一邦之都，都不可覆。"
+soi_msg_err_town_is_ruined: "<red>%s 已墟，不可覆。"
+soi_msg_err_not_enough_loyalty: "<red>%s 忠於汝邦者 %s，必至 %s 方可覆之。"
+soi_msg_town_subverted: "<aqua>%s 為 %s 所覆，今被據！"
+soi_msg_town_returned_home: "<aqua>%s 為故國 %s 所覆，今不復被據！"
+soi_msg_err_occupied_town_cannot_leave: "<red>汝城為 %s 所據，必待其忠於彼邦降至 %s 以下，方可去。"
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "覆城者，當用 /soi subvert [城]。"
+soi_msg_err_revolt_loyalty_too_high: "汝城忠於 %s 者猶在 %s 以上，不可叛。"

@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # מסך מצב העיר
 soi_town_loyalties_label: "נאמנויות"
 soi_town_loyalties_none: "אין"
+soi_town_home_nation: "אומת מולדת:"
 
 # מסך מצב האומה
 soi_nation_sphere_label: "תחום השפעה"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>נאמנויות הערים עודכנ�
 soia_msg_recalculation_already_running: "<red>חישוב מחדש כבר מתבצע."
 soia_msg_err_unknown_subcommand: "<red>תת-פקודה לא מוכרת. השתמש ב-/soia reload או /soia recalculate."
 soia_msg_err_no_permission: "<red>אין לך מספיק גישות לפקודה זו."
+
+# Player command
+soi_help_header: "<gold>פקודות SpheresOfInfluenceForTowny:"
+soi_help_subvert: "<aqua>/%s subvert [עיר] <gray>- מערער עיר לטובת האומה שלך, אם נאמנותה לאומה שלך גבוהה מספיק."
+soi_msg_err_unknown_subcommand: "<red>תת-פקודה לא ידועה. /soi subvert [עיר]"
+soi_msg_err_players_only: "<red>רק שחקנים יכולים להשתמש בפקודה זו."
+soi_msg_err_subvert_usage: "<red>/soi subvert [עיר]"
+soi_msg_err_subversion_disabled: "<red>ערעור מושבת בשרת זה."
+soi_msg_err_no_nation: "<red>עליך להיות באומה כדי לערער עיר."
+soi_msg_err_unknown_town: "<red>העיר %s לא נמצאה."
+soi_msg_err_town_already_in_nation: "<red>%s כבר נמצאת באומה שלך."
+soi_msg_err_town_is_capital: "<red>%s היא בירת אומה. לא ניתן לערער בירות."
+soi_msg_err_town_is_ruined: "<red>%s הרוסה ולא ניתן לערער אותה."
+soi_msg_err_not_enough_loyalty: "<red>הנאמנות של %s לאומה שלך היא %s. עליה להיות לפחות %s כדי לערער את העיר."
+soi_msg_town_subverted: "<aqua>%s עורערה על ידי %s והיא כעת כבושה!"
+soi_msg_town_returned_home: "<aqua>%s עורערה על ידי אומת המולדת שלה, %s, והיא כבר אינה כבושה!"
+soi_msg_err_occupied_town_cannot_leave: "<red>העיר שלך כבושה על ידי %s ויכולה לעזוב רק כאשר נאמנותה לאומה זו יורדת מתחת ל-%s."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "ערים מערערים במקום זאת באמצעות /soi subvert [עיר]."
+soi_msg_err_revolt_loyalty_too_high: "העיר שלך אינה יכולה למרוד כל עוד נאמנותה ל-%s היא %s או יותר."

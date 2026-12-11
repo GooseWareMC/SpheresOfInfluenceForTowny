@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Ecranul de stare al orașului
 soi_town_loyalties_label: "Loialități"
 soi_town_loyalties_none: "Niciuna"
+soi_town_home_nation: "Națiune de origine:"
 
 # Ecranul de stare al națiunii
 soi_nation_sphere_label: "Sferă de influență"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Loialitățile orașelor au fost actual
 soia_msg_recalculation_already_running: "<red>O recalculare este deja în desfășurare."
 soia_msg_err_unknown_subcommand: "<red>Subcomandă necunoscută. Folosește /soia reload sau /soia recalculate."
 soia_msg_err_no_permission: "<red>Nu ai permisiunea de a folosi această comandă."
+
+# Player command
+soi_help_header: "<gold>Comenzi SpheresOfInfluenceForTowny:"
+soi_help_subvert: "<aqua>/%s subvert [oraș] <gray>- Subminează un oraș în favoarea națiunii tale, dacă loialitatea lui față de națiunea ta este destul de mare."
+soi_msg_err_unknown_subcommand: "<red>Subcomandă necunoscută. /soi subvert [oraș]"
+soi_msg_err_players_only: "<red>Doar jucătorii pot folosi această comandă."
+soi_msg_err_subvert_usage: "<red>/soi subvert [oraș]"
+soi_msg_err_subversion_disabled: "<red>Subminarea este dezactivată pe acest server."
+soi_msg_err_no_nation: "<red>Trebuie să fii într-o națiune ca să subminezi un oraș."
+soi_msg_err_unknown_town: "<red>Orașul %s nu a fost găsit."
+soi_msg_err_town_already_in_nation: "<red>%s este deja în națiunea ta."
+soi_msg_err_town_is_capital: "<red>%s este capitala unei națiuni. Capitalele nu pot fi subminate."
+soi_msg_err_town_is_ruined: "<red>%s este în ruine și nu poate fi subminat."
+soi_msg_err_not_enough_loyalty: "<red>Loialitatea lui %s față de națiunea ta este %s. Trebuie să fie cel puțin %s ca să subminezi orașul."
+soi_msg_town_subverted: "<aqua>%s a fost subminat de %s și este acum ocupat!"
+soi_msg_town_returned_home: "<aqua>%s a fost subminat de națiunea sa de origine, %s, și nu mai este ocupat!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Orașul tău este ocupat de %s și poate pleca doar după ce loialitatea lui față de acea națiune scade sub %s."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Orașele se subminează în schimb cu /soi subvert [oraș]."
+soi_msg_err_revolt_loyalty_too_high: "Orașul tău nu se poate revolta cât timp loialitatea lui față de %s este de cel puțin %s."

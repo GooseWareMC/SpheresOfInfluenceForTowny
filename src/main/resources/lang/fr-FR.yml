@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Écran de statut de la ville
 soi_town_loyalties_label: "Loyautés"
 soi_town_loyalties_none: "Aucune"
+soi_town_home_nation: "Nation d'origine :"
 
 # Écran de statut de la nation
 soi_nation_sphere_label: "Sphère d'influence"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Loyautés des villes mises à jour."
 soia_msg_recalculation_already_running: "<red>Un recalcul est déjà en cours."
 soia_msg_err_unknown_subcommand: "<red>Sous-commande inconnue. Utilisez /soia reload ou /soia recalculate."
 soia_msg_err_no_permission: "<red>Vous n'avez pas la permission d'utiliser cette commande."
+
+# Player command
+soi_help_header: "<gold>Commandes de SpheresOfInfluenceForTowny :"
+soi_help_subvert: "<aqua>/%s subvert [ville] <gray>- Subvertit une ville au profit de ta nation, si sa loyauté envers ta nation est assez élevée."
+soi_msg_err_unknown_subcommand: "<red>Sous-commande inconnue. /soi subvert [ville]"
+soi_msg_err_players_only: "<red>Seuls les joueurs peuvent utiliser cette commande."
+soi_msg_err_subvert_usage: "<red>/soi subvert [ville]"
+soi_msg_err_subversion_disabled: "<red>La subversion est désactivée sur ce serveur."
+soi_msg_err_no_nation: "<red>Tu dois être dans une nation pour subvertir une ville."
+soi_msg_err_unknown_town: "<red>Ville %s introuvable."
+soi_msg_err_town_already_in_nation: "<red>%s est déjà dans ta nation."
+soi_msg_err_town_is_capital: "<red>%s est la capitale d'une nation. Les capitales ne peuvent pas être subverties."
+soi_msg_err_town_is_ruined: "<red>%s est en ruines et ne peut pas être subvertie."
+soi_msg_err_not_enough_loyalty: "<red>La loyauté de %s envers ta nation est de %s. Elle doit être d'au moins %s pour subvertir la ville."
+soi_msg_town_subverted: "<aqua>%s a été subvertie par %s et est désormais occupée!"
+soi_msg_town_returned_home: "<aqua>%s a été subvertie par sa nation d'origine, %s, et n'est plus occupée!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Ta ville est occupée par %s et ne pourra la quitter que lorsque sa loyauté envers cette nation passera sous %s."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Les villes se subvertissent plutôt avec /soi subvert [ville]."
+soi_msg_err_revolt_loyalty_too_high: "Ta ville ne peut pas se révolter tant que sa loyauté envers %s est d'au moins %s."

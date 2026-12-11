@@ -5,14 +5,21 @@ api-version: '1.19'
 author: Goosius
 description: National spheres of influence for Towny.
 depend: [Towny]
+softdepend: [TownyChat, SiegeWar]
 folia-supported: true
 
 commands:
+  soi:
+    description: SpheresOfInfluenceForTowny commands.
+    aliases: [spheresofinfluence]
   soia:
     description: SpheresOfInfluenceForTowny admin commands.
     aliases: [spheresofinfluenceadmin]
 
 permissions:
+  spheresofinfluencefortowny.command.subvert:
+    description: Allows a nation member to subvert towns for their nation with /soi subvert. Granted to nation kings and assistants in Towny's townyperms.yml on a fresh install.
+    default: false
   spheresofinfluencefortowny.admin:
     description: Allows use of all SpheresOfInfluenceForTowny admin commands.
     default: op

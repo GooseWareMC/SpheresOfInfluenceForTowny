@@ -40,6 +40,10 @@ public final class DataUtils {
 	static final String LEGACY_TOWN_INFLUENCES_METADATA_TAG = "spheresofinfluencefortowny_influences";
 	/** On a town: the nation whose sphere of influence the town is in, if that is not the town's own nation. */
 	static final String TOWN_OVERRIDING_NATION_METADATA_TAG = "spheresofinfluencefortowny_overriding_nation";
+	/** On a town: present if the town has been subverted, and is occupied by its current nation. */
+	static final String TOWN_OCCUPIED_METADATA_TAG = "spheresofinfluencefortowny_occupied";
+	/** On an occupied town: the nation the town belonged to before it was first subverted, if it had one. */
+	static final String TOWN_HOME_NATION_METADATA_TAG = "spheresofinfluencefortowny_home_nation";
 	/** On a nation: the towns outside the nation which are in its sphere of influence. */
 	static final String NATION_SPHERE_FOREIGN_TOWNS_METADATA_TAG = "spheresofinfluencefortowny_sphere_foreign_towns";
 	/** On a nation: the number of towns in its sphere of influence. */
@@ -113,6 +117,60 @@ public final class DataUtils {
 	 */
 	public static boolean setOverridingNationUUID(Town town, @Nullable UUID nationUUID) {
 		return write(town, TOWN_OVERRIDING_NATION_METADATA_TAG, nationUUID == null ? null : nationUUID.toString());
+	}
+
+	/**
+	 * @return true if the town has been subverted, and is still occupied by its current nation.
+	 */
+	public static boolean isOccupied(Town town) {
+		return hasOccupationData(town) && town.hasNation();
+	}
+
+	/**
+	 * @return true if occupation data is stored on the town, without checking it against live data.
+	 */
+	public static boolean hasOccupationData(Town town) {
+		return town.hasMeta(TOWN_OCCUPIED_METADATA_TAG);
+	}
+
+	/**
+	 * Mark the town as occupied, with the given home nation.
+	 *
+	 * @param homeNationUUID the nation the town belonged to before it was first subverted, or null if it had none.
+	 */
+	public static boolean setOccupation(Town town, @Nullable UUID homeNationUUID) {
+		boolean changed = write(town, TOWN_OCCUPIED_METADATA_TAG, "true");
+		changed |= write(town, TOWN_HOME_NATION_METADATA_TAG, homeNationUUID == null ? null : homeNationUUID.toString());
+		return changed;
+	}
+
+	/**
+	 * Remove all occupation data from the town.
+	 */
+	public static boolean removeOccupation(Town town) {
+		boolean changed = write(town, TOWN_OCCUPIED_METADATA_TAG, null);
+		changed |= write(town, TOWN_HOME_NATION_METADATA_TAG, null);
+		return changed;
+	}
+
+	/**
+	 * @return the home nation of an occupied town, or null if the town is not occupied,
+	 *         had no nation before it was subverted, or its home nation has been deleted.
+	 */
+	@Nullable
+	public static Nation getHomeNation(Town town) {
+		if (!isOccupied(town))
+			return null;
+		UUID uuid = getHomeNationUUID(town);
+		return uuid == null ? null : TownyUniverse.getInstance().getNation(uuid);
+	}
+
+	/**
+	 * @return the stored home nation uuid, without checking it against live data.
+	 */
+	@Nullable
+	public static UUID getHomeNationUUID(Town town) {
+		return deserializeUUID(read(town, TOWN_HOME_NATION_METADATA_TAG));
 	}
 
 	/*
