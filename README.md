@@ -9,7 +9,7 @@ From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** 
 ## 📦 Installation
 * Check that your server is running [Towny](https://github.com/TownyAdvanced/Towny/releases) 0.103.3.0+.
 * Download the plugin .jar file from [HERE](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/releases/latest), put it in your server's `plugins` folder, and restart the server.
-* Optional: [TownyChat](https://github.com/TownyAdvanced/TownyChat), so occupied towns keep chatting with their home nation.
+* Optional: [TownyChat](https://github.com/TownyAdvanced/TownyChat/releases), so occupied towns keep chatting with their home nation.
 
 ## ⚙️ Mechanical Effects
 * Example:
@@ -145,7 +145,7 @@ Once a town is loyal enough to a foreign nation, that nation can **subvert** it 
   * Towny shows the town as `(Occupied)`.
   * The town projects only **half** its normal influence.
   * The town's `[Loyalties]` hover shows its **home nation**: the nation it belonged to before it was first subverted.
-  * With TownyChat installed, the town's residents keep talking in the nation and alliance chat of their home nation.
+  * With [TownyChat](https://github.com/TownyAdvanced/TownyChat/releases) installed, the town's residents keep talking in the nation and alliance chat of their home nation.
   * The town cannot leave the occupying nation (`/n leave`) until its loyalty to that nation drops below the subversion threshold.
 * The occupation ends when the town leaves the occupying nation, is kicked, or the occupying nation is deleted. The town becomes nationless.
 * If the town's home nation subverts it back, the town returns to normal.
