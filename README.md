@@ -1,7 +1,7 @@
 # Spheres Of Influence For Towny
 
 ## 🌍 Introduction
-From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** comes a new plugin: ***[Spheres Of Influence For Towny](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny)***.
+From the creator of ***[SiegeWar](https://github.com/TownyAdvanced/SiegeWar)*** comes a new add-on plugin for Towny: ***[Spheres Of Influence For Towny](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny)***.
 * This plugin gives nations a new way to compete, by implementing national 'Spheres of Influence'.
 * This plugin is beneficial on servers without a war plugin, where nations may currently struggle to achieve meaningful "wins" over rival nations.
 * This plugin also pairs well with a war plugin. Disputes over influence give nations a natural reason to go to war, while one-sided disputes (e.g. between an empire and a 1-resident town) can be settled by **Subversion**, with no need for a pointless battle.
