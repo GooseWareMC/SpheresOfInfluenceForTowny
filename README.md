@@ -203,8 +203,7 @@ All settings are in `plugins/SpheresOfInfluenceForTowny/config.yml`. Use `/soia 
 * Vibe Coding / Prototyping by Goosius
 * Code Cleanup & Polishing by Goosius
 * Code Reviewing on GitHub by Goosius
-* Local Server Testing by XLNuggets
-* Beta Testing by ? (***YOUR SERVER COULD BE CREDITED HERE!***)
+* Testing by XLNuggets & Goosius
 * Thanks to the playerbase on EMC, whose enthusiasm for improving geopolitical mechanics inspired this plugin.
 * Also, a huge thanks to the [TownyAdvanced](https://github.com/TownyAdvanced) team, whose years of dedicated work have made Towny the foundation of countless Minecraft communities, and without whom this add-on would not even be possible.
 
