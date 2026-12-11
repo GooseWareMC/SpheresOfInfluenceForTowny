@@ -136,7 +136,7 @@ A town has long been loyal to Nation Y alone. Nation X starts influencing it as 
 A lower decay percentage makes loyalty change more slowly; a higher one, more quickly.
 
 ## 🐍 Subversion
-Once a town is loyal enough to a foreign nation, that nation can **subvert** it with `/soi subvert <town>` (see [Permissions](#-permissions)).
+Once a town is loyal enough to a foreign nation, that nation can **subvert** it with `/soi subvert <town>`.
 
 * Subversion can be turned off in the [config](#-configuration).
 * The nation needs at least **50%** of the town's loyalty (configurable from 50 to 100).
