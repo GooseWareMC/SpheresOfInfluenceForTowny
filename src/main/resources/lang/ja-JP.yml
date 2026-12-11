@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # 町のステータス画面
 soi_town_loyalties_label: "忠誠"
 soi_town_loyalties_none: "なし"
+soi_town_home_nation: "本国："
 
 # 国のステータス画面
 soi_nation_sphere_label: "勢力圏"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>町の忠誠度を更新しました。
 soia_msg_recalculation_already_running: "<red>再計算はすでに実行中です。"
 soia_msg_err_unknown_subcommand: "<red>不明なサブコマンドです。/soia reload または /soia recalculate を使用してください。"
 soia_msg_err_no_permission: "<red>権限がありません。"
+
+# Player command
+soi_help_header: "<gold>SpheresOfInfluenceForTowny のコマンド："
+soi_help_subvert: "<aqua>/%s subvert [町] <gray>- 町のあなたの国への忠誠度が十分に高ければ、その町をあなたの国のために転覆させます。"
+soi_msg_err_unknown_subcommand: "<red>不明なサブコマンドです。 /soi subvert [町]"
+soi_msg_err_players_only: "<red>このコマンドはプレイヤーのみ使用できます。"
+soi_msg_err_subvert_usage: "<red>/soi subvert [町]"
+soi_msg_err_subversion_disabled: "<red>このサーバーでは転覆は無効になっています。"
+soi_msg_err_no_nation: "<red>町を転覆させるには国に所属している必要があります。"
+soi_msg_err_unknown_town: "<red>町 %s が見つかりません。"
+soi_msg_err_town_already_in_nation: "<red>%s はすでにあなたの国に属しています。"
+soi_msg_err_town_is_capital: "<red>%s は国の首都です。首都は転覆させられません。"
+soi_msg_err_town_is_ruined: "<red>%s は廃墟のため転覆させられません。"
+soi_msg_err_not_enough_loyalty: "<red>%s のあなたの国への忠誠度は %s です。町を転覆させるには少なくとも %s 必要です。"
+soi_msg_town_subverted: "<aqua>%s は %s によって転覆させられ、占領されました！"
+soi_msg_town_returned_home: "<aqua>%s は本国 %s によって転覆させられ、占領が解かれました！"
+soi_msg_err_occupied_town_cannot_leave: "<red>あなたの町は %s に占領されています。その国への忠誠度が %s を下回るまで離脱できません。"
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "町の転覆には代わりに /soi subvert [町] を使用してください。"
+soi_msg_err_revolt_loyalty_too_high: "%s への忠誠度が %s 以上の間、あなたの町は反乱を起こせません。"

@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # หน้าจอสถานะเมือง
 soi_town_loyalties_label: "ความภักดี"
 soi_town_loyalties_none: "ไม่มี"
+soi_town_home_nation: "ชาติบ้านเกิด:"
 
 # หน้าจอสถานะชาติ
 soi_nation_sphere_label: "เขตอิทธิพล"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>อัปเดตความภัก
 soia_msg_recalculation_already_running: "<red>กำลังคำนวณใหม่อยู่แล้ว"
 soia_msg_err_unknown_subcommand: "<red>ไม่รู้จักคำสั่งย่อย ใช้ /soia reload หรือ /soia recalculate"
 soia_msg_err_no_permission: "<red>คุณไม่ได้รับอนุญาตให้ใช้คำสั่งนี้"
+
+# Player command
+soi_help_header: "<gold>คำสั่งของ SpheresOfInfluenceForTowny:"
+soi_help_subvert: "<aqua>/%s subvert [เมือง] <gray>- ล้มล้างเมืองให้กับชาติของคุณ หากความภักดีของเมืองต่อชาติของคุณสูงพอ"
+soi_msg_err_unknown_subcommand: "<red>คำสั่งย่อยที่ไม่รู้จัก /soi subvert [เมือง]"
+soi_msg_err_players_only: "<red>เฉพาะผู้เล่นเท่านั้นที่ใช้คำสั่งนี้ได้"
+soi_msg_err_subvert_usage: "<red>/soi subvert [เมือง]"
+soi_msg_err_subversion_disabled: "<red>การล้มล้างถูกปิดใช้งานบนเซิร์ฟเวอร์นี้"
+soi_msg_err_no_nation: "<red>คุณต้องอยู่ในชาติจึงจะล้มล้างเมืองได้"
+soi_msg_err_unknown_town: "<red>ไม่พบเมือง %s"
+soi_msg_err_town_already_in_nation: "<red>%s อยู่ในชาติของคุณอยู่แล้ว"
+soi_msg_err_town_is_capital: "<red>%s เป็นเมืองหลวงของชาติ ไม่สามารถล้มล้างเมืองหลวงได้"
+soi_msg_err_town_is_ruined: "<red>%s เป็นซากปรักหักพังและไม่สามารถล้มล้างได้"
+soi_msg_err_not_enough_loyalty: "<red>ความภักดีของ %s ต่อชาติของคุณคือ %s ต้องมีอย่างน้อย %s จึงจะล้มล้างเมืองได้"
+soi_msg_town_subverted: "<aqua>%s ถูกล้มล้างโดย %s และตอนนี้ถูกยึดครองแล้ว!"
+soi_msg_town_returned_home: "<aqua>%s ถูกล้มล้างโดยชาติบ้านเกิดของตน %s และไม่ถูกยึดครองอีกต่อไป!"
+soi_msg_err_occupied_town_cannot_leave: "<red>เมืองของคุณถูกยึดครองโดย %s และจะออกได้ก็ต่อเมื่อความภักดีต่อชาตินั้นลดลงต่ำกว่า %s"
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "ให้ล้มล้างเมืองด้วย /soi subvert [เมือง] แทน"
+soi_msg_err_revolt_loyalty_too_high: "เมืองของคุณไม่สามารถก่อกบฏได้ ตราบใดที่ความภักดีต่อ %s ยังอยู่ที่ %s ขึ้นไป"

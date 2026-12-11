@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Statusscherm van de stad
 soi_town_loyalties_label: "Loyaliteit"
 soi_town_loyalties_none: "Geen"
+soi_town_home_nation: "Thuisnatie:"
 
 # Statusscherm van de natie
 soi_nation_sphere_label: "Invloedssfeer"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Loyaliteit van steden bijgewerkt."
 soia_msg_recalculation_already_running: "<red>Er loopt al een herberekening."
 soia_msg_err_unknown_subcommand: "<red>Onbekend subcommando. Gebruik /soia reload of /soia recalculate."
 soia_msg_err_no_permission: "<red>Je hebt niet genoeg permissies voor dat commando."
+
+# Player command
+soi_help_header: "<gold>SpheresOfInfluenceForTowny-commando's:"
+soi_help_subvert: "<aqua>/%s subvert [stad] <gray>- Ondermijnt een stad voor jouw natie, als haar loyaliteit aan jouw natie hoog genoeg is."
+soi_msg_err_unknown_subcommand: "<red>Onbekend subcommando. /soi subvert [stad]"
+soi_msg_err_players_only: "<red>Alleen spelers kunnen dit commando gebruiken."
+soi_msg_err_subvert_usage: "<red>/soi subvert [stad]"
+soi_msg_err_subversion_disabled: "<red>Ondermijning is uitgeschakeld op deze server."
+soi_msg_err_no_nation: "<red>Je moet in een natie zitten om een stad te ondermijnen."
+soi_msg_err_unknown_town: "<red>Stad %s niet gevonden."
+soi_msg_err_town_already_in_nation: "<red>%s zit al in jouw natie."
+soi_msg_err_town_is_capital: "<red>%s is de hoofdstad van een natie. Hoofdsteden kunnen niet worden ondermijnd."
+soi_msg_err_town_is_ruined: "<red>%s is een ruïne en kan niet worden ondermijnd."
+soi_msg_err_not_enough_loyalty: "<red>De loyaliteit van %s aan jouw natie is %s. Die moet minstens %s zijn om de stad te ondermijnen."
+soi_msg_town_subverted: "<aqua>%s is ondermijnd door %s en is nu bezet!"
+soi_msg_town_returned_home: "<aqua>%s is ondermijnd door haar thuisnatie, %s, en is niet langer bezet!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Je stad is bezet door %s en kan pas vertrekken als haar loyaliteit aan die natie onder %s zakt."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Steden worden in plaats daarvan ondermijnd met /soi subvert [stad]."
+soi_msg_err_revolt_loyalty_too_high: "Je stad kan niet in opstand komen zolang haar loyaliteit aan %s %s of hoger is."

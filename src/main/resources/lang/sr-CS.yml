@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Ekran statusa grada
 soi_town_loyalties_label: "Lojalnosti"
 soi_town_loyalties_none: "Nema"
+soi_town_home_nation: "Matična nacija:"
 
 # Ekran statusa nacije
 soi_nation_sphere_label: "Sfera uticaja"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Lojalnosti gradova su ažurirane."
 soia_msg_recalculation_already_running: "<red>Ponovno izračunavanje je već u toku."
 soia_msg_err_unknown_subcommand: "<red>Nepoznata podkomanda. Koristite /soia reload ili /soia recalculate."
 soia_msg_err_no_permission: "<red>Nemate dozvole potrebne za tu komandu."
+
+# Player command
+soi_help_header: "<gold>Komande SpheresOfInfluenceForTowny:"
+soi_help_subvert: "<aqua>/%s subvert [grad] <gray>- Potkopava grad u korist tvoje nacije, ako je njegova lojalnost prema njoj dovoljno visoka."
+soi_msg_err_unknown_subcommand: "<red>Nepoznata podkomanda. /soi subvert [grad]"
+soi_msg_err_players_only: "<red>Samo igrači mogu da koriste ovu komandu."
+soi_msg_err_subvert_usage: "<red>/soi subvert [grad]"
+soi_msg_err_subversion_disabled: "<red>Potkopavanje je isključeno na ovom serveru."
+soi_msg_err_no_nation: "<red>Moraš biti u naciji da bi potkopao grad."
+soi_msg_err_unknown_town: "<red>Grad %s nije pronađen."
+soi_msg_err_town_already_in_nation: "<red>%s je već u tvojoj naciji."
+soi_msg_err_town_is_capital: "<red>%s je glavni grad nacije. Glavni gradovi ne mogu biti potkopani."
+soi_msg_err_town_is_ruined: "<red>%s je u ruševinama i ne može biti potkopan."
+soi_msg_err_not_enough_loyalty: "<red>Lojalnost grada %s prema tvojoj naciji je %s. Mora biti najmanje %s da bi potkopao grad."
+soi_msg_town_subverted: "<aqua>%s je potkopan od strane %s i sada je okupiran!"
+soi_msg_town_returned_home: "<aqua>%s je potkopan od strane svoje matične nacije, %s, i više nije okupiran!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Tvoj grad je okupiran od strane %s i može otići tek kada njegova lojalnost prema toj naciji padne ispod %s."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Gradovi se umesto toga potkopavaju komandom /soi subvert [grad]."
+soi_msg_err_revolt_loyalty_too_high: "Tvoj grad ne može da se pobuni dok je njegova lojalnost prema %s %s ili više."

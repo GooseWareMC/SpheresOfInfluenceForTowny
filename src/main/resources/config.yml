@@ -13,6 +13,14 @@ loyalty:
   # The most loyalty points a town can hold in total, across all nations.
   cap: 10000000
 
+subversion:
+  # If true, nations can subvert towns with /soi subvert.
+  enabled: true
+
+  # The share of a town's loyalty (in %) a nation needs, to subvert the town with /soi subvert.
+  # Must be between 50 and 100.
+  threshold: 50
+
 influence_distance:
   # Furthest distance, in blocks, between a source town's homeblock and a target town's homeblock
   # at which the source town still gives influence to the target town.
@@ -41,6 +49,7 @@ influence_power:
     fixed:
       source_town_is_nation_capital: 1.4
       source_town_is_neutral: 0.2
+      source_town_is_occupied: 0.5
 
     # Dynamic multipliers: only the first one that applies is used, checked in this order.
     dynamic:

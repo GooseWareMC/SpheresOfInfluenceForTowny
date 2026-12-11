@@ -1,6 +1,10 @@
+# Prefix for this plugin's messages
+soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
+
 # Pantalla de estado de la ciudad
 soi_town_loyalties_label: "Lealtades"
 soi_town_loyalties_none: "Ninguna"
+soi_town_home_nation: "Nación de origen:"
 
 # Pantalla de estado del país
 soi_nation_sphere_label: "Esfera de influencia"
@@ -19,3 +23,23 @@ soia_msg_recalculation_finished: "<green>Lealtades de las ciudades actualizadas.
 soia_msg_recalculation_already_running: "<red>Ya hay un recálculo en curso."
 soia_msg_err_unknown_subcommand: "<red>Subcomando desconocido. Usa /soia reload o /soia recalculate."
 soia_msg_err_no_permission: "<red>No tienes los permisos necesarios para ese comando."
+
+# Player command
+soi_help_header: "<gold>Comandos de SpheresOfInfluenceForTowny:"
+soi_help_subvert: "<aqua>/%s subvert [ciudad] <gray>- Subvierte una ciudad para tu nación, si su lealtad hacia tu nación es lo bastante alta."
+soi_msg_err_unknown_subcommand: "<red>Subcomando desconocido. /soi subvert [ciudad]"
+soi_msg_err_players_only: "<red>Solo los jugadores pueden usar este comando."
+soi_msg_err_subvert_usage: "<red>/soi subvert [ciudad]"
+soi_msg_err_subversion_disabled: "<red>La subversión está desactivada en este servidor."
+soi_msg_err_no_nation: "<red>Debes estar en una nación para subvertir una ciudad."
+soi_msg_err_unknown_town: "<red>No se encontró la ciudad %s."
+soi_msg_err_town_already_in_nation: "<red>%s ya está en tu nación."
+soi_msg_err_town_is_capital: "<red>%s es la capital de una nación. Las capitales no se pueden subvertir."
+soi_msg_err_town_is_ruined: "<red>%s está en ruinas y no se puede subvertir."
+soi_msg_err_not_enough_loyalty: "<red>La lealtad de %s hacia tu nación es %s. Debe ser al menos %s para subvertir la ciudad."
+soi_msg_town_subverted: "<aqua>%s ha sido subvertida por %s y ahora está ocupada!"
+soi_msg_town_returned_home: "<aqua>%s ha sido subvertida por su nación de origen, %s, y ya no está ocupada!"
+soi_msg_err_occupied_town_cannot_leave: "<red>Tu ciudad está ocupada por %s y solo podrá irse cuando su lealtad hacia esa nación baje de %s."
+# Shown by SiegeWar, which does not support colour tags in these.
+soi_msg_err_use_soi_subvert: "Las ciudades se subvierten con /soi subvert [ciudad] en su lugar."
+soi_msg_err_revolt_loyalty_too_high: "Tu ciudad no puede rebelarse mientras su lealtad hacia %s sea de %s o más."

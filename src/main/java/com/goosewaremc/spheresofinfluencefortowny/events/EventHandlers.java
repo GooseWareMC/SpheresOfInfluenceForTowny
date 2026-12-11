@@ -5,22 +5,28 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 
+import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
 import com.goosewaremc.spheresofinfluencefortowny.InfluenceManager;
 import com.goosewaremc.spheresofinfluencefortowny.SpheresOfInfluenceForTowny;
+import com.goosewaremc.spheresofinfluencefortowny.utils.ConfigUtil;
 import com.goosewaremc.spheresofinfluencefortowny.utils.DataUtils;
 import com.goosewaremc.spheresofinfluencefortowny.utils.LoyaltyUtils;
+import com.goosewaremc.spheresofinfluencefortowny.utils.SubversionUtils;
 import com.palmergames.bukkit.towny.TownyFormatter;
 import com.palmergames.bukkit.towny.TownySettings;
+import com.palmergames.bukkit.towny.event.NationRemoveTownEvent;
 import com.palmergames.bukkit.towny.event.TranslationLoadEvent;
 import com.palmergames.bukkit.towny.event.nation.DisplayedNationsListSortEvent;
 import com.palmergames.bukkit.towny.event.nation.NationCalculateNationLevelNumberEvent;
 import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumOnlinePlayersCalculationEvent;
 import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumResidentsCalculationEvent;
 import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumTownsCalculationEvent;
+import com.palmergames.bukkit.towny.event.nation.NationPreTownLeaveEvent;
 import com.palmergames.bukkit.towny.event.statusscreen.NationStatusScreenEvent;
 import com.palmergames.bukkit.towny.event.statusscreen.TownStatusScreenEvent;
 import com.palmergames.bukkit.towny.event.time.NewHourEvent;
@@ -58,6 +64,46 @@ public class EventHandlers implements Listener {
 		} catch (Exception e) {
 			plugin.getLogger().log(Level.SEVERE, "Could not reload language files", e);
 		}
+	}
+
+	/*
+	 * Towny stops an occupied town leaving its nation, because the town is marked as conquered.
+	 * Allow it once the occupier's loyalty has dropped below the subversion threshold,
+	 * and otherwise explain why the town cannot leave.
+	 *
+	 * Runs after Towny's own check (LOWEST), but before HIGH and HIGHEST,
+	 * so other plugins can still have the final say.
+	 *
+	 * With SiegeWar installed, occupied towns never leave with /n leave: they become free with a revolt siege instead
+	 * (see SiegeWarEventHandlers), so Towny's block is left in place.
+	 */
+	@EventHandler(priority = EventPriority.NORMAL)
+	public void onNationPreTownLeave(NationPreTownLeaveEvent event) {
+		Town town = event.getTown();
+		if (!DataUtils.isOccupied(town) || !town.isConquered())
+			return; // Not occupied, or an admin has freed the town.
+		if (Bukkit.getPluginManager().isPluginEnabled("SiegeWar"))
+			return;
+
+		Nation occupier = event.getNation();
+		if (SubversionUtils.hasReachedSubversionThreshold(town, occupier)) {
+			event.setCancelled(true);
+			event.setCancelMessage(Translatable.of("soi_msg_err_occupied_town_cannot_leave",
+					occupier.getName().replace('_', ' '), LoyaltyUtils.formatPercent(ConfigUtil.getSubversionThreshold())));
+		} else {
+			event.setCancelled(false);
+		}
+	}
+
+	/*
+	 * A town which leaves its nation by any means (leaving, being kicked, or the nation being deleted)
+	 * is no longer occupied.
+	 */
+	@EventHandler
+	public void onNationRemoveTown(NationRemoveTownEvent event) {
+		Town town = event.getTown();
+		if (DataUtils.removeOccupation(town))
+			town.save();
 	}
 
 	/*
@@ -161,17 +207,22 @@ public class EventHandlers implements Listener {
 
 	/*
 	 * Town screen: a "[Loyalties]" entry whose hover lists the town's loyalty to each nation
-	 * as a percentage, highest first (or "None").
+	 * as a percentage, highest first (or "None"). An occupied town's home nation is listed first.
 	 */
 	@EventHandler
 	public void onTownStatusScreen(TownStatusScreenEvent event) {
 		CommandSender viewer = event.getCommandSender();
 		List<String> lines = new ArrayList<>();
+		Nation homeNation = DataUtils.getHomeNation(event.getTown());
+		if (homeNation != null)
+			lines.add(TownyFormatter.colourKeyValue(translate(viewer, "soi_town_home_nation"),
+					MiniMessage.miniMessage().escapeTags(homeNation.getName().replace('_', ' '))));
+		int numHeaderLines = lines.size();
 		for (Map.Entry<Nation, String> loyalty : LoyaltyUtils.toDisplayPercentages(DataUtils.getNationLoyalties(event.getTown())).entrySet()) {
 			String nationName = MiniMessage.miniMessage().escapeTags(loyalty.getKey().getName().replace('_', ' '));
 			lines.add(TownyFormatter.colourKeyValue(nationName, MiniMessage.miniMessage().escapeTags(loyalty.getValue())));
 		}
-		if (lines.isEmpty())
+		if (lines.size() == numHeaderLines)
 			lines.add(TownyFormatter.colourKey(translate(viewer, "soi_town_loyalties_none")));
 
 		event.getStatusScreen().addComponentOf("soi_town_loyalties", hoverable(translate(viewer, "soi_town_loyalties_label"), lines));

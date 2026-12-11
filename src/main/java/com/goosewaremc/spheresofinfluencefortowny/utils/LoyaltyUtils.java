@@ -68,6 +68,16 @@ public final class LoyaltyUtils {
 	}
 
 	/**
+	 * @return the key's exact share of all the loyalty points, from 0 to 100. 0 if there are no points.
+	 */
+	public static <K> double getSharePercent(Map<K, Long> loyalties, K key) {
+		long total = loyalties.values().stream().mapToLong(Long::longValue).sum();
+		if (total <= 0)
+			return 0;
+		return 100.0 * loyalties.getOrDefault(key, 0L) / total;
+	}
+
+	/**
 	 * Turn loyalty points into whole percentages for display, e.g. "62%".
 	 * The percentages add up to 100. A share which rounds to 0 is shown as "<1%",
 	 * and a share which rounds to 100 while other nations are listed is shown as ">99%".
@@ -108,6 +118,13 @@ public final class LoyaltyUtils {
 				result.put(entry.getKey(), percentage + "%");
 		}
 		return result;
+	}
+
+	/**
+	 * @return a percentage for display, e.g. 50 -> "50%", 62.5 -> "62.5%".
+	 */
+	public static String formatPercent(double percent) {
+		return (percent == Math.floor(percent) ? String.valueOf((long) percent) : String.valueOf(percent)) + "%";
 	}
 
 	/**

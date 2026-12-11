@@ -83,6 +83,8 @@ public class InfluenceCalculationUtils {
 			power *= ConfigUtil.getCapitalMultiplier();
 		if (source.isNeutral())
 			power *= ConfigUtil.getNeutralMultiplier();
+		if (source.isConquered())
+			power *= ConfigUtil.getOccupiedMultiplier();
 
 		return power;
 	}
