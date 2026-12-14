@@ -6,8 +6,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import org.bukkit.Bukkit;
 import org.jetbrains.annotations.Nullable;
 
+import com.goosewaremc.spheresofinfluencefortowny.events.InfluenceCalculationEvent;
 import com.palmergames.bukkit.towny.TownySettings;
 import com.palmergames.bukkit.towny.TownyUniverse;
 import com.palmergames.bukkit.towny.object.Nation;
@@ -41,7 +43,7 @@ public class InfluenceCalculationUtils {
 			if (getHomeCoord(town) == null || nation == null)
 				continue;
 			double nationPower = nationPowers.computeIfAbsent(nation, InfluenceCalculationUtils::calculateNationPower);
-			basePowers.put(town, calculateBasePower(town, nationPower));
+			basePowers.put(town, calculateBaseInfluence(town, nationPower).total());
 			sources.add(town);
 		}
 
@@ -70,23 +72,46 @@ public class InfluenceCalculationUtils {
 	}
 
 	/**
-	 * The power of a source town before the target-dependent multipliers.
+	 * A source town's influence before the target-dependent multipliers, split into what it comes from.
+	 *
+	 * @param additions influence added by other plugins, by name
 	 */
-	private static double calculateBasePower(Town source, double nationPower) {
-		// Additions (use all)
-		double power = source.getNumResidents() * ConfigUtil.getPerSourceTownResident()
-				+ source.getNumTownBlocks() * ConfigUtil.getPerSourceTownClaim()
-				+ nationPower;
+	public record BaseInfluence(double residents, double claims, double nation, Map<String, Double> additions,
+			double capitalMultiplier, double neutralMultiplier, double occupiedMultiplier) {
 
-		// Fixed multipliers (use any that apply)
-		if (source.isCapital())
-			power *= ConfigUtil.getCapitalMultiplier();
-		if (source.isNeutral())
-			power *= ConfigUtil.getNeutralMultiplier();
-		if (source.isConquered())
-			power *= ConfigUtil.getOccupiedMultiplier();
+		public double total() {
+			double sum = residents + claims + nation;
+			for (double addition : additions.values())
+				sum += addition;
+			return sum * capitalMultiplier * neutralMultiplier * occupiedMultiplier;
+		}
+	}
 
-		return power;
+	/**
+	 * @return the town's base influence, or null if it gives out none, because it has no home block or nation.
+	 */
+	@Nullable
+	public static BaseInfluence getBaseInfluence(Town town) {
+		Nation nation = town.getNationOrNull();
+		if (getHomeCoord(town) == null || nation == null)
+			return null;
+		return calculateBaseInfluence(town, calculateNationPower(nation));
+	}
+
+	private static BaseInfluence calculateBaseInfluence(Town source, double nationPower) {
+		InfluenceCalculationEvent event = new InfluenceCalculationEvent(source);
+		Bukkit.getPluginManager().callEvent(event);
+
+		return new BaseInfluence(
+				// Additions (use all)
+				source.getNumResidents() * ConfigUtil.getPerSourceTownResident(),
+				source.getNumTownBlocks() * ConfigUtil.getPerSourceTownClaim(),
+				nationPower,
+				event.getAdditions(),
+				// Fixed multipliers (use any that apply)
+				source.isCapital() ? ConfigUtil.getCapitalMultiplier() : 1,
+				source.isNeutral() ? ConfigUtil.getNeutralMultiplier() : 1,
+				source.isConquered() ? ConfigUtil.getOccupiedMultiplier() : 1);
 	}
 
 	/**

@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # หน้าจอสถานะเมือง
 soi_town_loyalties_label: "ความภักดี"
-soi_town_loyalties_none: "ไม่มี"
+soi_town_loyalties_none: "<gray>(ไม่มี)"
 soi_town_home_nation: "ชาติบ้านเกิด:"
+soi_town_influence_label: "อิทธิพล"
+soi_town_influence_population: "ประชากร:"
+soi_town_influence_claims: "พื้นที่:"
+soi_town_influence_nation: "ชาติ:"
+soi_town_influence_capital: "เมืองหลวง:"
+soi_town_influence_peaceful: "สงบสุข:"
+soi_town_influence_occupied: "ถูกยึดครอง:"
+soi_town_influence_total: "รวม:"
 
 # หน้าจอสถานะชาติ
 soi_nation_sphere_label: "เขตอิทธิพล"

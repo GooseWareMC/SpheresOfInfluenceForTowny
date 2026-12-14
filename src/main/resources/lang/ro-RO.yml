@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Ecranul de stare al orașului
 soi_town_loyalties_label: "Loialități"
-soi_town_loyalties_none: "Niciuna"
+soi_town_loyalties_none: "<gray>(niciuna)"
 soi_town_home_nation: "Națiune de origine:"
+soi_town_influence_label: "Influență"
+soi_town_influence_population: "Populație:"
+soi_town_influence_claims: "Terenuri:"
+soi_town_influence_nation: "Națiune:"
+soi_town_influence_capital: "Capitală:"
+soi_town_influence_peaceful: "Pașnic:"
+soi_town_influence_occupied: "Ocupat:"
+soi_town_influence_total: "TOTAL:"
 
 # Ecranul de stare al națiunii
 soi_nation_sphere_label: "Sferă de influență"

@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # 市鎮狀態畫面
 soi_town_loyalties_label: "忠誠度"
-soi_town_loyalties_none: "無"
+soi_town_loyalties_none: "<gray>（無）"
 soi_town_home_nation: "母國："
+soi_town_influence_label: "影響力"
+soi_town_influence_population: "人口："
+soi_town_influence_claims: "領地："
+soi_town_influence_nation: "國家："
+soi_town_influence_capital: "首都："
+soi_town_influence_peaceful: "和平："
+soi_town_influence_occupied: "被佔領："
+soi_town_influence_total: "總計："
 
 # 城邦狀態畫面
 soi_nation_sphere_label: "勢力範圍"

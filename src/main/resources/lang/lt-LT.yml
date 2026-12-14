@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Miesto būsenos ekranas
 soi_town_loyalties_label: "Lojalumas"
-soi_town_loyalties_none: "Nėra"
+soi_town_loyalties_none: "<gray>(nėra)"
 soi_town_home_nation: "Gimtoji valstybė:"
+soi_town_influence_label: "Įtaka"
+soi_town_influence_population: "Gyventojai:"
+soi_town_influence_claims: "Teritorijos:"
+soi_town_influence_nation: "Valstybė:"
+soi_town_influence_capital: "Sostinė:"
+soi_town_influence_peaceful: "Taikus:"
+soi_town_influence_occupied: "Okupuotas:"
+soi_town_influence_total: "IŠ VISO:"
 
 # Valstybės būsenos ekranas
 soi_nation_sphere_label: "Įtakos sfera"

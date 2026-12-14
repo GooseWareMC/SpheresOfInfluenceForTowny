@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # מסך מצב העיר
 soi_town_loyalties_label: "נאמנויות"
-soi_town_loyalties_none: "אין"
+soi_town_loyalties_none: "<gray>(אין)"
 soi_town_home_nation: "אומת מולדת:"
+soi_town_influence_label: "השפעה"
+soi_town_influence_population: "אוכלוסייה:"
+soi_town_influence_claims: "שטחים:"
+soi_town_influence_nation: "אומה:"
+soi_town_influence_capital: "בירה:"
+soi_town_influence_peaceful: "שלווה:"
+soi_town_influence_occupied: "כבושה:"
+soi_town_influence_total: "סך הכול:"
 
 # מסך מצב האומה
 soi_nation_sphere_label: "תחום השפעה"

@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Màn hình trạng thái thị trấn
 soi_town_loyalties_label: "Lòng trung thành"
-soi_town_loyalties_none: "Không có"
+soi_town_loyalties_none: "<gray>(không có)"
 soi_town_home_nation: "Quốc gia gốc:"
+soi_town_influence_label: "Ảnh hưởng"
+soi_town_influence_population: "Dân số:"
+soi_town_influence_claims: "Lãnh thổ:"
+soi_town_influence_nation: "Quốc gia:"
+soi_town_influence_capital: "Thủ đô:"
+soi_town_influence_peaceful: "Hòa bình:"
+soi_town_influence_occupied: "Bị chiếm đóng:"
+soi_town_influence_total: "TỔNG:"
 
 # Màn hình trạng thái quốc gia
 soi_nation_sphere_label: "Phạm vi ảnh hưởng"

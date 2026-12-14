@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Kasaba durum ekranı
 soi_town_loyalties_label: "Sadakatler"
-soi_town_loyalties_none: "Yok"
+soi_town_loyalties_none: "<gray>(yok)"
 soi_town_home_nation: "Ana Ulus:"
+soi_town_influence_label: "Etki"
+soi_town_influence_population: "Nüfus:"
+soi_town_influence_claims: "Araziler:"
+soi_town_influence_nation: "Ulus:"
+soi_town_influence_capital: "Başkent:"
+soi_town_influence_peaceful: "Barışçıl:"
+soi_town_influence_occupied: "İşgal altında:"
+soi_town_influence_total: "TOPLAM:"
 
 # Ulus durum ekranı
 soi_nation_sphere_label: "Etki Alanı"

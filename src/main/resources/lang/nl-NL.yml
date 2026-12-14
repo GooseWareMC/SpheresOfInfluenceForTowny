@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Statusscherm van de stad
 soi_town_loyalties_label: "Loyaliteit"
-soi_town_loyalties_none: "Geen"
+soi_town_loyalties_none: "<gray>(geen)"
 soi_town_home_nation: "Thuisnatie:"
+soi_town_influence_label: "Invloed"
+soi_town_influence_population: "Bevolking:"
+soi_town_influence_claims: "Gebieden:"
+soi_town_influence_nation: "Natie:"
+soi_town_influence_capital: "Hoofdstad:"
+soi_town_influence_peaceful: "Vreedzaam:"
+soi_town_influence_occupied: "Bezet:"
+soi_town_influence_total: "TOTAAL:"
 
 # Statusscherm van de natie
 soi_nation_sphere_label: "Invloedssfeer"

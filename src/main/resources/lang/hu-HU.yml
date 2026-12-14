@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Város állapotképernyő
 soi_town_loyalties_label: "Hűség"
-soi_town_loyalties_none: "Nincs"
+soi_town_loyalties_none: "<gray>(nincs)"
 soi_town_home_nation: "Anyanemzet:"
+soi_town_influence_label: "Befolyás"
+soi_town_influence_population: "Népesség:"
+soi_town_influence_claims: "Területek:"
+soi_town_influence_nation: "Nemzet:"
+soi_town_influence_capital: "Főváros:"
+soi_town_influence_peaceful: "Békés:"
+soi_town_influence_occupied: "Megszállt:"
+soi_town_influence_total: "ÖSSZESEN:"
 
 # Nemzet állapotképernyő
 soi_nation_sphere_label: "Befolyási övezet"

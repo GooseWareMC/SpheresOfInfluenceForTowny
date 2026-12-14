@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Statusskjerm for by
 soi_town_loyalties_label: "Lojalitet"
-soi_town_loyalties_none: "Ingen"
+soi_town_loyalties_none: "<gray>(ingen)"
 soi_town_home_nation: "Hjemnasjon:"
+soi_town_influence_label: "Innflytelse"
+soi_town_influence_population: "Befolkning:"
+soi_town_influence_claims: "Områder:"
+soi_town_influence_nation: "Nasjon:"
+soi_town_influence_capital: "Hovedstad:"
+soi_town_influence_peaceful: "Fredelig:"
+soi_town_influence_occupied: "Okkupert:"
+soi_town_influence_total: "TOTALT:"
 
 # Statusskjerm for nasjon
 soi_nation_sphere_label: "Innflytelsessfære"

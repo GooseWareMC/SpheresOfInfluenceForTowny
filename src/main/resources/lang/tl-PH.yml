@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Status screen ng bayan
 soi_town_loyalties_label: "Mga Katapatan"
-soi_town_loyalties_none: "Wala"
+soi_town_loyalties_none: "<gray>(wala)"
 soi_town_home_nation: "Sariling Nasyon:"
+soi_town_influence_label: "Impluwensya"
+soi_town_influence_population: "Populasyon:"
+soi_town_influence_claims: "Mga lupa:"
+soi_town_influence_nation: "Nasyon:"
+soi_town_influence_capital: "Kabisera:"
+soi_town_influence_peaceful: "Mapayapa:"
+soi_town_influence_occupied: "Sinakop:"
+soi_town_influence_total: "KABUUAN:"
 
 # Status screen ng nasyon
 soi_nation_sphere_label: "Saklaw ng Impluwensya"

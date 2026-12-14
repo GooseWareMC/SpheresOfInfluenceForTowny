@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # 마을 상태 화면
 soi_town_loyalties_label: "충성도"
-soi_town_loyalties_none: "없음"
+soi_town_loyalties_none: "<gray>(없음)"
 soi_town_home_nation: "본국:"
+soi_town_influence_label: "영향력"
+soi_town_influence_population: "인구:"
+soi_town_influence_claims: "영토:"
+soi_town_influence_nation: "국가:"
+soi_town_influence_capital: "수도:"
+soi_town_influence_peaceful: "평화:"
+soi_town_influence_occupied: "점령됨:"
+soi_town_influence_total: "합계:"
 
 # 국가 상태 화면
 soi_nation_sphere_label: "세력권"

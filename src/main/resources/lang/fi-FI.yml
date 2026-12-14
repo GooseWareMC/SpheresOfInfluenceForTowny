@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Kylän tilanäkymä
 soi_town_loyalties_label: "Uskollisuudet"
-soi_town_loyalties_none: "Ei mitään"
+soi_town_loyalties_none: "<gray>(ei mitään)"
 soi_town_home_nation: "Kotivaltio:"
+soi_town_influence_label: "Vaikutusvalta"
+soi_town_influence_population: "Väestö:"
+soi_town_influence_claims: "Alueet:"
+soi_town_influence_nation: "Valtio:"
+soi_town_influence_capital: "Pääkaupunki:"
+soi_town_influence_peaceful: "Rauhallinen:"
+soi_town_influence_occupied: "Miehitetty:"
+soi_town_influence_total: "YHTEENSÄ:"
 
 # Valtion tilanäkymä
 soi_nation_sphere_label: "Vaikutuspiiri"

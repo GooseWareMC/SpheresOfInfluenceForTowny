@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Екран за състоянието на града
 soi_town_loyalties_label: "Лоялности"
-soi_town_loyalties_none: "Няма"
+soi_town_loyalties_none: "<gray>(няма)"
 soi_town_home_nation: "Родна нация:"
+soi_town_influence_label: "Влияние"
+soi_town_influence_population: "Население:"
+soi_town_influence_claims: "Територии:"
+soi_town_influence_nation: "Нация:"
+soi_town_influence_capital: "Столица:"
+soi_town_influence_peaceful: "Мирен:"
+soi_town_influence_occupied: "Окупиран:"
+soi_town_influence_total: "ОБЩО:"
 
 # Екран за състоянието на нацията
 soi_nation_sphere_label: "Сфера на влияние"

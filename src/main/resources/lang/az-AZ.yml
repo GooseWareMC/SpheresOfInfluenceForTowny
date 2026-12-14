@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Şəhər status ekranı
 soi_town_loyalties_label: "Sadiqliklər"
-soi_town_loyalties_none: "Yoxdur"
+soi_town_loyalties_none: "<gray>(yoxdur)"
 soi_town_home_nation: "Vətən Millət:"
+soi_town_influence_label: "Təsir"
+soi_town_influence_population: "Əhali:"
+soi_town_influence_claims: "Ərazilər:"
+soi_town_influence_nation: "Millət:"
+soi_town_influence_capital: "Paytaxt:"
+soi_town_influence_peaceful: "Sülhsevər:"
+soi_town_influence_occupied: "İşğal olunmuş:"
+soi_town_influence_total: "CƏMİ:"
 
 # Millət status ekranı
 soi_nation_sphere_label: "Təsir Dairəsi"

@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Statusskärm för stad
 soi_town_loyalties_label: "Lojaliteter"
-soi_town_loyalties_none: "Inget"
+soi_town_loyalties_none: "<gray>(inget)"
 soi_town_home_nation: "Hemnation:"
+soi_town_influence_label: "Inflytande"
+soi_town_influence_population: "Befolkning:"
+soi_town_influence_claims: "Områden:"
+soi_town_influence_nation: "Nation:"
+soi_town_influence_capital: "Huvudstad:"
+soi_town_influence_peaceful: "Fredlig:"
+soi_town_influence_occupied: "Ockuperad:"
+soi_town_influence_total: "TOTALT:"
 
 # Statusskärm för nation
 soi_nation_sphere_label: "Inflytandesfär"

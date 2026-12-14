@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Stavová obrazovka města
 soi_town_loyalties_label: "Loajality"
-soi_town_loyalties_none: "Žádné"
+soi_town_loyalties_none: "<gray>(žádné)"
 soi_town_home_nation: "Domovský národ:"
+soi_town_influence_label: "Vliv"
+soi_town_influence_population: "Obyvatelstvo:"
+soi_town_influence_claims: "Území:"
+soi_town_influence_nation: "Národ:"
+soi_town_influence_capital: "Hlavní město:"
+soi_town_influence_peaceful: "Mírumilovné:"
+soi_town_influence_occupied: "Okupované:"
+soi_town_influence_total: "CELKEM:"
 
 # Stavová obrazovka národa
 soi_nation_sphere_label: "Sféra vlivu"

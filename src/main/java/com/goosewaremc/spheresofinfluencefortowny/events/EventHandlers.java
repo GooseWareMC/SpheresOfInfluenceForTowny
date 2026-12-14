@@ -1,5 +1,7 @@
 package com.goosewaremc.spheresofinfluencefortowny.events;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +17,8 @@ import com.goosewaremc.spheresofinfluencefortowny.InfluenceManager;
 import com.goosewaremc.spheresofinfluencefortowny.SpheresOfInfluenceForTowny;
 import com.goosewaremc.spheresofinfluencefortowny.utils.ConfigUtil;
 import com.goosewaremc.spheresofinfluencefortowny.utils.DataUtils;
+import com.goosewaremc.spheresofinfluencefortowny.utils.InfluenceCalculationUtils;
+import com.goosewaremc.spheresofinfluencefortowny.utils.InfluenceCalculationUtils.BaseInfluence;
 import com.goosewaremc.spheresofinfluencefortowny.utils.LoyaltyUtils;
 import com.goosewaremc.spheresofinfluencefortowny.utils.SubversionUtils;
 import com.palmergames.bukkit.towny.TownyFormatter;
@@ -200,14 +204,14 @@ public class EventHandlers implements Listener {
 	}
 
 	/*
-	 * The two hovers below are styled entirely by Towny's own public formatter
+	 * The hovers below are styled entirely by Towny's own public formatter
 	 * (TownyFormatter / TownyComponents), so they always match Towny's status screens,
 	 * including any status_format_* colours a server has customised.
 	 */
 
 	/*
 	 * Town screen: a "[Loyalties]" entry whose hover lists the town's loyalty to each nation
-	 * as a percentage, highest first (or "None"). An occupied town's home nation is listed first.
+	 * as a percentage, highest first (or "(none)"). An occupied town's home nation is listed first.
 	 */
 	@EventHandler
 	public void onTownStatusScreen(TownStatusScreenEvent event) {
@@ -223,9 +227,42 @@ public class EventHandlers implements Listener {
 			lines.add(TownyFormatter.colourKeyValue(nationName, MiniMessage.miniMessage().escapeTags(loyalty.getValue())));
 		}
 		if (lines.size() == numHeaderLines)
-			lines.add(TownyFormatter.colourKey(translate(viewer, "soi_town_loyalties_none")));
+			lines.add(translate(viewer, "soi_town_loyalties_none"));
 
 		event.getStatusScreen().addComponentOf("soi_town_loyalties", hoverable(translate(viewer, "soi_town_loyalties_label"), lines));
+		event.getStatusScreen().addComponentOf("soi_town_influence", hoverable(translate(viewer, "soi_town_influence_label"), getInfluenceLines(viewer, event.getTown())));
+	}
+
+	/*
+	 * Town screen: an "[Influence]" entry whose hover shows how the town's base influence is worked out,
+	 * or "(none)" if it gives out no influence, such as when it has no nation.
+	 */
+	private static List<String> getInfluenceLines(CommandSender viewer, Town town) {
+		BaseInfluence influence = InfluenceCalculationUtils.getBaseInfluence(town);
+		if (influence == null)
+			return List.of(translate(viewer, "soi_town_loyalties_none"));
+
+		List<String> lines = new ArrayList<>();
+		lines.add(TownyFormatter.colourKeyValue(translate(viewer, "soi_town_influence_population"), formatNumber(influence.residents())));
+		lines.add(TownyFormatter.colourKeyValue(translate(viewer, "soi_town_influence_claims"), formatNumber(influence.claims())));
+		lines.add(TownyFormatter.colourKeyValue(translate(viewer, "soi_town_influence_nation"), formatNumber(influence.nation())));
+		influence.additions().forEach((name, addition) -> lines.add(TownyFormatter.colourKeyValue(
+				MiniMessage.miniMessage().escapeTags(name) + ":", (addition > 0 ? "+" : "") + formatNumber(addition))));
+		addMultiplierLine(lines, viewer, "soi_town_influence_capital", influence.capitalMultiplier());
+		addMultiplierLine(lines, viewer, "soi_town_influence_peaceful", influence.neutralMultiplier());
+		addMultiplierLine(lines, viewer, "soi_town_influence_occupied", influence.occupiedMultiplier());
+		lines.add(TownyFormatter.colourKeyValue(translate(viewer, "soi_town_influence_total"), formatNumber(influence.total())));
+		return lines;
+	}
+
+	private static void addMultiplierLine(List<String> lines, CommandSender viewer, String key, double multiplier) {
+		if (multiplier != 1)
+			lines.add(TownyFormatter.colourKeyValue(translate(viewer, key), "x" + formatNumber(multiplier)));
+	}
+
+	/** At most 2 decimal places, without unnecessary zeros. */
+	private static String formatNumber(double number) {
+		return BigDecimal.valueOf(number).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
 	}
 
 	/*

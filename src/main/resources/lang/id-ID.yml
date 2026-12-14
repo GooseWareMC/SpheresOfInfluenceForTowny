@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Layar status kota
 soi_town_loyalties_label: "Loyalitas"
-soi_town_loyalties_none: "Tidak ada"
+soi_town_loyalties_none: "<gray>(tidak ada)"
 soi_town_home_nation: "Negara Asal:"
+soi_town_influence_label: "Pengaruh"
+soi_town_influence_population: "Populasi:"
+soi_town_influence_claims: "Klaim:"
+soi_town_influence_nation: "Negara:"
+soi_town_influence_capital: "Ibu kota:"
+soi_town_influence_peaceful: "Damai:"
+soi_town_influence_occupied: "Diduduki:"
+soi_town_influence_total: "TOTAL:"
 
 # Layar status negara
 soi_nation_sphere_label: "Lingkup Pengaruh"

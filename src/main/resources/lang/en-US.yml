@@ -3,8 +3,16 @@ soi_plugin_prefix: "<white>[<gold>SpheresOfInfluence<white>] "
 
 # Town status screen
 soi_town_loyalties_label: "Loyalties"
-soi_town_loyalties_none: "None"
+soi_town_loyalties_none: "<gray>(none)"
 soi_town_home_nation: "Home Nation:"
+soi_town_influence_label: "Influence"
+soi_town_influence_population: "Population:"
+soi_town_influence_claims: "Claims:"
+soi_town_influence_nation: "Nation:"
+soi_town_influence_capital: "Capital:"
+soi_town_influence_peaceful: "Peaceful:"
+soi_town_influence_occupied: "Occupied:"
+soi_town_influence_total: "TOTAL:"
 
 # Nation status screen
 soi_nation_sphere_label: "Sphere Of Influence"
