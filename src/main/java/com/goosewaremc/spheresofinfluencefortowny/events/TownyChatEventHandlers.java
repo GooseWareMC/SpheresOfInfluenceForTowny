@@ -6,10 +6,14 @@ import java.util.Set;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.jetbrains.annotations.Nullable;
 
 import com.goosewaremc.spheresofinfluencefortowny.utils.DataUtils;
+import com.palmergames.bukkit.TownyChat.Chat;
+import com.palmergames.bukkit.TownyChat.channels.Channel;
 import com.palmergames.bukkit.TownyChat.channels.channelTypes;
 import com.palmergames.bukkit.TownyChat.events.AsyncChatHookEvent;
 import com.palmergames.bukkit.towny.TownyAPI;
@@ -24,6 +28,18 @@ import com.palmergames.bukkit.towny.object.Town;
  * of their home nation, not of the nation occupying them. Only registered if TownyChat is installed.
  */
 public class TownyChatEventHandlers implements Listener {
+
+	/*
+	 * TownyChat only fires its AsyncChatHookEvent for channels which are hooked, and by default none are.
+	 * So hook the nation and alliance channels, just before TownyChat handles the message.
+	 * This is checked on every message, because reloading TownyChat resets its channels.
+	 */
+	@EventHandler(priority = EventPriority.LOWEST)
+	public void onPlayerChat(AsyncPlayerChatEvent event) {
+		for (Channel channel : Chat.getTownyChat().getChannelsHandler().getAllChannels().values())
+			if (!channel.isHooked() && (channel.getType() == channelTypes.NATION || channel.getType() == channelTypes.ALLIANCE))
+				channel.setHooked(true);
+	}
 
 	@EventHandler(ignoreCancelled = true)
 	public void onChat(AsyncChatHookEvent event) {

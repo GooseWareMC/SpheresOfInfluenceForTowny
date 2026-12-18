@@ -27,6 +27,7 @@ import com.palmergames.bukkit.towny.event.NationRemoveTownEvent;
 import com.palmergames.bukkit.towny.event.TranslationLoadEvent;
 import com.palmergames.bukkit.towny.event.nation.DisplayedNationsListSortEvent;
 import com.palmergames.bukkit.towny.event.nation.NationCalculateNationLevelNumberEvent;
+import com.palmergames.bukkit.towny.event.nation.NationKingChangeEvent;
 import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumOnlinePlayersCalculationEvent;
 import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumResidentsCalculationEvent;
 import com.palmergames.bukkit.towny.event.nation.NationListDisplayedNumTownsCalculationEvent;
@@ -35,6 +36,7 @@ import com.palmergames.bukkit.towny.event.statusscreen.NationStatusScreenEvent;
 import com.palmergames.bukkit.towny.event.statusscreen.TownStatusScreenEvent;
 import com.palmergames.bukkit.towny.event.time.NewHourEvent;
 import com.palmergames.bukkit.towny.event.town.TownMapColourNationalCalculationEvent;
+import com.palmergames.bukkit.towny.event.town.TownUnconquerEvent;
 import com.palmergames.bukkit.towny.object.Nation;
 import com.palmergames.bukkit.towny.object.Town;
 import com.palmergames.bukkit.towny.object.Translatable;
@@ -108,6 +110,33 @@ public class EventHandlers implements Listener {
 		Town town = event.getTown();
 		if (DataUtils.removeOccupation(town))
 			town.save();
+	}
+
+	/*
+	 * A town which stops being conquered, such as when an admin frees it, is no longer occupied.
+	 */
+	@EventHandler
+	public void onTownUnconquer(TownUnconquerEvent event) {
+		Town town = event.getTown();
+		if (DataUtils.removeOccupation(town))
+			town.save();
+	}
+
+	/*
+	 * An occupied town which becomes its nation's capital is no longer occupied.
+	 *
+	 * Towny fires this event before it changes the capital, and the change may still be called off,
+	 * so check a tick later. If the change is confirmed later than that, the hourly update ends the occupation.
+	 */
+	@EventHandler
+	public void onNationKingChange(NationKingChangeEvent event) {
+		Town town = event.getNewKing().getTownOrNull();
+		if (town == null)
+			return;
+		SpheresOfInfluenceForTowny.getPlugin().getScheduler().runSync(() -> {
+			if (town.isCapital() && SubversionUtils.maintainOccupation(town))
+				town.save();
+		});
 	}
 
 	/*

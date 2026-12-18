@@ -14,7 +14,7 @@ import com.palmergames.bukkit.towny.object.Translatable;
  * A subverted town is moved into the subverting nation and marked as occupied, using Towny's conquered flag.
  * It keeps its home nation (the nation it belonged to before it was first subverted) for chat and display.
  * The occupation ends when the town leaves the occupying nation, by any means,
- * or when its home nation subverts it back.
+ * when its home nation subverts it back, when it becomes its nation's capital, or when an admin frees it.
  */
 public final class SubversionUtils {
 
@@ -88,17 +88,22 @@ public final class SubversionUtils {
 
 	/**
 	 * Called hourly. Keeps Towny's daily countdown from freeing an occupied town,
-	 * and removes leftover occupation data from towns which are no longer in a nation.
+	 * and ends the occupation of towns which are no longer in a nation, no longer conquered, or now a capital.
 	 *
 	 * @return true if the town changed.
 	 */
 	public static boolean maintainOccupation(Town town) {
 		if (!DataUtils.hasOccupationData(town))
 			return false;
-		if (!town.hasNation())
-			return DataUtils.removeOccupation(town);
-		// If an admin has freed the town, leave it free.
-		if (!town.isConquered() || town.getConqueredDays() == OCCUPATION_CONQUERED_DAYS)
+		if (town.isCapital()) {
+			town.setConquered(false);
+			town.setConqueredDays(0);
+		}
+		if (!town.hasNation() || !town.isConquered()) {
+			DataUtils.removeOccupation(town);
+			return true;
+		}
+		if (town.getConqueredDays() == OCCUPATION_CONQUERED_DAYS)
 			return false;
 		town.setConqueredDays(OCCUPATION_CONQUERED_DAYS);
 		return true;

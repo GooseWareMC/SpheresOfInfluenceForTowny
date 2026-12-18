@@ -8,7 +8,7 @@ Thanks for your interest in helping out! Bug reports, suggestions and pull reque
 * [Make a suggestion](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny/issues/new?template=suggestion.yml)
 
 ## 🛠️ Building
-You will need JDK 17 or newer and [Maven](https://maven.apache.org/).
+You will need JDK 21 or newer and [Maven](https://maven.apache.org/).
 
 ```
 mvn package

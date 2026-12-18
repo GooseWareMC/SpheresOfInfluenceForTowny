@@ -147,6 +147,7 @@ Once a town is loyal enough to a foreign nation, that nation can **subvert** it 
   * With [TownyChat](https://github.com/TownyAdvanced/TownyChat/releases) installed, the town's residents keep talking in the nation and alliance chat of their home nation.
   * The town cannot leave the occupying nation (`/n leave`) until its loyalty to that nation drops below the subversion threshold.
 * The occupation ends when the town leaves the occupying nation, is kicked, or the occupying nation is deleted. The town becomes nationless.
+* The occupation also ends if the town becomes the capital of the occupying nation, or if an admin frees it with `/ta town <town> toggle conquered off`. The town stays in the nation as a normal member.
 * If the town's home nation subverts it back, the town returns to normal.
 * If a third nation subverts an occupied town, the town keeps its original home nation.
 

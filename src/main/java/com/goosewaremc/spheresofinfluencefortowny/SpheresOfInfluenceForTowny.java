@@ -1,8 +1,10 @@
 package com.goosewaremc.spheresofinfluencefortowny;
 
+import java.io.File;
 import java.util.logging.Level;
 
 import org.bukkit.command.PluginCommand;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -80,8 +82,10 @@ public final class SpheresOfInfluenceForTowny extends JavaPlugin {
 	private boolean loadConfigAndTranslations() {
 		try {
 			saveDefaultConfig();
-			reloadConfig();
-			ConfigUtil.loadConfig(getConfig(), getLogger());
+			// Unlike reloadConfig(), this throws if the file is broken, instead of carrying on with the defaults.
+			YamlConfiguration config = new YamlConfiguration();
+			config.load(new File(getDataFolder(), "config.yml"));
+			ConfigUtil.loadConfig(config, getLogger());
 		} catch (Exception e) {
 			getLogger().log(Level.SEVERE, "Could not load config.yml", e);
 			return false;

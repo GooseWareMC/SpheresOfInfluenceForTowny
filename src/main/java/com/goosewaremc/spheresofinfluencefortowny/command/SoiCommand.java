@@ -10,7 +10,6 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import com.goosewaremc.spheresofinfluencefortowny.utils.ConfigUtil;
-import com.goosewaremc.spheresofinfluencefortowny.utils.DataUtils;
 import com.goosewaremc.spheresofinfluencefortowny.utils.LoyaltyUtils;
 import com.goosewaremc.spheresofinfluencefortowny.utils.SubversionUtils;
 import com.palmergames.bukkit.towny.TownyAPI;
@@ -82,7 +81,8 @@ public class SoiCommand implements TabExecutor {
 			return;
 		}
 		if (!SubversionUtils.hasReachedSubversionThreshold(town, nation)) {
-			String loyalty = LoyaltyUtils.toDisplayPercentages(DataUtils.getNationLoyalties(town)).getOrDefault(nation, "0%");
+			// Rounded down to 2 decimal places, so it never looks as if the threshold has been reached.
+			String loyalty = LoyaltyUtils.formatPercent(Math.floor(SubversionUtils.getLoyaltySharePercent(town, nation) * 100) / 100);
 			MessagingUtil.sendErrorMsg(player, Translatable.of("soi_msg_err_not_enough_loyalty",
 					townName, loyalty, LoyaltyUtils.formatPercent(ConfigUtil.getSubversionThreshold())));
 			return;
